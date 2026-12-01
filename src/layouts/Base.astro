@@ -133,8 +133,7 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wg
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="google-adsense-account" content={AD_CLIENT} />
-  {/* The AdSense library is loaded by src/scripts/app.js after first paint (it held the homepage
-      headline back 1.7 s when it loaded here); the meta tag above is what verifies the site. */}
+  {adsOn && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`} crossorigin="anonymous"></script>}
   <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
   <script is:inline define:vars={{ GA_ID }}>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', GA_ID);</script>
   {[pageLd, ...(path === '' || path === 'about' ? entityLd : []), ...jsonLd].map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
@@ -188,8 +187,8 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wg
         <h3>Stopwatch</h3>
         <a href="/about">About</a>
         <a href="/about#how-to-read">How to read a timetable</a>
+        <a href="/contact">Contact &amp; Corrections</a>
         <a href="/privacy">Privacy</a>
-        <a href="https://headway.shivrajsinh.in" target="_blank" rel="noopener">Headway Timetables</a>
       </nav>
       <div>
         <h3>About the data</h3>
@@ -244,6 +243,7 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wg
       <ul class="menu-links">
         <li><a href="/about#how-to-read">How to read a timetable<Icon name="chevron-right" /></a></li>
         <li><a href="/about">About Stopwatch<Icon name="chevron-right" /></a></li>
+        <li><a href="/contact">Contact &amp; Corrections<Icon name="chevron-right" /></a></li>
         <li><a href="/privacy">Privacy<Icon name="chevron-right" /></a></li>
       </ul>
       <div class="appearance">

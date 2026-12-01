@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { SYSTEM_INDEX, countries } from '../lib/data.js';
+
+const all = countries();
+---
+<Base
+  title="Contact & Data Corrections | Stopwatch Timetables"
+  description="How to report a timetable error, request a route correction, or submit an official open GTFS transit feed to Stopwatch."
+  path="contact"
+  pageType="ContactPage"
+>
+<main class="wrap prose" style="max-width:820px">
+  <h1>Contact Stopwatch &amp; Data Corrections</h1>
+  <p class="lede">Stopwatch is maintained as an independent public transport reference covering {SYSTEM_INDEX.length} transit networks across {all.length} countries. Every departure table comes directly from published operator schedules (GTFS).</p>
+
+  <h2>Report a schedule discrepancy</h2>
+  <p>If a bus, tram, train, or ferry departure looks outdated or a stop name needs updating, email <a href="mailto:zalashivraj2642003@gmail.com">zalashivraj2642003@gmail.com</a> with:</p>
+  <ul>
+    <li>The exact Stopwatch page URL (for example, <code>https://stopwatchtimetables.com/uk/intalink/route-107</code>).</li>
+    <li>The day of week (Mon-Fri, Saturday, or Sunday) and stop name.</li>
+    <li>What departure time or destination you expected to see.</li>
+  </ul>
+  <p>Verified corrections and refreshed operator feeds are shipped during the regular weekly build cycle.</p>
+
+  <h2>For transit agencies and data teams</h2>
+  <p>Requests from transit operators or municipal transport authorities regarding GTFS feed URLs, open-data licensing attribution, or service adjustments receive priority handling via <a href="mailto:zalashivraj2642003@gmail.com">zalashivraj2642003@gmail.com</a>.</p>
+
+  <h2>What we cannot assist with</h2>
+  <p>Stopwatch is not affiliated with any transport authority or ticket agency. We cannot issue refunds, track live delayed buses, handle lost property, or change official routes. Please contact the operator named at the bottom of each timetable page for live travel support.</p>
+
+  <h2>Publisher &amp; policies</h2>
+  <p>Stopwatch is published by <a href="https://shivrajsinh.in" rel="me author">Shivrajsinh Zala</a>. Read how our feeds are compiled and licensed on <a href="/about">About Stopwatch</a>, or review ad and offline storage details in our <a href="/privacy">Privacy Policy</a>.</p>
+</main>
+</Base>

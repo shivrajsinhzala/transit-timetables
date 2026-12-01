@@ -12,6 +12,9 @@ export function GET() {
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
+# Disallow embedded iframe widgets from search indexation
+Disallow: /embed
+
 # Generative AI search engines, answer engines & web crawlers
 User-agent: OAI-SearchBot
 Allow: /

@@ -62,7 +62,7 @@ const faq = [
   ['How often are the timetables updated?', 'Every week, from the data each operator publishes. Every timetable page says when it was last refreshed and names its data source and licence.'],
 ];
 ---
-<Base title="Stopwatch: Bus, Train & Transit Schedules and Timetables" description={`Bus, train, tram and transit schedules and timetables for ${nf(routes)} routes in ${shortList}. Next departure first, full-day tables, works offline.`} path="" speakable={['.hero h1', '.hero .lede']}>
+<Base title="Stopwatch: Bus, Train & Transit Schedules and Timetables" description={`Timetables for ${nf(routes)} bus, train, tram and ferry routes across ${shortList}. Next departure first, full-day schedules, works offline.`} path="" speakable={['.hero h1', '.hero .lede']}>
 <main style="padding-bottom:0">
   <section class="hero">
     <div class="wrap hero-in">
@@ -192,6 +192,15 @@ const faq = [
           <div><Icon name="device-mobile" size={36} /><h3>No app, no PDF</h3><p>Tap a search result and the times are there. Add it to your home screen if you like.</p></div>
           <div><Icon name="printer" size={36} /><h3>Print or PDF</h3><p>A clean timetable for the fridge or the office noticeboard.</p></div>
         </div>
+      </div>
+    </section>
+
+    <section class="sec reveal" aria-labelledby="guide-h" style="padding-top:64px">
+      <div class="prose" style="max-width:none">
+        <p class="eyebrow">04 · Transit guide</p>
+        <h2 id="guide-h" style="margin-bottom:16px">How Stopwatch verifies and formats timetables</h2>
+        <p>Every route and interchange timetable on Stopwatch is compiled from official open-data schedules (GTFS) published by transit authorities in Canada, the United Kingdom, Ireland, the United States, Australia, and New Zealand. Before publishing, short-turn deadhead runs are separated from full corridor patterns, after-midnight trips stay aligned with their service day so late-night buses remain easy to read, and each route inherits its official badge colour.</p>
+        <p>Timetable conventions stay true to local riders: UK, Ireland, Australia, and New Zealand schedules use the 24-hour clock (for example 17:05), while Canada and the United States use 12-hour am/pm notation. Upcoming bank and public holiday service switches are flagged automatically on affected networks, and every page credits the publishing transport authority and licence. Read full methodology notes in <a href="/about#how-to-read">How to read a timetable</a> or report a feed update via <a href="/contact">Contact &amp; Corrections</a>.</p>
       </div>
     </section>
 

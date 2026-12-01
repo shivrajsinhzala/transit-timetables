@@ -442,7 +442,10 @@ async function buildSystem(meta) {
     for (const type of types) {
       const starts = directions.flatMap((d) => (d.schedules[type.key] || []).map((row) => row.find((x) => x != null)));
       if (!starts.length) continue;
-      const main = directions[0].schedules[type.key]?.map((row) => row.find((x) => x != null)) || [];
+      const dir0 = directions[0];
+      const minCols = Math.min(2, dir0.columns.length);
+      const mainRows = (dir0.schedules[type.key] || []).filter((row) => row.filter((x) => x != null).length >= minCols);
+      const main = (mainRows.length ? mainRows : dir0.schedules[type.key] || []).map((row) => row.find((x) => x != null));
       const daytime = main.filter((m) => m >= 7 * 60 && m <= 19 * 60).sort((x, y) => x - y);
       const gaps = daytime.slice(1).map((m, i) => m - daytime[i]).filter((g) => g > 0);
       summary[type.key] = { first: Math.min(...starts), last: Math.max(...starts), trips: starts.length, gap: gaps.length >= 3 ? median(gaps) : null };

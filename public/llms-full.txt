@@ -593,7 +593,7 @@ Country Overview: https://stopwatchtimetables.com/ca
 - Attribution: [object Object]
 - Total Routes: 3
 - Routes:
-  - [5] Revelstoke Mountain Resort Shuttle: https://stopwatchtimetables.com/ca/revelstoke/route-5
+  - [5] Revelstoke Mountain Resort Shuttle: https://stopwatchtimetables.com/ca/revelstoke/route-5 | Sat/Sun: 5:05 AM - 1:50 AM
   - [3] Big Eddy: https://stopwatchtimetables.com/ca/revelstoke/route-3
   - [1] Southside - Hospital: https://stopwatchtimetables.com/ca/revelstoke/route-1
 
@@ -645,7 +645,7 @@ Country Overview: https://stopwatchtimetables.com/ca
 - Attribution: [object Object]
 - Total Routes: 230
 - Routes:
-  - [63] Ossington: https://stopwatchtimetables.com/ca/toronto/route-63 | Mon-Fri: 5:38 AM - 2:30 AM (every ~2 min) | Sat/Sun: 5:44 AM - 2:30 AM
+  - [63] Ossington: https://stopwatchtimetables.com/ca/toronto/route-63 | Mon-Fri: 5:38 AM - 2:30 AM (every ~5 min) | Sat/Sun: 5:44 AM - 2:30 AM
   - [2] Line 2 (Bloor - Danforth): https://stopwatchtimetables.com/ca/toronto/route-2 | Mon-Fri: 5:40 AM - 1:31 AM (every ~3 min) | Sat/Sun: 5:48 AM - 1:31 AM
   - [47] Lansdowne: https://stopwatchtimetables.com/ca/toronto/route-47 | Mon-Fri: 4:52 AM - 2:15 AM (every ~4 min) | Sat/Sun: 5:44 AM - 2:15 AM
   - [1] Line 1 (Yonge-University): https://stopwatchtimetables.com/ca/toronto/route-1 | Mon-Fri: 5:31 AM - 1:20 AM (every ~3 min) | Sat/Sun: 5:42 AM - 1:20 AM
@@ -1098,7 +1098,7 @@ Country Overview: https://stopwatchtimetables.com/uk
 ## Brighton & Hove Buses (Brighton, Hove and Sussex)
 - System URL: https://stopwatchtimetables.com/uk/brighton-hove-bus
 - Attribution: [object Object]
-- Total Routes: 80
+- Total Routes: 79
 - Routes:
   - [7] 7: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-7 | Mon-Fri: 5:12 AM - 12:05 AM (every ~7 min) | Sat/Sun: 5:20 AM - 12:05 AM
   - [1] 1: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-1 | Mon-Fri: 4:24 AM - 12:21 AM (every ~7 min) | Sat/Sun: 4:55 AM - 12:21 AM
@@ -1123,11 +1123,10 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [26] 26: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-26 | Mon-Fri: 5:42 AM - 12:23 AM (every ~21 min) | Sat/Sun: 6:35 AM - 12:23 AM
   - [28] 28: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-28 | Mon-Fri: 5:13 AM - 12:45 AM (every ~25 min) | Sat/Sun: 6:12 AM - 12:45 AM
   - [5A] 5A: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-5a | Mon-Fri: 5:44 AM - 12:08 AM (every ~21 min) | Sat/Sun: 6:35 AM - 12:08 AM
-  - [23] 23: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-23 | Mon-Fri: 5:36 AM - 12:26 AM (every ~30 min) | Sat/Sun: 5:49 AM - 12:26 AM
-  - [13X] 13X: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-13x | Sat/Sun: 8:45 AM - 7:15 PM
+  - [23] 23: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-23 | Mon-Fri: 5:36 AM - 12:29 AM (every ~30 min) | Sat/Sun: 5:42 AM - 12:29 AM
   - [29] 29: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-29 | Mon-Fri: 5:30 AM - 10:52 PM (every ~30 min) | Sat/Sun: 5:50 AM - 10:52 PM
   - [37] 37: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-37 | Mon-Fri: 6:27 AM - 11:22 PM (every ~30 min) | Sat/Sun: 6:27 AM - 11:22 PM
-  - [N25] N25: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-n25 | Sat/Sun: 11:59 PM - 5:22 AM
+  - [N25] N25: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-n25
   - [25X] 25X: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-25x | Mon-Fri: 7:21 AM - 6:28 PM (every ~30 min)
   - [500] 500: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-500 | Mon-Fri: 12:10 AM - 12:00 AM (every ~60 min) | Sat/Sun: 12:10 AM - 12:00 AM
   - [47] 47: https://stopwatchtimetables.com/uk/brighton-hove-bus/route-47 | Mon-Fri: 6:45 AM - 10:40 PM (every ~60 min) | Sat/Sun: 6:45 AM - 10:40 PM
@@ -1731,7 +1730,7 @@ Country Overview: https://stopwatchtimetables.com/uk
 ## Go North East (Newcastle, Gateshead, Sunderland and Durham)
 - System URL: https://stopwatchtimetables.com/uk/go-north-east
 - Attribution: [object Object]
-- Total Routes: 202
+- Total Routes: 204
 - Routes:
   - [21] 21: https://stopwatchtimetables.com/uk/go-north-east/route-21 | Mon-Fri: 4:34 AM - 11:46 PM (every ~8 min) | Sat/Sun: 4:15 AM - 11:46 PM
   - [X66] X66: https://stopwatchtimetables.com/uk/go-north-east/route-x66 | Mon-Fri: 6:40 AM - 11:10 PM (every ~10 min) | Sat/Sun: 7:18 AM - 11:10 PM
@@ -1829,6 +1828,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [X5] X5: https://stopwatchtimetables.com/uk/go-north-east/route-x5 | Mon-Fri: 7:06 AM - 5:50 PM (every ~60 min) | Sat/Sun: 8:29 AM - 5:28 PM
   - [687] 687: https://stopwatchtimetables.com/uk/go-north-east/route-687 | Mon-Fri: 6:45 AM - 7:49 PM (every ~120 min) | Sat/Sun: 7:45 AM - 7:49 PM
   - [680] 680: https://stopwatchtimetables.com/uk/go-north-east/route-680 | Mon-Fri: 5:40 AM - 7:40 PM (every ~120 min) | Sat/Sun: 6:40 AM - 7:40 PM
+  - [X50] X50: https://stopwatchtimetables.com/uk/go-north-east/route-x50 | Sat/Sun: 1:00 PM - 5:30 PM
   - [688] 688: https://stopwatchtimetables.com/uk/go-north-east/route-688 | Mon-Fri: 5:56 AM - 7:28 PM (every ~120 min) | Sat/Sun: 6:56 AM - 7:23 PM
   - [58A] 58A: https://stopwatchtimetables.com/uk/go-north-east/route-58a | Sat/Sun: 7:01 PM - 11:12 PM
   - [25A] 25A: https://stopwatchtimetables.com/uk/go-north-east/route-25a | Sat/Sun: 9:25 AM - 4:20 PM
@@ -1840,6 +1840,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [V2] V2: https://stopwatchtimetables.com/uk/go-north-east/route-v2 | Mon-Fri: 7:00 AM - 6:00 PM (every ~60 min) | Sat/Sun: 9:00 AM - 6:00 PM
   - [202] 202: https://stopwatchtimetables.com/uk/go-north-east/route-202 | Mon-Fri: 7:00 AM - 5:30 PM (every ~60 min) | Sat/Sun: 8:00 AM - 5:15 PM
   - [681] 681: https://stopwatchtimetables.com/uk/go-north-east/route-681 | Mon-Fri: 7:26 AM - 6:15 PM (every ~120 min) | Sat/Sun: 8:46 AM - 6:15 PM
+  - [X40] X40: https://stopwatchtimetables.com/uk/go-north-east/route-x40 | Sat/Sun: 1:00 PM - 5:25 PM
   - [122] 122: https://stopwatchtimetables.com/uk/go-north-east/route-122 | Sat/Sun: 8:35 AM - 5:52 PM
   - [N21] N21: https://stopwatchtimetables.com/uk/go-north-east/route-n21 | Sat/Sun: 12:10 AM - 4:17 AM
   - [209] 209: https://stopwatchtimetables.com/uk/go-north-east/route-209 | Mon-Fri: 8:28 AM - 4:48 PM (every ~60 min) | Sat/Sun: 8:40 AM - 4:43 PM
@@ -2680,7 +2681,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [74] 74: https://stopwatchtimetables.com/uk/newport-bus/route-74 | Sat/Sun: 8:25 AM - 6:10 PM
   - [1] 1: https://stopwatchtimetables.com/uk/newport-bus/route-1 | Mon-Fri: 7:10 AM - 5:20 PM (every ~60 min) | Sat/Sun: 9:20 AM - 5:20 PM
   - [32] 32: https://stopwatchtimetables.com/uk/newport-bus/route-32 | Mon-Fri: 6:30 AM - 7:00 PM (every ~30 min) | Sat/Sun: 6:45 AM - 7:05 PM
-  - [37] 37: https://stopwatchtimetables.com/uk/newport-bus/route-37 | Mon-Fri: 8:55 AM - 6:06 PM (every ~60 min) | Sat/Sun: 8:25 AM - 4:55 PM
+  - [37] 37: https://stopwatchtimetables.com/uk/newport-bus/route-37 | Mon-Fri: 9:02 AM - 6:06 PM (every ~60 min) | Sat/Sun: 8:25 AM - 4:55 PM
   - [2] 2: https://stopwatchtimetables.com/uk/newport-bus/route-2 | Mon-Fri: 6:35 AM - 9:00 PM (every ~60 min) | Sat/Sun: 7:45 AM - 9:00 PM
   - [72] 72: https://stopwatchtimetables.com/uk/newport-bus/route-72 | Mon-Fri: 6:45 AM - 6:52 PM (every ~93 min) | Sat/Sun: 7:40 AM - 6:19 PM
   - [R2] R2: https://stopwatchtimetables.com/uk/newport-bus/route-r2
@@ -2852,7 +2853,7 @@ Country Overview: https://stopwatchtimetables.com/uk
 ## Oxford Bus Company (Oxford and Oxfordshire)
 - System URL: https://stopwatchtimetables.com/uk/oxford-bus
 - Attribution: [object Object]
-- Total Routes: 130
+- Total Routes: 137
 - Routes:
   - [S6] S6: https://stopwatchtimetables.com/uk/oxford-bus/route-s6 | Mon-Fri: 5:09 AM - 11:45 PM (every ~10 min) | Sat/Sun: 6:17 AM - 3:48 AM
   - [1] 1: https://stopwatchtimetables.com/uk/oxford-bus/route-1 | Mon-Fri: 4:15 AM - 11:50 PM (every ~10 min) | Sat/Sun: 4:20 AM - 11:50 PM
@@ -2983,6 +2984,13 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [BB4] BB4: https://stopwatchtimetables.com/uk/oxford-bus/route-bb4 | Mon-Fri: 7:15 AM - 3:29 PM
   - [BB5] BB5: https://stopwatchtimetables.com/uk/oxford-bus/route-bb5 | Mon-Fri: 7:48 AM - 3:29 PM
   - [DS1] DS1: https://stopwatchtimetables.com/uk/oxford-bus/route-ds1 | Mon-Fri: 7:30 AM - 3:20 PM
+  - [OX1] OX1: https://stopwatchtimetables.com/uk/oxford-bus/route-ox1 | Sat/Sun: 12:45 PM - 5:10 PM
+  - [OX2] OX2: https://stopwatchtimetables.com/uk/oxford-bus/route-ox2 | Sat/Sun: 12:57 PM - 5:10 PM
+  - [OX3] OX3: https://stopwatchtimetables.com/uk/oxford-bus/route-ox3 | Sat/Sun: 12:52 PM - 5:10 PM
+  - [OX4] OX4: https://stopwatchtimetables.com/uk/oxford-bus/route-ox4 | Sat/Sun: 12:57 PM - 5:10 PM
+  - [OX5] OX5: https://stopwatchtimetables.com/uk/oxford-bus/route-ox5 | Sat/Sun: 1:03 PM - 5:10 PM
+  - [OX7] OX7: https://stopwatchtimetables.com/uk/oxford-bus/route-ox7 | Sat/Sun: 1:15 PM - 5:10 PM
+  - [OX8] OX8: https://stopwatchtimetables.com/uk/oxford-bus/route-ox8 | Sat/Sun: 1:12 PM - 5:10 PM
   - [X2S] X2S: https://stopwatchtimetables.com/uk/oxford-bus/route-x2s | Mon-Fri: 7:30 AM - 3:30 PM
 
 ## Plymouth Citybus (Plymouth and South Devon)
@@ -3598,6 +3606,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [421] 421: https://stopwatchtimetables.com/uk/west-coast-motors/route-421 | Sat/Sun: 10:30 AM - 4:00 PM
   - [473] 473: https://stopwatchtimetables.com/uk/west-coast-motors/route-473
   - [444] 444: https://stopwatchtimetables.com/uk/west-coast-motors/route-444 | Mon-Fri: 7:50 AM - 6:00 PM (every ~92 min) | Sat/Sun: 7:55 AM - 6:00 PM
+  - [495] 495: https://stopwatchtimetables.com/uk/west-coast-motors/route-495 | Sat/Sun: 8:00 AM - 6:00 PM
   - [926] 926: https://stopwatchtimetables.com/uk/west-coast-motors/route-926 | Mon-Fri: 6:20 AM - 6:05 PM | Sat/Sun: 6:10 AM - 8:32 PM
   - [491] 491: https://stopwatchtimetables.com/uk/west-coast-motors/route-491 | Mon-Fri: 8:10 AM - 5:15 PM (every ~60 min) | Sat/Sun: 9:15 AM - 5:15 PM
   - [494] 494: https://stopwatchtimetables.com/uk/west-coast-motors/route-494 | Mon-Fri: 7:28 AM - 5:18 PM (every ~113 min)
@@ -3616,7 +3625,6 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [445] 445: https://stopwatchtimetables.com/uk/west-coast-motors/route-445 | Mon-Fri: 8:00 AM - 6:15 PM (every ~180 min) | Sat/Sun: 8:00 AM - 6:15 PM
   - [480] 480: https://stopwatchtimetables.com/uk/west-coast-motors/route-480 | Mon-Fri: 9:05 AM - 4:52 PM (every ~60 min) | Sat/Sun: 10:02 AM - 4:05 PM
   - [486] 486: https://stopwatchtimetables.com/uk/west-coast-motors/route-486 | Sat/Sun: 8:54 AM - 2:17 PM
-  - [495] 495: https://stopwatchtimetables.com/uk/west-coast-motors/route-495 | Sat/Sun: 7:30 AM - 5:00 PM
   - [492] 492: https://stopwatchtimetables.com/uk/west-coast-motors/route-492 | Mon-Fri: 9:45 AM - 5:45 PM (every ~60 min) | Sat/Sun: 9:45 AM - 5:45 PM
   - [200] 200: https://stopwatchtimetables.com/uk/west-coast-motors/route-200 | Mon-Fri: 9:58 AM - 1:25 PM | Sat/Sun: 9:58 AM - 4:25 PM
   - [484] 484: https://stopwatchtimetables.com/uk/west-coast-motors/route-484
@@ -5379,7 +5387,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [351] 351: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-351 | Sat/Sun: 6:15 AM - 11:50 PM
   - [X1] X1: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-x1 | Mon-Fri: 4:30 AM - 11:21 PM (every ~30 min) | Sat/Sun: 4:30 AM - 11:21 PM
   - [X5] X5: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-x5 | Mon-Fri: 4:37 AM - 11:35 PM (every ~30 min) | Sat/Sun: 5:30 AM - 11:35 PM
-  - [X2] X2: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-x2 | Mon-Fri: 5:23 AM - 12:02 AM (every ~31 min) | Sat/Sun: 6:30 AM - 12:02 AM
+  - [X2] X2: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-x2 | Mon-Fri: 5:23 AM - 12:02 AM (every ~31 min) | Sat/Sun: 6:29 AM - 12:02 AM
   - [81] 81: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-81 | Mon-Fri: 4:55 AM - 11:26 PM (every ~31 min) | Sat/Sun: 6:00 AM - 11:26 PM
   - [354] 354: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-354 | Sat/Sun: 6:20 AM - 11:14 PM
   - [116] 116: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-116 | Mon-Fri: 5:06 AM - 11:22 PM (every ~30 min) | Sat/Sun: 5:10 AM - 11:22 PM
@@ -5415,17 +5423,17 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [8A] 8A: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-8a | Mon-Fri: 6:12 AM - 6:52 PM (every ~60 min) | Sat/Sun: 7:19 AM - 6:42 PM
   - [141] 141: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-141 | Mon-Fri: 4:55 AM - 10:10 PM (every ~30 min) | Sat/Sun: 6:00 AM - 10:10 PM
   - [384A] 384A: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-384a | Sat/Sun: 6:30 PM - 11:30 PM
-  - [272] 272: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-272 | Mon-Fri: 7:30 AM - 10:25 PM (every ~135 min) | Sat/Sun: 7:30 AM - 11:59 PM
+  - [272] 272: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-272 | Mon-Fri: 7:30 AM - 10:25 PM (every ~135 min) | Sat/Sun: 9:00 AM - 10:25 PM
   - [142] 142: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-142 | Mon-Fri: 5:18 AM - 6:20 PM (every ~30 min) | Sat/Sun: 5:18 AM - 6:15 PM
   - [139] 139: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-139 | Mon-Fri: 5:30 AM - 5:48 PM (every ~30 min) | Sat/Sun: 5:35 AM - 5:48 PM
-  - [73] 73: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-73 | Mon-Fri: 7:55 PM - 11:55 PM | Sat/Sun: 7:55 PM - 11:55 PM
-  - [83] 83: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-83 | Mon-Fri: 7:04 PM - 12:04 AM | Sat/Sun: 7:04 PM - 12:04 AM
-  - [114] 114: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-114 | Mon-Fri: 6:57 PM - 11:18 PM | Sat/Sun: 6:57 PM - 11:18 PM
-  - [9A] 9A: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-9a | Mon-Fri: 6:25 PM - 11:35 PM | Sat/Sun: 6:25 PM - 11:35 PM
-  - [70A] 70A: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-70a | Mon-Fri: 8:00 PM - 11:29 PM | Sat/Sun: 8:00 PM - 11:29 PM
+  - [73] 73: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-73 | Sat/Sun: 5:02 AM - 11:55 PM
+  - [83] 83: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-83 | Sat/Sun: 5:04 AM - 11:45 PM
+  - [114] 114: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-114 | Sat/Sun: 4:57 AM - 11:18 PM
+  - [9A] 9A: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-9a | Sat/Sun: 5:35 AM - 11:35 PM
+  - [70A] 70A: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-70a | Sat/Sun: 5:05 AM - 11:05 PM
   - [383] 383: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-383 | Sat/Sun: 4:50 AM - 11:26 PM
-  - [18A] 18A: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-18a | Mon-Fri: 6:15 PM - 10:17 PM | Sat/Sun: 6:15 PM - 10:17 PM
-  - [86] 86: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-86 | Mon-Fri: 8:25 PM - 11:30 PM | Sat/Sun: 8:25 PM - 11:30 PM
+  - [18A] 18A: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-18a | Sat/Sun: 6:02 AM - 10:03 PM
+  - [86] 86: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-86 | Sat/Sun: 6:25 AM - 10:30 PM
   - [314] 314: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-314 | Sat/Sun: 8:29 AM - 4:35 PM
   - [359] 359: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-359 | Sat/Sun: 8:02 AM - 11:20 PM
   - [X4] X4: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-x4 | Sat/Sun: 8:50 AM - 11:17 PM
@@ -5441,7 +5449,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [341] 341: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-341 | Sat/Sun: 6:08 AM - 6:15 PM
   - [341A] 341A: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-341a | Sat/Sun: 7:05 AM - 7:00 PM
   - [X6] X6: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-x6 | Mon-Fri: 5:40 AM - 9:40 PM | Sat/Sun: 5:40 AM - 9:40 PM
-  - [25] 25: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-25 | Mon-Fri: 7:39 PM - 11:41 PM | Sat/Sun: 7:39 PM - 11:41 PM
+  - [25] 25: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-25 | Sat/Sun: 7:41 PM - 11:41 PM
   - [385A] 385A: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-385a | Sat/Sun: 12:30 PM - 4:35 PM
   - [765] 765: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-765 | Mon-Fri: 7:18 AM - 3:10 PM
   - [128] 128: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-128 | Mon-Fri: 7:57 AM - 3:10 PM
@@ -5475,7 +5483,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [798] 798: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-798 | Mon-Fri: 7:40 AM - 3:25 PM
   - [798A] 798A: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-798a | Mon-Fri: 7:48 AM - 3:30 PM
   - [95S] 95S: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-95s | Mon-Fri: 2:33 PM - 2:33 PM
-  - [216] 216: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-216 | Mon-Fri: 4:57 AM - 4:57 AM | Sat/Sun: 4:57 AM - 4:57 AM
+  - [216] 216: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-216
   - [355H] 355H: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-355h
   - [456] 456: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-456 | Mon-Fri: 6:59 AM - 6:59 AM
   - [482] 482: https://stopwatchtimetables.com/uk/first-south-yorkshire/route-482 | Mon-Fri: 2:38 PM - 2:38 PM
@@ -5493,21 +5501,21 @@ Country Overview: https://stopwatchtimetables.com/uk
 - Total Routes: 108
 - Routes:
   - [U1] U1: https://stopwatchtimetables.com/uk/first-bristol/route-u1 | Sat/Sun: 9:00 AM - 9:14 PM
-  - [U3] U3: https://stopwatchtimetables.com/uk/first-bristol/route-u3 | Sat/Sun: 4:10 AM - 3:53 AM
-  - [31] 31: https://stopwatchtimetables.com/uk/first-bristol/route-31 | Sat/Sun: 9:30 AM - 6:02 PM
+  - [31] 31: https://stopwatchtimetables.com/uk/first-bristol/route-31 | Sat/Sun: 6:15 AM - 11:32 PM
   - [41] 41: https://stopwatchtimetables.com/uk/first-bristol/route-41 | Sat/Sun: 4:46 AM - 12:16 AM
+  - [U3] U3: https://stopwatchtimetables.com/uk/first-bristol/route-u3 | Sat/Sun: 4:10 AM - 3:53 AM
   - [A1] A1: https://stopwatchtimetables.com/uk/first-bristol/route-a1 | Sat/Sun: 2:20 AM - 2:05 AM
   - [1] 1: https://stopwatchtimetables.com/uk/first-bristol/route-1 | Sat/Sun: 6:15 AM - 4:20 AM
+  - [3] 3: https://stopwatchtimetables.com/uk/first-bristol/route-3 | Sat/Sun: 5:12 AM - 12:15 AM
   - [4] 4: https://stopwatchtimetables.com/uk/first-bristol/route-4 | Sat/Sun: 5:17 AM - 5:42 AM
+  - [21] 21: https://stopwatchtimetables.com/uk/first-bristol/route-21 | Sat/Sun: 6:15 AM - 11:30 PM
   - [m1] m1: https://stopwatchtimetables.com/uk/first-bristol/route-m1 | Sat/Sun: 4:30 AM - 4:15 AM
   - [7] 7: https://stopwatchtimetables.com/uk/first-bristol/route-7 | Sat/Sun: 6:45 AM - 10:55 PM
-  - [3] 3: https://stopwatchtimetables.com/uk/first-bristol/route-3 | Sat/Sun: 5:12 AM - 12:15 AM
   - [2] 2: https://stopwatchtimetables.com/uk/first-bristol/route-2 | Sat/Sun: 5:55 AM - 3:15 AM
   - [5] 5: https://stopwatchtimetables.com/uk/first-bristol/route-5 | Sat/Sun: 5:13 AM - 4:27 AM
   - [6] 6: https://stopwatchtimetables.com/uk/first-bristol/route-6 | Sat/Sun: 6:30 AM - 4:25 AM
   - [U2] U2: https://stopwatchtimetables.com/uk/first-bristol/route-u2 | Sat/Sun: 6:55 AM - 11:00 PM
   - [8] 8: https://stopwatchtimetables.com/uk/first-bristol/route-8 | Sat/Sun: 5:30 AM - 4:25 AM
-  - [21] 21: https://stopwatchtimetables.com/uk/first-bristol/route-21 | Sat/Sun: 9:30 AM - 6:00 PM
   - [75] 75: https://stopwatchtimetables.com/uk/first-bristol/route-75 | Sat/Sun: 3:13 AM - 4:18 AM
   - [76] 76: https://stopwatchtimetables.com/uk/first-bristol/route-76 | Sat/Sun: 3:46 AM - 3:58 AM
   - [24] 24: https://stopwatchtimetables.com/uk/first-bristol/route-24 | Sat/Sun: 5:35 AM - 11:46 PM
@@ -5532,6 +5540,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [48] 48: https://stopwatchtimetables.com/uk/first-bristol/route-48 | Sat/Sun: 4:30 AM - 4:36 AM
   - [49] 49: https://stopwatchtimetables.com/uk/first-bristol/route-49 | Sat/Sun: 4:00 AM - 4:05 AM
   - [Y1] Y1: https://stopwatchtimetables.com/uk/first-bristol/route-y1 | Sat/Sun: 5:25 AM - 11:50 PM
+  - [D1x] D1x: https://stopwatchtimetables.com/uk/first-bristol/route-d1x | Sat/Sun: 5:20 AM - 12:18 AM
   - [Y2] Y2: https://stopwatchtimetables.com/uk/first-bristol/route-y2 | Sat/Sun: 6:05 AM - 11:00 PM
   - [48x] 48x: https://stopwatchtimetables.com/uk/first-bristol/route-48x | Sat/Sun: 7:03 AM - 11:55 PM
   - [X6] X6: https://stopwatchtimetables.com/uk/first-bristol/route-x6 | Sat/Sun: 7:18 AM - 11:45 PM
@@ -5552,7 +5561,6 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [D1] D1: https://stopwatchtimetables.com/uk/first-bristol/route-d1 | Sat/Sun: 5:05 AM - 11:15 PM
   - [D2] D2: https://stopwatchtimetables.com/uk/first-bristol/route-d2 | Sat/Sun: 7:10 AM - 11:25 PM
   - [U5] U5: https://stopwatchtimetables.com/uk/first-bristol/route-u5
-  - [D1x] D1x: https://stopwatchtimetables.com/uk/first-bristol/route-d1x | Sat/Sun: 5:22 AM - 12:18 AM
   - [174] 174: https://stopwatchtimetables.com/uk/first-bristol/route-174 | Sat/Sun: 6:04 AM - 8:35 PM
   - [20] 20: https://stopwatchtimetables.com/uk/first-bristol/route-20 | Sat/Sun: 7:55 AM - 6:59 PM
   - [522] 522: https://stopwatchtimetables.com/uk/first-bristol/route-522 | Sat/Sun: 6:06 AM - 7:55 PM
@@ -5564,7 +5572,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [City] City: https://stopwatchtimetables.com/uk/first-bristol/route-city | Mon-Fri: 10:30 AM - 3:30 PM (every ~60 min) | Sat/Sun: 10:40 AM - 3:40 PM
   - [U6] U6: https://stopwatchtimetables.com/uk/first-bristol/route-u6
   - [374] 374: https://stopwatchtimetables.com/uk/first-bristol/route-374 | Sat/Sun: 7:00 AM - 5:18 PM
-  - [6a] 6a: https://stopwatchtimetables.com/uk/first-bristol/route-6a | Sat/Sun: 7:53 AM - 11:00 PM
+  - [6a] 6a: https://stopwatchtimetables.com/uk/first-bristol/route-6a | Sat/Sun: 7:53 AM - 11:14 PM
   - [Y6] Y6: https://stopwatchtimetables.com/uk/first-bristol/route-y6 | Sat/Sun: 7:12 AM - 8:45 PM
   - [5a] 5a: https://stopwatchtimetables.com/uk/first-bristol/route-5a | Sat/Sun: 4:56 AM - 1:19 AM
   - [171] 171: https://stopwatchtimetables.com/uk/first-bristol/route-171 | Sat/Sun: 5:44 AM - 12:50 AM
@@ -5576,7 +5584,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [9] 9: https://stopwatchtimetables.com/uk/first-bristol/route-9 | Sat/Sun: 8:15 AM - 6:53 PM
   - [50] 50: https://stopwatchtimetables.com/uk/first-bristol/route-50 | Sat/Sun: 9:25 AM - 4:00 PM
   - [373] 373: https://stopwatchtimetables.com/uk/first-bristol/route-373
-  - [N43] N43: https://stopwatchtimetables.com/uk/first-bristol/route-n43 | Sat/Sun: 12:00 AM - 4:00 AM
+  - [N43] N43: https://stopwatchtimetables.com/uk/first-bristol/route-n43
   - [58] 58: https://stopwatchtimetables.com/uk/first-bristol/route-58 | Sat/Sun: 5:06 AM - 5:50 AM
   - [376a] 376a: https://stopwatchtimetables.com/uk/first-bristol/route-376a | Sat/Sun: 5:22 AM - 11:55 PM
   - [m3x] m3x: https://stopwatchtimetables.com/uk/first-bristol/route-m3x
@@ -5595,7 +5603,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [SB5] SB5: https://stopwatchtimetables.com/uk/first-bristol/route-sb5
   - [SB6] SB6: https://stopwatchtimetables.com/uk/first-bristol/route-sb6
   - [X11x] X11x: https://stopwatchtimetables.com/uk/first-bristol/route-x11x | Sat/Sun: 6:45 PM - 6:45 PM
-  - [X14] X14: https://stopwatchtimetables.com/uk/first-bristol/route-x14
+  - [X14] X14: https://stopwatchtimetables.com/uk/first-bristol/route-x14 | Sat/Sun: 1:15 AM - 2:15 AM
   - [X6a] X6a: https://stopwatchtimetables.com/uk/first-bristol/route-x6a
   - [73] 73: https://stopwatchtimetables.com/uk/first-bristol/route-73 | Sat/Sun: 6:29 AM - 6:29 AM
   - [376x] 376x: https://stopwatchtimetables.com/uk/first-bristol/route-376x | Sat/Sun: 5:48 AM - 5:48 AM
@@ -5641,7 +5649,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [703] 703: https://stopwatchtimetables.com/uk/first-essex/route-703
   - [336] 336: https://stopwatchtimetables.com/uk/first-essex/route-336 | Mon-Fri: 5:55 AM - 10:40 PM (every ~60 min) | Sat/Sun: 7:20 AM - 10:40 PM
   - [351] 351: https://stopwatchtimetables.com/uk/first-essex/route-351 | Mon-Fri: 5:46 AM - 7:15 PM (every ~35 min) | Sat/Sun: 6:21 AM - 6:50 PM
-  - [55] 55: https://stopwatchtimetables.com/uk/first-essex/route-55 | Mon-Fri: 6:30 AM - 7:07 PM (every ~60 min) | Sat/Sun: 7:25 AM - 7:07 PM
+  - [55] 55: https://stopwatchtimetables.com/uk/first-essex/route-55 | Mon-Fri: 6:30 AM - 7:15 PM (every ~60 min) | Sat/Sun: 7:35 AM - 7:07 PM
   - [21] 21: https://stopwatchtimetables.com/uk/first-essex/route-21 | Mon-Fri: 5:52 AM - 10:10 PM (every ~65 min) | Sat/Sun: 7:20 AM - 10:27 PM
   - [C7] C7: https://stopwatchtimetables.com/uk/first-essex/route-c7 | Mon-Fri: 6:15 AM - 9:48 PM (every ~60 min) | Sat/Sun: 7:25 AM - 10:48 PM
   - [59] 59: https://stopwatchtimetables.com/uk/first-essex/route-59 | Sat/Sun: 8:55 AM - 10:55 PM
@@ -5662,7 +5670,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [50] 50: https://stopwatchtimetables.com/uk/first-essex/route-50 | Mon-Fri: 7:05 AM - 7:05 PM (every ~103 min) | Sat/Sun: 6:55 AM - 7:05 PM
   - [13] 13: https://stopwatchtimetables.com/uk/first-essex/route-13 | Mon-Fri: 9:55 AM - 6:08 PM (every ~12 min) | Sat/Sun: 9:54 AM - 6:16 PM
   - [42A] 42A: https://stopwatchtimetables.com/uk/first-essex/route-42a | Sat/Sun: 7:45 AM - 8:35 PM
-  - [75] 75: https://stopwatchtimetables.com/uk/first-essex/route-75 | Mon-Fri: 6:53 AM - 7:10 PM | Sat/Sun: 7:00 PM - 10:50 PM
+  - [75] 75: https://stopwatchtimetables.com/uk/first-essex/route-75 | Mon-Fri: 6:50 AM - 7:10 PM | Sat/Sun: 7:00 PM - 10:50 PM
   - [3] 3: https://stopwatchtimetables.com/uk/first-essex/route-3 | Mon-Fri: 6:30 AM - 6:05 PM (every ~120 min) | Sat/Sun: 7:25 AM - 5:30 PM
   - [68A] 68A: https://stopwatchtimetables.com/uk/first-essex/route-68a | Sat/Sun: 8:40 AM - 8:33 PM
   - [332] 332: https://stopwatchtimetables.com/uk/first-essex/route-332 | Mon-Fri: 5:25 AM - 7:35 PM | Sat/Sun: 8:50 AM - 4:15 PM
@@ -6494,10 +6502,11 @@ Country Overview: https://stopwatchtimetables.com/uk
 ## Stagecoach South Wales (South Wales)
 - System URL: https://stopwatchtimetables.com/uk/stagecoach-south-wales
 - Attribution: [object Object]
-- Total Routes: 89
+- Total Routes: 90
 - Routes:
   - [X24] X24: https://stopwatchtimetables.com/uk/stagecoach-south-wales/route-x24 | Mon-Fri: 4:50 AM - 11:46 PM (every ~12 min) | Sat/Sun: 4:50 AM - 11:46 PM
   - [23] 23: https://stopwatchtimetables.com/uk/stagecoach-south-wales/route-23 | Mon-Fri: 6:09 AM - 12:02 AM (every ~120 min) | Sat/Sun: 6:20 AM - 12:02 AM
+  - [132] 132: https://stopwatchtimetables.com/uk/stagecoach-south-wales/route-132 | Mon-Fri: 4:39 AM - 12:12 AM (every ~15 min) | Sat/Sun: 5:03 AM - 12:12 AM
   - [151] 151: https://stopwatchtimetables.com/uk/stagecoach-south-wales/route-151 | Mon-Fri: 5:20 AM - 10:43 PM (every ~15 min) | Sat/Sun: 5:20 AM - 10:43 PM
   - [15] 15: https://stopwatchtimetables.com/uk/stagecoach-south-wales/route-15 | Mon-Fri: 6:05 AM - 6:42 PM (every ~15 min) | Sat/Sun: 6:35 AM - 6:42 PM
   - [14] 14: https://stopwatchtimetables.com/uk/stagecoach-south-wales/route-14 | Mon-Fri: 7:10 AM - 6:30 PM (every ~15 min) | Sat/Sun: 7:43 AM - 6:30 PM
@@ -6959,7 +6968,7 @@ Country Overview: https://stopwatchtimetables.com/uk
 ## Stagecoach South (Hampshire, West Sussex and Surrey)
 - System URL: https://stopwatchtimetables.com/uk/stagecoach-south
 - Attribution: [object Object]
-- Total Routes: 113
+- Total Routes: 112
 - Routes:
   - [700] 700: https://stopwatchtimetables.com/uk/stagecoach-south/route-700 | Mon-Fri: 4:15 AM - 4:47 AM (every ~20 min) | Sat/Sun: 4:45 AM - 4:47 AM
   - [1] 1: https://stopwatchtimetables.com/uk/stagecoach-south/route-1 | Sat/Sun: 5:00 AM - 11:53 PM
@@ -6970,8 +6979,8 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [6] 6: https://stopwatchtimetables.com/uk/stagecoach-south/route-6 | Mon-Fri: 5:13 AM - 11:20 PM (every ~20 min) | Sat/Sun: 6:05 AM - 11:40 PM
   - [23] 23: https://stopwatchtimetables.com/uk/stagecoach-south/route-23 | Mon-Fri: 5:00 AM - 5:15 AM (every ~120 min) | Sat/Sun: 5:00 AM - 5:15 AM
   - [7] 7: https://stopwatchtimetables.com/uk/stagecoach-south/route-7 | Mon-Fri: 5:28 AM - 11:30 PM (every ~90 min) | Sat/Sun: 5:50 AM - 11:30 PM
-  - [8] 8: https://stopwatchtimetables.com/uk/stagecoach-south/route-8 | Mon-Fri: 5:16 AM - 11:35 PM (every ~60 min) | Sat/Sun: 5:16 AM - 11:35 PM
   - [WPR] WPR: https://stopwatchtimetables.com/uk/stagecoach-south/route-wpr | Sat/Sun: 6:55 AM - 7:30 PM
+  - [8] 8: https://stopwatchtimetables.com/uk/stagecoach-south/route-8 | Mon-Fri: 5:16 AM - 11:35 PM (every ~60 min) | Sat/Sun: 5:16 AM - 11:35 PM
   - [11] 11: https://stopwatchtimetables.com/uk/stagecoach-south/route-11 | Mon-Fri: 5:20 AM - 10:40 PM (every ~30 min) | Sat/Sun: 5:20 AM - 10:40 PM
   - [18] 18: https://stopwatchtimetables.com/uk/stagecoach-south/route-18 | Mon-Fri: 4:10 AM - 12:03 AM (every ~30 min) | Sat/Sun: 4:40 AM - 12:03 AM
   - [21] 21: https://stopwatchtimetables.com/uk/stagecoach-south/route-21 | Mon-Fri: 4:28 AM - 11:00 PM (every ~15 min) | Sat/Sun: 5:28 AM - 1:30 AM
@@ -6986,7 +6995,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [22] 22: https://stopwatchtimetables.com/uk/stagecoach-south/route-22 | Sat/Sun: 4:30 AM - 4:00 AM
   - [15] 15: https://stopwatchtimetables.com/uk/stagecoach-south/route-15 | Mon-Fri: 6:05 AM - 9:54 PM (every ~20 min) | Sat/Sun: 6:20 AM - 9:54 PM
   - [53] 53: https://stopwatchtimetables.com/uk/stagecoach-south/route-53 | Mon-Fri: 5:25 AM - 11:25 PM (every ~30 min) | Sat/Sun: 5:55 AM - 11:25 PM
-  - [64] 64: https://stopwatchtimetables.com/uk/stagecoach-south/route-64 | Mon-Fri: 5:35 AM - 11:15 PM (every ~30 min) | Sat/Sun: 7:00 AM - 12:15 AM
+  - [64] 64: https://stopwatchtimetables.com/uk/stagecoach-south/route-64 | Mon-Fri: 5:35 AM - 11:15 PM (every ~30 min) | Sat/Sun: 7:15 AM - 8:15 PM
   - [500] 500: https://stopwatchtimetables.com/uk/stagecoach-south/route-500 | Sat/Sun: 6:05 AM - 12:05 AM
   - [4] 4: https://stopwatchtimetables.com/uk/stagecoach-south/route-4 | Mon-Fri: 6:10 AM - 7:18 PM (every ~60 min) | Sat/Sun: 7:03 AM - 7:18 PM
   - [60] 60: https://stopwatchtimetables.com/uk/stagecoach-south/route-60 | Mon-Fri: 5:05 AM - 11:40 PM (every ~30 min) | Sat/Sun: 5:35 AM - 11:40 PM
@@ -7006,7 +7015,7 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [707] 707: https://stopwatchtimetables.com/uk/stagecoach-south/route-707 | Sat/Sun: 7:02 AM - 7:21 PM
   - [30] 30: https://stopwatchtimetables.com/uk/stagecoach-south/route-30 | Mon-Fri: 5:20 AM - 10:30 PM (every ~30 min) | Sat/Sun: 5:50 AM - 10:30 PM
   - [31] 31: https://stopwatchtimetables.com/uk/stagecoach-south/route-31 | Mon-Fri: 5:35 AM - 11:30 PM (every ~30 min) | Sat/Sun: 6:10 AM - 11:30 PM
-  - [75] 75: https://stopwatchtimetables.com/uk/stagecoach-south/route-75 | Mon-Fri: 6:45 AM - 9:35 PM | Sat/Sun: 6:45 AM - 11:05 PM
+  - [75] 75: https://stopwatchtimetables.com/uk/stagecoach-south/route-75 | Mon-Fri: 6:45 AM - 9:35 PM | Sat/Sun: 8:45 AM - 11:05 PM
   - [300] 300: https://stopwatchtimetables.com/uk/stagecoach-south/route-300 | Mon-Fri: 7:30 AM - 7:46 PM (every ~20 min) | Sat/Sun: 7:30 AM - 7:46 PM
   - [46] 46: https://stopwatchtimetables.com/uk/stagecoach-south/route-46 | Mon-Fri: 6:00 AM - 6:25 PM (every ~120 min) | Sat/Sun: 7:05 AM - 6:25 PM
   - [65] 65: https://stopwatchtimetables.com/uk/stagecoach-south/route-65 | Mon-Fri: 5:50 AM - 8:20 PM (every ~60 min) | Sat/Sun: 6:45 AM - 8:20 PM
@@ -7016,7 +7025,6 @@ Country Overview: https://stopwatchtimetables.com/uk
   - [28] 28: https://stopwatchtimetables.com/uk/stagecoach-south/route-28 | Mon-Fri: 6:15 AM - 6:35 PM (every ~60 min) | Sat/Sun: 7:30 AM - 6:35 PM
   - [25] 25: https://stopwatchtimetables.com/uk/stagecoach-south/route-25 | Sat/Sun: 8:20 AM - 4:45 PM
   - [72] 72: https://stopwatchtimetables.com/uk/stagecoach-south/route-72 | Mon-Fri: 9:10 AM - 6:10 PM (every ~60 min) | Sat/Sun: 9:10 AM - 6:10 PM
-  - [FP1] FP1: https://stopwatchtimetables.com/uk/stagecoach-south/route-fp1 | Sat/Sun: 10:15 AM - 6:30 PM
   - [56] 56: https://stopwatchtimetables.com/uk/stagecoach-south/route-56 | Mon-Fri: 7:05 AM - 6:48 PM (every ~90 min) | Sat/Sun: 8:15 AM - 6:48 PM
   - [35] 35: https://stopwatchtimetables.com/uk/stagecoach-south/route-35 | Mon-Fri: 7:05 AM - 7:00 PM (every ~90 min) | Sat/Sun: 7:35 AM - 7:00 PM
   - [67] 67: https://stopwatchtimetables.com/uk/stagecoach-south/route-67 | Sat/Sun: 7:58 AM - 5:55 PM
@@ -7727,9 +7735,9 @@ Country Overview: https://stopwatchtimetables.com/ie
   - [Commuter] Dublin - Portlaoise: https://stopwatchtimetables.com/ie/irish-rail/route-commuter | Mon-Fri: 5:27 AM - 12:04 AM (every ~20 min) | Sat/Sun: 5:27 AM - 10:30 PM
   - [rail] Dublin - Drogheda/Dundalk: https://stopwatchtimetables.com/ie/irish-rail/route-rail-dublin-drogheda-dundalk | Mon-Fri: 5:52 AM - 10:05 PM (every ~39 min) | Sat/Sun: 6:20 AM - 10:55 PM
   - [rail] Dublin - Waterford: https://stopwatchtimetables.com/ie/irish-rail/route-rail-dublin-waterford | Mon-Fri: 6:32 AM - 11:10 PM (every ~55 min) | Sat/Sun: 6:36 AM - 11:10 PM
-  - [InterCity] Dublin - Cork: https://stopwatchtimetables.com/ie/irish-rail/route-intercity | Mon-Fri: 5:40 AM - 11:00 PM (every ~60 min) | Sat/Sun: 5:40 AM - 11:20 PM
+  - [InterCity] Dublin - Cork: https://stopwatchtimetables.com/ie/irish-rail/route-intercity | Mon-Fri: 5:40 AM - 11:00 PM (every ~60 min) | Sat/Sun: 5:40 AM - 11:00 PM
   - [rail] Dublin - Limerick: https://stopwatchtimetables.com/ie/irish-rail/route-rail-dublin-limerick | Mon-Fri: 5:25 AM - 10:40 PM (every ~60 min) | Sat/Sun: 5:25 AM - 10:40 PM
-  - [rail] Belfast - Dublin: https://stopwatchtimetables.com/ie/irish-rail/route-rail | Mon-Fri: 5:50 AM - 9:00 PM (every ~60 min) | Sat/Sun: 5:50 AM - 11:27 PM
+  - [rail] Belfast - Dublin: https://stopwatchtimetables.com/ie/irish-rail/route-rail | Mon-Fri: 5:50 AM - 9:00 PM (every ~60 min) | Sat/Sun: 5:50 AM - 9:00 PM
   - [rail] Dublin - Europort: https://stopwatchtimetables.com/ie/irish-rail/route-rail-dublin-europort | Mon-Fri: 7:05 AM - 12:00 AM (every ~180 min) | Sat/Sun: 7:55 AM - 11:45 PM
   - [rail] Dublin - Galway: https://stopwatchtimetables.com/ie/irish-rail/route-rail-dublin-galway | Mon-Fri: 5:25 AM - 10:25 PM (every ~60 min) | Sat/Sun: 6:25 AM - 8:50 PM
   - [rail] Dublin - Westport: https://stopwatchtimetables.com/ie/irish-rail/route-rail-dublin-westport | Mon-Fri: 5:05 AM - 10:34 PM (every ~70 min) | Sat/Sun: 7:05 AM - 10:32 PM
@@ -8557,14 +8565,13 @@ Country Overview: https://stopwatchtimetables.com/au
 ## Brisbane Translink (Brisbane, the Gold Coast, the Sunshine Coast, Ipswich and Logan)
 - System URL: https://stopwatchtimetables.com/au/brisbane
 - Attribution: [object Object]
-- Total Routes: 526
+- Total Routes: 530
 - Routes:
   - [M2] RBWH - UQ Lakes via City: https://stopwatchtimetables.com/au/brisbane/route-m2 | Mon-Fri: 4:32 AM - 12:06 AM (every ~5 min) | Sat/Sun: 12:48 AM - 1:06 AM
   - [M1] Eight Mile Plains - City: https://stopwatchtimetables.com/au/brisbane/route-m1 | Mon-Fri: 4:38 AM - 12:17 AM (every ~5 min) | Sat/Sun: 12:25 AM - 12:47 AM
   - [L1] Helensvale - Burleigh Heads: https://stopwatchtimetables.com/au/brisbane/route-l1 | Mon-Fri: 4:08 AM - 12:08 AM (every ~7 min) | Sat/Sun: 3:40 AM - 4:47 AM
   - [60] West End - Teneriffe Ferry via City/Valley: https://stopwatchtimetables.com/au/brisbane/route-60 | Mon-Fri: 5:13 AM - 11:25 PM (every ~6 min) | Sat/Sun: 12:52 AM - 12:42 AM
   - [199] West End - Teneriffe Ferry via City/Valley: https://stopwatchtimetables.com/au/brisbane/route-199 | Mon-Fri: 5:30 AM - 11:20 PM (every ~10 min) | Sat/Sun: 5:30 AM - 12:19 AM
-  - [R762] Rail Replacement Bus: https://stopwatchtimetables.com/au/brisbane/route-r762 | Sat/Sun: 5:07 AM - 1:47 AM
   - [412] University of Qld - City Express: https://stopwatchtimetables.com/au/brisbane/route-412 | Mon-Fri: 5:55 AM - 11:59 PM (every ~10 min) | Sat/Sun: 6:03 AM - 12:22 AM
   - [700] Tweed Heads - West Burleigh: https://stopwatchtimetables.com/au/brisbane/route-700 | Mon-Fri: 4:09 AM - 4:05 AM (every ~10 min) | Sat/Sun: 4:09 AM - 4:05 AM
   - [130] Parkinson - City: https://stopwatchtimetables.com/au/brisbane/route-130 | Mon-Fri: 4:40 AM - 11:40 PM (every ~10 min) | Sat/Sun: 5:57 AM - 12:25 AM
@@ -8617,11 +8624,10 @@ Country Overview: https://stopwatchtimetables.com/au
   - [300] Toombul - City via Hamilton: https://stopwatchtimetables.com/au/brisbane/route-300 | Mon-Fri: 5:45 AM - 11:03 PM (every ~20 min) | Sat/Sun: 6:45 AM - 10:58 PM
   - [179] Garden City - UQ Express via Newnham Rd: https://stopwatchtimetables.com/au/brisbane/route-179 | Mon-Fri: 6:10 AM - 11:34 PM (every ~30 min) | Sat/Sun: 6:55 AM - 12:35 AM
   - [29] Woolloongabba - UQ Lakes Shuttle: https://stopwatchtimetables.com/au/brisbane/route-29 | Mon-Fri: 6:45 AM - 7:15 PM (every ~10 min)
-  - [SHSH] Shorncliffe - Shorncliffe: https://stopwatchtimetables.com/au/brisbane/route-shsh | Sat/Sun: 5:09 AM - 1:07 AM
   - [745] Broadbeach - Nerang station: https://stopwatchtimetables.com/au/brisbane/route-745 | Mon-Fri: 5:17 AM - 1:50 AM (every ~30 min) | Sat/Sun: 5:17 AM - 1:50 AM
   - [411] University of Qld - City via Hawken Drive: https://stopwatchtimetables.com/au/brisbane/route-411 | Mon-Fri: 6:25 AM - 11:10 PM (every ~22 min) | Sat/Sun: 7:36 AM - 11:17 PM
   - [250] Redland Bay - Carindale: https://stopwatchtimetables.com/au/brisbane/route-250 | Mon-Fri: 4:30 AM - 11:14 PM (every ~30 min) | Sat/Sun: 5:51 AM - 11:49 PM
-  - [SHCL] Shorncliffe - Cleveland: https://stopwatchtimetables.com/au/brisbane/route-shcl | Sat/Sun: 5:39 AM - 12:40 AM
+  - [SHCL] Shorncliffe - Cleveland: https://stopwatchtimetables.com/au/brisbane/route-shcl | Sat/Sun: 5:09 AM - 12:09 AM
   - [CLSH] Cleveland - Shorncliffe: https://stopwatchtimetables.com/au/brisbane/route-clsh | Sat/Sun: 5:09 AM - 11:58 PM
   - [590] Garden City - Toombul via Carindale: https://stopwatchtimetables.com/au/brisbane/route-590 | Mon-Fri: 5:30 AM - 7:20 PM (every ~20 min) | Sat/Sun: 7:10 AM - 7:45 PM
   - [F50] Coochiemudlo Island: https://stopwatchtimetables.com/au/brisbane/route-f50 | Mon-Fri: 5:00 AM - 11:30 PM (every ~30 min) | Sat/Sun: 6:15 AM - 11:30 PM
@@ -8730,7 +8736,7 @@ Country Overview: https://stopwatchtimetables.com/au
   - [137] Sunnybank Hills - City Rocket: https://stopwatchtimetables.com/au/brisbane/route-137 | Mon-Fri: 6:20 AM - 6:20 PM (every ~5 min)
   - [379] Ashgrove - City: https://stopwatchtimetables.com/au/brisbane/route-379 | Mon-Fri: 5:50 AM - 6:30 PM (every ~20 min) | Sat/Sun: 7:32 AM - 6:10 PM
   - [552] Kingston - Loganholme: https://stopwatchtimetables.com/au/brisbane/route-552 | Mon-Fri: 6:04 AM - 6:04 PM (every ~30 min) | Sat/Sun: 7:57 AM - 6:04 PM
-  - [SHBR] Shorncliffe - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-shbr | Sat/Sun: 5:47 AM - 1:04 AM
+  - [SHBR] Shorncliffe - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-shbr | Sat/Sun: 5:47 AM - 12:57 AM
   - [270] Victoria Point Jetty - Carindale: https://stopwatchtimetables.com/au/brisbane/route-270 | Mon-Fri: 6:19 AM - 8:31 PM (every ~60 min) | Sat/Sun: 7:30 AM - 7:30 PM
   - [360] Brookside - City via Everton Park: https://stopwatchtimetables.com/au/brisbane/route-360 | Mon-Fri: 5:50 AM - 6:45 PM (every ~35 min) | Sat/Sun: 7:18 AM - 5:20 PM
   - [433] Kenmore South - City: https://stopwatchtimetables.com/au/brisbane/route-433 | Mon-Fri: 5:55 AM - 9:05 PM (every ~60 min) | Sat/Sun: 6:54 AM - 9:00 PM
@@ -8741,7 +8747,7 @@ Country Overview: https://stopwatchtimetables.com/au
   - [112] Griffith Uni Mt Gravatt - PA Hospital: https://stopwatchtimetables.com/au/brisbane/route-112 | Mon-Fri: 5:34 AM - 9:50 PM (every ~60 min) | Sat/Sun: 7:15 AM - 5:50 PM
   - [321] Toombul - City via Kalinga: https://stopwatchtimetables.com/au/brisbane/route-321 | Mon-Fri: 6:25 AM - 6:20 PM (every ~35 min) | Sat/Sun: 7:42 AM - 5:28 PM
   - [679] North Lakes - Murrumba Downs via Griffin: https://stopwatchtimetables.com/au/brisbane/route-679 | Mon-Fri: 5:42 AM - 8:06 PM (every ~60 min) | Sat/Sun: 9:01 AM - 5:06 PM
-  - [VLBD] Varsity Lakes - Airport: https://stopwatchtimetables.com/au/brisbane/route-vlbd | Mon-Fri: 4:06 AM - 8:06 PM (every ~30 min) | Sat/Sun: 5:54 AM - 8:33 PM
+  - [VLBD] Varsity Lakes - Airport: https://stopwatchtimetables.com/au/brisbane/route-vlbd | Mon-Fri: 4:06 AM - 8:06 PM (every ~30 min) | Sat/Sun: 5:36 AM - 8:06 PM
   - [172] Garden City - PA Hospital via Greenslopes: https://stopwatchtimetables.com/au/brisbane/route-172 | Mon-Fri: 5:15 AM - 6:49 PM (every ~60 min) | Sat/Sun: 7:35 AM - 6:29 PM
   - [227] Wynnum - City: https://stopwatchtimetables.com/au/brisbane/route-227 | Mon-Fri: 6:00 AM - 7:10 PM (every ~60 min) | Sat/Sun: 8:00 AM - 6:01 PM
   - [353] Chermside - City via McDowall: https://stopwatchtimetables.com/au/brisbane/route-353 | Mon-Fri: 5:40 AM - 7:20 PM (every ~60 min) | Sat/Sun: 7:30 AM - 4:39 PM
@@ -8831,6 +8837,7 @@ Country Overview: https://stopwatchtimetables.com/au
   - [673] Strathpine - Joyner: https://stopwatchtimetables.com/au/brisbane/route-673 | Mon-Fri: 6:22 AM - 6:53 PM (every ~60 min) | Sat/Sun: 7:53 AM - 5:53 PM
   - [725] Coomera - Sanctuary Cove via Hope Island station: https://stopwatchtimetables.com/au/brisbane/route-725 | Mon-Fri: 6:35 AM - 7:35 PM (every ~60 min) | Sat/Sun: 7:35 AM - 7:19 PM
   - [732] Coomera Station - Pimpama station via Pimpama: https://stopwatchtimetables.com/au/brisbane/route-732 | Mon-Fri: 6:19 AM - 6:43 PM (every ~60 min) | Sat/Sun: 7:19 AM - 5:48 PM
+  - [R603] Rail Replacement Bus: https://stopwatchtimetables.com/au/brisbane/route-r603 | Sat/Sun: 9:35 PM - 12:05 AM
   - [122] Inala - Garden City: https://stopwatchtimetables.com/au/brisbane/route-122 | Mon-Fri: 6:00 AM - 6:10 PM (every ~60 min) | Sat/Sun: 8:00 AM - 5:08 PM
   - [138] Algester - City: https://stopwatchtimetables.com/au/brisbane/route-138 | Mon-Fri: 6:00 AM - 6:30 PM (every ~15 min)
   - [274] Victoria Pt Jetty - Cleveland via Thornlands: https://stopwatchtimetables.com/au/brisbane/route-274 | Mon-Fri: 6:35 AM - 7:00 PM (every ~60 min) | Sat/Sun: 7:55 AM - 5:58 PM
@@ -8919,7 +8926,7 @@ Country Overview: https://stopwatchtimetables.com/au
   - [357] Brendale - City Express: https://stopwatchtimetables.com/au/brisbane/route-357 | Mon-Fri: 5:53 AM - 6:00 PM
   - [653] Caboolture stn - Morayfield stn via Bellmere: https://stopwatchtimetables.com/au/brisbane/route-653 | Mon-Fri: 5:40 AM - 6:20 PM (every ~60 min) | Sat/Sun: 7:36 AM - 5:36 PM
   - [683] Dakabin - Kallangur Station (Loop): https://stopwatchtimetables.com/au/brisbane/route-683 | Mon-Fri: 5:45 AM - 7:08 PM (every ~60 min) | Sat/Sun: 7:16 AM - 4:16 PM
-  - [BRRP] Brisbane City - Redcliffe Peninsula: https://stopwatchtimetables.com/au/brisbane/route-brrp | Mon-Fri: 4:48 AM - 7:06 PM (every ~18 min) | Sat/Sun: 6:10 AM - 1:18 AM
+  - [BRRP] Brisbane City - Redcliffe Peninsula: https://stopwatchtimetables.com/au/brisbane/route-brrp | Mon-Fri: 4:48 AM - 7:06 PM (every ~18 min) | Sat/Sun: 5:41 AM - 1:18 AM
   - [70] L1 Helensvale - Burleigh Heads: https://stopwatchtimetables.com/au/brisbane/route-70 | Mon-Fri: 4:10 AM - 4:04 AM | Sat/Sun: 12:17 AM - 4:04 AM
   - [197] City - South Brisbane Loop: https://stopwatchtimetables.com/au/brisbane/route-197 | Mon-Fri: 7:00 AM - 7:00 PM (every ~60 min) | Sat/Sun: 7:55 AM - 5:55 PM
   - [201] Carindale Heights - City Rocket: https://stopwatchtimetables.com/au/brisbane/route-201 | Mon-Fri: 6:40 AM - 5:39 PM (every ~10 min)
@@ -8947,7 +8954,7 @@ Country Overview: https://stopwatchtimetables.com/au
   - [767] Tugun - The Pines via Currumbin: https://stopwatchtimetables.com/au/brisbane/route-767 | Mon-Fri: 6:41 AM - 7:53 PM (every ~60 min) | Sat/Sun: 7:53 AM - 6:53 PM
   - [BRFG] Brisbane City - Ferny Grove: https://stopwatchtimetables.com/au/brisbane/route-brfg | Mon-Fri: 4:13 AM - 5:50 PM (every ~30 min) | Sat/Sun: 4:52 AM - 5:52 AM
   - [RPBR] Redcliffe Peninsula - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-rpbr | Mon-Fri: 6:34 AM - 11:27 PM (every ~25 min) | Sat/Sun: 10:57 PM - 12:57 AM
-  - [VLBR] Varsity Lakes - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-vlbr | Sat/Sun: 8:50 PM - 12:50 AM
+  - [VLBR] Varsity Lakes - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-vlbr | Sat/Sun: 8:36 PM - 10:36 PM
   - [242] Wakerley - Carindale (Loop): https://stopwatchtimetables.com/au/brisbane/route-242 | Mon-Fri: 6:54 AM - 6:05 PM (every ~60 min) | Sat/Sun: 7:49 AM - 5:00 PM
   - [277] Victoria Point - Point Halloran (Loop): https://stopwatchtimetables.com/au/brisbane/route-277 | Mon-Fri: 5:46 AM - 7:11 PM (every ~60 min) | Sat/Sun: 7:16 AM - 5:16 PM
   - [351] Aspley - City Rocket via Bridgeman Downs: https://stopwatchtimetables.com/au/brisbane/route-351 | Mon-Fri: 6:30 AM - 5:55 PM (every ~10 min)
@@ -8967,7 +8974,7 @@ Country Overview: https://stopwatchtimetables.com/au
   - [252] Capalaba - Cleveland via Alexandra Hills (Loop): https://stopwatchtimetables.com/au/brisbane/route-252 | Mon-Fri: 7:13 AM - 5:38 PM (every ~60 min) | Sat/Sun: 7:35 AM - 5:35 PM
   - [577] Brisbane City - Springwood via Rochedale South: https://stopwatchtimetables.com/au/brisbane/route-577 | Mon-Fri: 6:40 AM - 5:48 PM (every ~15 min)
   - [IPBR] Ipswich - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-ipbr | Mon-Fri: 5:28 AM - 11:46 PM (every ~37 min) | Sat/Sun: 12:46 AM - 12:46 AM
-  - [SPBR] Springfield - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-spbr | Mon-Fri: 6:27 AM - 2:22 PM (every ~7 min)
+  - [SPBR] Springfield - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-spbr | Mon-Fri: 6:40 AM - 2:09 PM (every ~12 min) | Sat/Sun: 9:39 PM - 10:39 PM
   - [341] Taigum - City Rocket: https://stopwatchtimetables.com/au/brisbane/route-341 | Mon-Fri: 6:36 AM - 5:50 PM
   - [652] Caboolture Square - Beachmere (Loop): https://stopwatchtimetables.com/au/brisbane/route-652 | Mon-Fri: 5:29 AM - 6:02 PM (every ~62 min) | Sat/Sun: 7:29 AM - 4:29 PM
   - [688] North Lakes (Clockwise Loop): https://stopwatchtimetables.com/au/brisbane/route-688 | Mon-Fri: 7:33 AM - 5:33 PM (every ~60 min) | Sat/Sun: 7:28 AM - 4:28 PM
@@ -9042,8 +9049,9 @@ Country Overview: https://stopwatchtimetables.com/au
   - [529] Toogoolawah - Ipswich: https://stopwatchtimetables.com/au/brisbane/route-529 | Mon-Fri: 5:50 AM - 6:47 PM | Sat/Sun: 7:21 AM - 5:06 PM
   - [643] Bribie Island - Caboolture via Sandstone Point: https://stopwatchtimetables.com/au/brisbane/route-643 | Mon-Fri: 5:51 AM - 6:42 PM
   - [657] Caboolture station - Caboolture North (Loop): https://stopwatchtimetables.com/au/brisbane/route-657 | Mon-Fri: 6:35 AM - 6:08 PM (every ~142 min)
-  - [BRCL] Brisbane City - Cleveland: https://stopwatchtimetables.com/au/brisbane/route-brcl | Mon-Fri: 4:11 AM - 5:03 PM | Sat/Sun: 4:41 AM - 5:25 AM
+  - [BRCL] Brisbane City - Cleveland: https://stopwatchtimetables.com/au/brisbane/route-brcl | Mon-Fri: 4:11 AM - 5:03 PM | Sat/Sun: 4:41 AM - 5:11 AM
   - [BRNA] Brisbane City - Nambour: https://stopwatchtimetables.com/au/brisbane/route-brna | Mon-Fri: 3:30 PM - 6:00 PM (every ~30 min)
+  - [SHSH] Shorncliffe - Shorncliffe: https://stopwatchtimetables.com/au/brisbane/route-shsh | Sat/Sun: 10:09 PM - 11:39 PM
   - [SPCA] Springfield - Caboolture: https://stopwatchtimetables.com/au/brisbane/route-spca | Mon-Fri: 2:39 PM - 6:26 PM (every ~30 min) | Sat/Sun: 6:54 AM - 8:54 AM
   - [336] Chermside Clockwise Loop: https://stopwatchtimetables.com/au/brisbane/route-336 | Mon-Fri: 9:06 AM - 3:36 PM (every ~110 min) | Sat/Sun: 9:05 AM - 4:05 PM
   - [337] Chermside Anti-Clockwise Loop: https://stopwatchtimetables.com/au/brisbane/route-337 | Mon-Fri: 8:00 AM - 2:33 PM (every ~115 min) | Sat/Sun: 8:14 AM - 3:10 PM
@@ -9062,8 +9070,8 @@ Country Overview: https://stopwatchtimetables.com/au
   - [399] Samford - Ferny Grove Station (Hail & Ride): https://stopwatchtimetables.com/au/brisbane/route-399 | Mon-Fri: 6:22 AM - 6:30 PM
   - [446] Kenmore - City Rocket: https://stopwatchtimetables.com/au/brisbane/route-446 | Mon-Fri: 6:50 AM - 5:15 PM
   - [638] Nambour - Palmwoods loop: https://stopwatchtimetables.com/au/brisbane/route-638 | Mon-Fri: 8:10 AM - 4:10 PM (every ~120 min)
-  - [BRBN] Brisbane City - Beenleigh: https://stopwatchtimetables.com/au/brisbane/route-brbn | Mon-Fri: 3:58 AM - 4:58 AM | Sat/Sun: 3:59 AM - 5:14 AM
-  - [BRBR] Brisbane City - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-brbr | Mon-Fri: 4:13 AM - 6:03 PM
+  - [BRBN] Brisbane City - Beenleigh: https://stopwatchtimetables.com/au/brisbane/route-brbn | Mon-Fri: 3:58 AM - 4:58 AM | Sat/Sun: 3:59 AM - 4:58 AM
+  - [BRBR] Brisbane City - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-brbr | Mon-Fri: 4:13 AM - 6:03 PM | Sat/Sun: 11:11 PM - 12:11 AM
   - [CABR] Caboolture - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-cabr | Mon-Fri: 6:12 AM - 11:35 PM
   - [CLDB] Cleveland - Doomben: https://stopwatchtimetables.com/au/brisbane/route-cldb | Mon-Fri: 7:39 AM - 5:36 PM (every ~30 min)
   - [IPRP] Ipswich - Redcliffe Peninsula: https://stopwatchtimetables.com/au/brisbane/route-iprp | Mon-Fri: 2:37 PM - 5:23 PM (every ~46 min)
@@ -9072,17 +9080,21 @@ Country Overview: https://stopwatchtimetables.com/au
   - [NABR] Nambour - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-nabr | Mon-Fri: 5:26 AM - 6:42 AM
   - [NASP] Nambour - Springfield: https://stopwatchtimetables.com/au/brisbane/route-nasp | Mon-Fri: 1:38 PM - 4:30 PM
   - [RWBR] Rosewood - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-rwbr | Mon-Fri: 5:42 AM - 6:47 AM
+  - [SHRP] Shorncliffe - Redcliffe Peninsula: https://stopwatchtimetables.com/au/brisbane/route-shrp | Sat/Sun: 10:35 PM - 11:35 PM
   - [314] Sandgate - Deagon & Shorncliffe (Community Bus): https://stopwatchtimetables.com/au/brisbane/route-314 | Mon-Fri: 8:53 AM - 11:40 AM
   - [9999] Toorbul - Donnybrook (Shopper Service): https://stopwatchtimetables.com/au/brisbane/route-9999
-  - [BRGY] Brisbane City - Gympie North: https://stopwatchtimetables.com/au/brisbane/route-brgy | Mon-Fri: 9:29 AM - 5:45 PM | Sat/Sun: 6:07 PM - 6:07 PM
+  - [BRGY] Brisbane City - Gympie North: https://stopwatchtimetables.com/au/brisbane/route-brgy | Mon-Fri: 9:29 AM - 5:45 PM | Sat/Sun: 5:00 PM - 5:00 PM
   - [BRRW] Brisbane City - Rosewood: https://stopwatchtimetables.com/au/brisbane/route-brrw | Mon-Fri: 4:10 PM - 5:10 PM
   - [CARW] Caboolture - Rosewood: https://stopwatchtimetables.com/au/brisbane/route-carw | Mon-Fri: 4:46 AM - 5:05 PM
   - [GYBR] Gympie North - Brisbane City: https://stopwatchtimetables.com/au/brisbane/route-gybr | Mon-Fri: 5:54 AM - 1:21 PM | Sat/Sun: 5:47 AM - 8:49 PM
   - [RWRP] Rosewood - Redcliffe Peninsula: https://stopwatchtimetables.com/au/brisbane/route-rwrp | Mon-Fri: 7:30 AM - 3:42 PM
+  - [SHCA] Shorncliffe - Caboolture: https://stopwatchtimetables.com/au/brisbane/route-shca | Sat/Sun: 10:50 PM - 11:20 PM
   - [SPNA] Springfield - Nambour: https://stopwatchtimetables.com/au/brisbane/route-spna | Mon-Fri: 7:51 AM - 3:39 PM | Sat/Sun: 8:47 AM - 8:47 AM
   - [VLDB] Varsity Lakes - Doomben: https://stopwatchtimetables.com/au/brisbane/route-vldb | Mon-Fri: 5:56 AM - 6:26 AM
   - [CASP] Caboolture - Springfield: https://stopwatchtimetables.com/au/brisbane/route-casp | Mon-Fri: 7:47 AM - 7:47 AM | Sat/Sun: 6:35 AM - 6:35 AM
   - [DBBN] Doomben - Beenleigh: https://stopwatchtimetables.com/au/brisbane/route-dbbn | Mon-Fri: 4:58 PM - 4:58 PM
+  - [NASH] Nambour - Shorncliffe: https://stopwatchtimetables.com/au/brisbane/route-nash | Sat/Sun: 9:08 PM - 9:08 PM
+  - [RPSH] Redcliffe Peninsula - Shorncliffe: https://stopwatchtimetables.com/au/brisbane/route-rpsh | Sat/Sun: 9:46 PM - 9:46 PM
   - [RWCA] Rosewood - Caboolture: https://stopwatchtimetables.com/au/brisbane/route-rwca | Mon-Fri: 4:45 AM - 4:45 AM
   - [RWNA] Rosewood - Nambour: https://stopwatchtimetables.com/au/brisbane/route-rwna | Mon-Fri: 4:15 AM - 4:15 AM
 
