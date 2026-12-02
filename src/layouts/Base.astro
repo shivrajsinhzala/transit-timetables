@@ -153,9 +153,12 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wg
           {cc ? <span class="mini-flags"><Flag cc={cc} w={22} h={14} /></span> : <span class="mini-flags">{byRoutes.slice(0, 3).map((c) => <Flag cc={c.cc} w={22} h={14} />)}</span>}
           {cc ? COUNTRIES[cc].name : 'Countries'}
         </a>
+        <a href="/guides">Guides</a>
+        <a href="/last-bus">Last Bus</a>
         <a href="/#saved"><Icon name="star-on" /> Saved</a>
         <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><Icon name="moon" class="moon" /><Icon name="sun" class="sun" /></button>
         <button type="button" class="icon-btn near" data-near-me><Icon name="crosshair-amber" /> Near me</button>
+        <button class="menu-btn" type="button" data-menu-open aria-label="Open navigation menu" aria-controls="menu"><Icon name="menu" /><span>Menu</span></button>
       </nav>
       <div class="head-gap m-only"></div>
       <button class="icon-btn m-only" type="button" data-search-open aria-label="Search routes, stops or towns"><Icon name="magnifying-glass" /></button>
@@ -185,9 +188,12 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wg
       </nav>
       <nav aria-label="Stopwatch">
         <h3>Stopwatch</h3>
+        <a href="/guides">Fare &amp; Transit Guides</a>
+        <a href="/last-bus">Last Bus Finder</a>
         <a href="/about">About</a>
         <a href="/about#how-to-read">How to read a timetable</a>
         <a href="/contact">Contact &amp; Corrections</a>
+        <a href="/disclaimer">Disclaimer</a>
         <a href="/privacy">Privacy</a>
       </nav>
       <div>
@@ -233,6 +239,8 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wg
       <div class="menu-tiles">
         <button class="amber" type="button" data-near-me><Icon name="navigation-arrow" />Stops near me</button>
         <a href="/#saved"><Icon name="star" /><span>Saved stops<small data-saved-count>On this phone</small></span></a>
+        <a href="/last-bus"><Icon name="clock" /><span>Last Bus Finder<small>Night &amp; Sunday cutoffs</small></span></a>
+        <a href="/guides"><Icon name="list-numbers" /><span>Fare Guides<small>Caps, passes &amp; transfers</small></span></a>
       </div>
       <section aria-labelledby="mm-c">
         <h2 id="mm-c">Countries</h2>
@@ -241,9 +249,12 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wg
         </ul>
       </section>
       <ul class="menu-links">
+        <li><a href="/guides">Transit &amp; Fare Guides<Icon name="chevron-right" /></a></li>
+        <li><a href="/last-bus">Last Bus &amp; Night Service Finder<Icon name="chevron-right" /></a></li>
         <li><a href="/about#how-to-read">How to read a timetable<Icon name="chevron-right" /></a></li>
         <li><a href="/about">About Stopwatch<Icon name="chevron-right" /></a></li>
         <li><a href="/contact">Contact &amp; Corrections<Icon name="chevron-right" /></a></li>
+        <li><a href="/disclaimer">Disclaimer &amp; Open Data<Icon name="chevron-right" /></a></li>
         <li><a href="/privacy">Privacy<Icon name="chevron-right" /></a></li>
       </ul>
       <div class="appearance">

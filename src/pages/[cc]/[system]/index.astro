@@ -11,6 +11,7 @@ import Crumbs from '../../../components/Crumbs.astro';
 import { shardSystems, pageStops, busiestDay, hubs, regionOf, journeyPlaces, isIndexedStop } from '../../../lib/data.js';
 import { every, shortDate, routeLabel, plain, possessive, modeName, vehicle, plural, cap, stopWord } from '../../../lib/format.js';
 import { ctxFor, dateFor } from '../../../lib/page.js';
+import { guidesForCountry } from '../../../data/guides.js';
 
 export function getStaticPaths() {
   return shardSystems().map((system) => ({ params: { cc: system.cc, system: system.slug }, props: { system } }));
@@ -83,6 +84,7 @@ const modeOf = (r) => modeName(r.type, system);
 const modeChips = byMode ? byMode.map((b) => b.m) : [];
 const iconFor = (mm) => (/subway|metro/.test(mm) ? 'subway' : /tram|streetcar/.test(mm) ? 'tram' : /ferry/.test(mm) ? 'ferry' : /train|rail/.test(mm) ? 'rail' : 'bus');
 const searchText = (r) => `${r.short || ''} ${plain(r.label || r.name || routeLabel(r))}`.toLowerCase();
+const regionalGuide = guidesForCountry(system.cc)[0];
 
 ---
 <Base title={title} description={description} path={base.slice(1)} jsonLd={jsonLd} og={system.key} pageType="CollectionPage" speakable={['.lede', '.faq .answer']} system={system}>
@@ -201,6 +203,12 @@ const searchText = (r) => `${r.short || ''} ${plain(r.label || r.name || routeLa
   )}
 
   <Faq items={faq} title={`${system.name} questions`} />
+  {regionalGuide && (
+    <div class="about-box reveal" style="margin-top:20px">
+      <h2 style="font-size:20px;margin:0 0 6px">Fares, Transfers &amp; Night Cutoffs</h2>
+      <p style="margin:0 0 12px">Need fare caps, smartcard transfer rules, or to check post-midnight service? Read <a href={`/guides/${regionalGuide.slug}`}>{regionalGuide.h1}</a> or use the <a href="/last-bus">Last Bus &amp; Service Finder</a>.</p>
+    </div>
+  )}
   <Source system={system} extra="Disruptions and service alerts are published by the operator." />
 </main>
 </Base>

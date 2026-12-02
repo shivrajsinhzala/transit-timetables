@@ -208,10 +208,12 @@ function setupRouteControls() {
     press('data-ctl-dir', di);
     secs.forEach((sec) => { sec.hidden = sec.dataset.dir !== String(di); });
     document.querySelectorAll('[data-dir-stops]').forEach((d) => { d.hidden = d.dataset.dirStops !== String(di); });
+    ctl._onUpdate?.(true);
   };
   const setDay = (key) => {
     press('data-ctl-day', key);
     secs.forEach((sec) => sec._show && sec._show(key));
+    ctl._onUpdate?.(false);
   };
   ctl.querySelectorAll('[data-ctl-day]').forEach((b) => b.addEventListener('click', () => setDay(b.dataset.ctlDay)));
   ctl.querySelectorAll('[data-ctl-dir]').forEach((b) => b.addEventListener('click', () => setDir(b.dataset.ctlDir)));
@@ -221,11 +223,126 @@ function setupRouteControls() {
   if (today) press('data-ctl-day', today);
   if (ctl.querySelector('[data-ctl-dir]')) setDir(0);
   setView(view);
+  setupSegmentCalc(ctl, secs, h24, setDir);
   // A link to a direction (#to-...) opens that direction.
   const hashDir = () => { const s = secs.find((x) => `#${x.id}` === location.hash); if (s) setDir(s.dataset.dir); };
   hashDir();
   addEventListener('hashchange', hashDir);
   document.querySelectorAll('.nx-dir-head a').forEach((a) => a.addEventListener('click', () => setTimeout(hashDir)));
+}
+
+function setupSegmentCalc(ctl, secs, h24, setDir) {
+  const wrap = document.querySelector('[data-seg-calc]');
+  if (!wrap || !CFG) return;
+  const selFrom = wrap.querySelector('[data-seg-from]');
+  const selTo = wrap.querySelector('[data-seg-to]');
+  const swapBtn = wrap.querySelector('[data-seg-swap]');
+  const dayBadge = wrap.querySelector('[data-seg-day]');
+  const elNext = wrap.querySelector('[data-seg-next]');
+  const elDur = wrap.querySelector('[data-seg-dur]');
+  const elLast = wrap.querySelector('[data-seg-last]');
+
+  const parseColMinutes = (panel, ci) => {
+    const out = new Map();
+    let prev = -1, add = 0;
+    [...panel.querySelectorAll('tbody tr')].forEach((tr, ri) => {
+      const td = tr.children[ci];
+      if (!td || td.classList.contains('no')) return;
+      let m = parseCell(td, h24);
+      if (m == null) return;
+      m += add;
+      if (prev >= 0 && m < prev - 720) { add += 1440; m += 1440; }
+      prev = m;
+      out.set(ri, m);
+    });
+    return out;
+  };
+
+  const activeSec = () => secs.find((s) => !s.hidden) || secs[0];
+  const syncStops = () => {
+    const sec = activeSec();
+    const panel = sec?.querySelector('.panel.on') || sec?.querySelector('.panel');
+    if (!panel) return;
+    const cols = [...panel.querySelectorAll('thead th')].map((th, i) => ({ i, name: th.textContent.trim() }));
+    if (cols.length < 2) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    selFrom.replaceChildren(...cols.slice(0, -1).map((c) => el('option', '', c.name)));
+    cols.slice(0, -1).forEach((c, idx) => { selFrom.options[idx].value = String(c.i); });
+    selFrom.selectedIndex = 0;
+    fillTo(cols);
+  };
+
+  const fillTo = (cols) => {
+    const fi = Number(selFrom.value || 0);
+    const prevTo = Number(selTo.value);
+    const tail = cols.filter((c) => c.i > fi);
+    selTo.replaceChildren(...tail.map((c) => el('option', '', c.name)));
+    tail.forEach((c, idx) => { selTo.options[idx].value = String(c.i); });
+    if (tail.some((c) => c.i === prevTo)) selTo.value = String(prevTo);
+    else if (tail.length) selTo.selectedIndex = tail.length - 1;
+    compute();
+  };
+
+  const compute = () => {
+    const sec = activeSec();
+    const panel = sec?.querySelector('.panel.on') || sec?.querySelector('.panel');
+    if (!panel) return;
+    if (dayBadge) dayBadge.textContent = panel.querySelector('h3')?.textContent || '';
+    const fi = Number(selFrom.value), ti = Number(selTo.value);
+    if (!(ti > fi)) return;
+    const fMap = parseColMinutes(panel, fi);
+    const tMap = parseColMinutes(panel, ti);
+    const trips = [];
+    for (const [ri, dep] of fMap) {
+      let arr = tMap.get(ri);
+      if (arr == null) continue;
+      if (arr < dep && dep - arr > 600) arr += 1440;
+      if (arr >= dep) trips.push({ dep, arr, dur: arr - dep });
+    }
+    if (!trips.length) {
+      elNext.textContent = 'No direct trip on this pair';
+      elDur.textContent = 'Try nearby stop';
+      elLast.textContent = '--';
+      return;
+    }
+    const durs = trips.map((x) => x.dur).sort((a, b) => a - b);
+    const minD = durs[0], maxD = durs.at(-1);
+    elDur.textContent = minD === maxD ? `${minD} min` : `${minD}-${maxD} min`;
+    elLast.textContent = `${tm(trips.at(-1).dep, h24)} -> ${tm(trips.at(-1).arr, h24)}`;
+    const nowT = now(CFG.tz);
+    const nextTrip = sec._day === sec._today ? trips.find((x) => x.dep >= nowT.min) : trips[0];
+    if (nextTrip) {
+      const wait = sec._day === sec._today ? ` (${inText(nextTrip.dep - nowT.min)})` : '';
+      elNext.textContent = `${tm(nextTrip.dep, h24)} -> ${tm(nextTrip.arr, h24)}${wait}`;
+    } else {
+      elNext.textContent = 'No more today';
+    }
+  };
+
+  selFrom.addEventListener('change', () => {
+    const sec = activeSec();
+    const panel = sec?.querySelector('.panel.on') || sec?.querySelector('.panel');
+    if (!panel) return;
+    const cols = [...panel.querySelectorAll('thead th')].map((th, i) => ({ i, name: th.textContent.trim() }));
+    fillTo(cols);
+  });
+  selTo.addEventListener('change', compute);
+  swapBtn?.addEventListener('click', () => {
+    if (secs.length > 1) {
+      const cur = Number(activeSec()?.dataset.dir || 0);
+      setDir(cur === 0 ? 1 : 0);
+    } else {
+      const len = selFrom.options.length;
+      if (len > 1) {
+        selFrom.selectedIndex = selFrom.selectedIndex === 0 ? Math.max(0, len - 2) : 0;
+        const sec = activeSec();
+        const panel = sec?.querySelector('.panel.on') || sec?.querySelector('.panel');
+        if (panel) fillTo([...panel.querySelectorAll('thead th')].map((th, i) => ({ i, name: th.textContent.trim() })));
+      }
+    }
+  });
+  ctl._onUpdate = (dirChanged) => (dirChanged ? syncStops() : compute());
+  syncStops();
 }
 
 /* ---------- next departures ---------- */

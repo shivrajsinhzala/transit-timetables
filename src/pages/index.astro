@@ -62,7 +62,7 @@ const faq = [
   ['How often are the timetables updated?', 'Every week, from the data each operator publishes. Every timetable page says when it was last refreshed and names its data source and licence.'],
 ];
 ---
-<Base title="Stopwatch: Bus, Train & Transit Schedules and Timetables" description={`Timetables for ${nf(routes)} bus, train, tram and ferry routes across ${shortList}. Next departure first, full-day schedules, works offline.`} path="" speakable={['.hero h1', '.hero .lede']}>
+<Base title="Stopwatch: Bus, Train & Transit Schedules and Timetables" description={`Timetables for ${nf(routes)} transit routes across ${all.length} countries: UK, Canada, Ireland, Australia, US and NZ. Next departure first, offline ready.`} path="" speakable={['.hero h1', '.hero .lede']}>
 <main style="padding-bottom:0">
   <section class="hero">
     <div class="wrap hero-in">
@@ -195,9 +195,42 @@ const faq = [
       </div>
     </section>
 
+    <section class="sec reveal" aria-labelledby="guides-home-h" style="padding-top:72px">
+      <div class="sec-head">
+        <div><p class="eyebrow">04 · Fare &amp; Transit Guides</p><h2 id="guides-home-h" style="margin:0">Smartcards, Fare Caps &amp; Rider Handbooks</h2></div>
+        <p><a href="/guides">All 8 guides</a> · <a href="/last-bus">Last Bus &amp; Night Service Finder</a></p>
+      </div>
+      <div class="cgrid">
+        <a class="ccard card" href="/guides/uk-bus-fares-passes">
+          <div class="top"><span class="chip">United Kingdom</span><span class="go"><Icon name="arrow-right" /></span></div>
+          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">UK Single Bus Fare Caps &amp; Concession Passes</h3><p>England GBP 3 fare caps, TfL Hopper changes, tap-on/off contactless limits, and free Scotland/Wales bus travel.</p></div>
+        </a>
+        <a class="ccard card" href="/guides/canada-transit-fares-transfers">
+          <div class="top"><span class="chip">Canada</span><span class="go"><Icon name="arrow-right" /></span></div>
+          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">Toronto PRESTO 2-Hour Window &amp; BC Transit</h3><p>Ontario One Fare free GO/TTC transfers, streetcar validation tips, and Umo DayPASS savings across BC cities.</p></div>
+        </a>
+        <a class="ccard card" href="/guides/ireland-leap-card-fares">
+          <div class="top"><span class="chip">Ireland</span><span class="go"><Icon name="arrow-right" /></span></div>
+          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">TFI 90-Minute Leap Card &amp; Dublin Connections</h3><p>Combine Dublin Bus, Go-Ahead Ireland, and Luas under one fare cap plus Student 50% and Expressway coach notes.</p></div>
+        </a>
+        <a class="ccard card" href="/guides/australia-myki-50c-fares">
+          <div class="top"><span class="chip">Australia</span><span class="go"><Icon name="arrow-right" /></span></div>
+          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">Brisbane 50c Flat Fares, Myki &amp; MetroCARD</h3><p>Queensland 50-cent network rules, Melbourne CBD Free Tram Zone limits, V/Line daily caps, and Adelaide tap-on.</p></div>
+        </a>
+        <a class="ccard card" href="/guides/airport-bus-rail-connections">
+          <div class="top"><span class="chip">Airport Transit</span><span class="go"><Icon name="arrow-right" /></span></div>
+          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">Public Buses vs Express Airport Rail Links</h3><p>Compare standard municipal links vs airport shuttles for Toronto Pearson, Dublin, Melbourne, and Queenstown.</p></div>
+        </a>
+        <a class="ccard card" href="/last-bus">
+          <div class="top"><span class="chip">Interactive Tool</span><span class="go"><Icon name="arrow-right" /></span></div>
+          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">Last Bus &amp; Night Cutoff Explorer</h3><p>Filter all 123 transit systems by post-midnight service, active city hours, Sunday trips, and first/last cutoffs.</p></div>
+        </a>
+      </div>
+    </section>
+
     <section class="sec reveal" aria-labelledby="guide-h" style="padding-top:64px">
       <div class="prose" style="max-width:none">
-        <p class="eyebrow">04 · Transit guide</p>
+        <p class="eyebrow">05 · Methodology</p>
         <h2 id="guide-h" style="margin-bottom:16px">How Stopwatch verifies and formats timetables</h2>
         <p>Every route and interchange timetable on Stopwatch is compiled from official open-data schedules (GTFS) published by transit authorities in Canada, the United Kingdom, Ireland, the United States, Australia, and New Zealand. Before publishing, short-turn deadhead runs are separated from full corridor patterns, after-midnight trips stay aligned with their service day so late-night buses remain easy to read, and each route inherits its official badge colour.</p>
         <p>Timetable conventions stay true to local riders: UK, Ireland, Australia, and New Zealand schedules use the 24-hour clock (for example 17:05), while Canada and the United States use 12-hour am/pm notation. Upcoming bank and public holiday service switches are flagged automatically on affected networks, and every page credits the publishing transport authority and licence. Read full methodology notes in <a href="/about#how-to-read">How to read a timetable</a> or report a feed update via <a href="/contact">Contact &amp; Corrections</a>.</p>

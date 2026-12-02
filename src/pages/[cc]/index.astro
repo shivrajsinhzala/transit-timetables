@@ -10,6 +10,7 @@ import RouteBadge from '../../components/RouteBadge.astro';
 import { isMain, countries, GROUPS, getSystem, busiestRoutes } from '../../lib/data.js';
 import { sharedMode, modeName, cap, plain, routeLabel, every } from '../../lib/format.js';
 import { dateFor, LANG } from '../../lib/page.js';
+import { guidesForCountry } from '../../data/guides.js';
 
 export function getStaticPaths() {
   return isMain ? countries().map((c) => ({ params: { cc: c.cc }, props: { c } })) : [];
@@ -80,6 +81,7 @@ const popular = systems.slice(0, 4).flatMap((s) => busiestRoutes(s.key, 2).map((
   return { route, url, name: `${sys.name} ${routeLabel(route)}`, sub: [plain(route.name) && plain(route.name) !== routeLabel(route) ? plain(route.name) : '', sm?.gap ? every(sm.gap) : ''].filter(Boolean).join(' · ') };
 }));
 const regionTabs = sections.length > 1 ? sections : [];
+const countryGuides = guidesForCountry(c.cc);
 
 ---
 <Base title={title} description={description} path={c.cc} pageType="CollectionPage" lang={LANG[c.cc]} cc={c.cc} speakable={['.lede', '.faq .answer']} jsonLd={[{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Stopwatch', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: c.name, item: `${SITE}/${c.cc}` }] }]}>
@@ -162,5 +164,16 @@ const regionTabs = sections.length > 1 ? sections : [];
   )}
 
   <Faq items={faq} title={`${short} ${c.word} questions`} ld={false} />
+
+  <section class="sec reveal" aria-labelledby="cg-h" style="padding-top:40px">
+    <div class="about-box">
+      <h2 id="cg-h" style="margin-bottom:10px">{c.name} Fares, Passes &amp; Rider Tools</h2>
+      <p style="margin-bottom:14px">Open our original guides for smartcards, fare caps, airport links, and post-midnight timetable rules across {c.name}, or check evening service spans in the Last Bus Finder.</p>
+      <div class="more-chips">
+        {countryGuides.map((g) => <a href={`/guides/${g.slug}`}>{g.h1}</a>)}
+        <a href="/last-bus">Last Bus &amp; Night Service Finder</a>
+      </div>
+    </div>
+  </section>
 </main>
 </Base>

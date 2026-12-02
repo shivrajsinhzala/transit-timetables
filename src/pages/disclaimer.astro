@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { SYSTEM_INDEX, countries } from '../lib/data.js';
+
+const all = countries();
+---
+<Base
+  title="Disclaimer & Open Data Notice | Stopwatch Timetables"
+  description="Independent status, scheduled GTFS accuracy limits, public holiday notices, and open-data licensing disclaimers for Stopwatch Timetables."
+  path="disclaimer"
+  pageType="WebPage"
+>
+<main class="wrap prose" style="max-width:820px">
+  <h1>Disclaimer &amp; Open Data Notice</h1>
+  <p class="lede">Stopwatch is an independent public-transport schedule directory covering {SYSTEM_INDEX.length} transit networks across {all.length} countries. Please review the scope and limits of the timetable, map, and fare information published on this site.</p>
+
+  <h2>1. No official affiliation</h2>
+  <p>Stopwatch is not affiliated with, endorsed by, sponsored by, or operated on behalf of Transport for London, Toronto Transit Commission (TTC), Transport for Ireland, Dublin Bus, Public Transport Victoria, Translink Queensland, Valley Metro, BC Transit, or any other transit operator, municipal council, or government transport authority.</p>
+  <p>Agency names, route numbers, and route badge colours appear strictly to identify official public transit services sourced from published open data.</p>
+
+  <h2>2. Scheduled timetables vs live vehicle tracking</h2>
+  <p>Departure times and stop-to-stop travel times on Stopwatch come exclusively from published General Transit Feed Specification (GTFS) schedule files. Next-departure countdowns compare the official timetable against your device clock. Stopwatch does not receive live GPS vehicle positions and cannot reflect unexpected traffic congestion, weather detours, mechanical breakdowns, driver shortages, or short-notice service cancellations.</p>
+  <p>Before critical trips such as airport connections, last buses at night, or major public holidays, verify live service disruptions directly with the operator linked in the footer of every timetable page.</p>
+
+  <h2>3. Fare guides and ticketing summaries</h2>
+  <p>Our editorial transit guides (including national fare caps, smartcard rules, and concession eligibility notes) summarize publicly available agency policies for rider convenience. Ticketing prices, fare boundaries, and discount rules change periodically: always confirm current charges on the issuing agency's official website or mobile card app prior to travel.</p>
+
+  <h2>4. Maps, coordinates, and open-data licences</h2>
+  <p>Timetable datasets remain licensed by each publishing authority under open-data licences (such as Open Government Licence v3.0 and Creative Commons CC BY 4.0) as credited on <a href="/about">About Stopwatch</a> and on each route page. Stop town boundaries incorporate GeoNames data under CC BY 4.0, and map tiles display OpenStreetMap contributors.</p>
+
+  <h2>5. Corrections and removal requests</h2>
+  <p>Information on this website is provided on an "as is" basis without warranty of uninterrupted availability or real-time completeness. If you notice an outdated feed, broken link, or attribution concern, please write to us via <a href="/contact">Contact &amp; Corrections</a> or email <a href="mailto:zalashivraj2642003@gmail.com">zalashivraj2642003@gmail.com</a>.</p>
+  <p class="small muted">Last updated 2 December 2026.</p>
+</main>
+</Base>

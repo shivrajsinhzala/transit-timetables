@@ -8,7 +8,8 @@ import Faq from '../../../components/Faq.astro';
 import Source from '../../../components/Source.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import { shardSystems, pageStops, linkedStopCodes, routeJourneys, routeEnds, pairDaily, mainRouteOf, routeConnections } from '../../../lib/data.js';
-import { routeIntro } from '../../../lib/routecopy.js';
+import { routeIntro, routeInsights } from '../../../lib/routecopy.js';
+import { guidesForCountry } from '../../../data/guides.js';
 import { clock, every, shortDate, routeLabel, runsText, place, plain, slugify, possessive, modeName, vehicle, plural, brandFor, cap, stopWord, inkFor, badgeBg } from '../../../lib/format.js';
 import { ctxFor, dateFor } from '../../../lib/page.js';
 import { duration } from '../../../lib/journey.js';
@@ -182,6 +183,9 @@ const stopHref = (code) => `${base}/stop/${encodeURIComponent(code)}`;
 const journeys = routeJourneys(system.key, route.slug, 10);
 const connections = routeConnections(system.key, route);
 const intro = routeIntro({ route, t, v, stopW, longest: along, mainDay: main, mainSummary });
+const insights = routeInsights({ route, longest: along, mainDay: main, mainSummary, t, v });
+const regionalGuide = guidesForCountry(system.cc)[0];
+const hasSegmentStops = route.directions.some((d) => d.columns.length >= 2);
 const medianTime = (p) => { const d = p.trips[p.days[0].key].map((r) => r[1] - r[0]).sort((a, b) => a - b); return d[Math.floor(d.length / 2)]; };
 
 const path = `${base.slice(1)}/${route.slug}`;
@@ -298,6 +302,31 @@ const fmtLegend = h24 ? 'Times use the 24-hour clock.' : 'Times in 12-hour forma
     </div>
   </div>
 
+  {hasSegmentStops && (
+    <div class="seg-calc js-only no-print" data-seg-calc>
+      <div class="seg-calc-head">
+        <h3><Icon name="path" /> Stop-to-Stop Ride Time &amp; Next Trip</h3>
+        <span class="small muted" data-seg-day>{main.label}</span>
+      </div>
+      <div class="seg-calc-row">
+        <div class="seg-field">
+          <label for="seg-from">Boarding {stopW}</label>
+          <select id="seg-from" data-seg-from></select>
+        </div>
+        <div class="seg-field">
+          <label for="seg-to">Alighting {stopW}</label>
+          <select id="seg-to" data-seg-to></select>
+        </div>
+        <button class="btn" type="button" data-seg-swap aria-label="Reverse stops or switch direction"><Icon name="arrows-left-right" /> Swap</button>
+      </div>
+      <div class="seg-out" data-seg-out>
+        <div class="seg-stat hi"><small>Next from stop</small><b data-seg-next>--</b></div>
+        <div class="seg-stat"><small>Segment ride time</small><b data-seg-dur>--</b></div>
+        <div class="seg-stat"><small>Last trip on segment</small><b data-seg-last>--</b></div>
+      </div>
+    </div>
+  )}
+
   {route.directions.map((dir, di) => (
     <section class="direction" id={dirNames[di].anchor} data-dir={di} data-section data-route={route.slug} data-from={place(plain(dir.columns[0].name))} data-short={route.short || ''} data-color={badgeBg(route.color)} data-text={inkFor(route.color)} data-to={dests[di]} data-at={`from ${place(plain(dir.stops[0].name))}`} data-url={`#${dirNames[di].anchor}`}>
       <div class="dir-head">
@@ -350,6 +379,17 @@ const fmtLegend = h24 ? 'Times use the 24-hour clock.' : 'Times in 12-hour forma
       ); })}
       {missing.length > 0 && <div><h3>{missing.join(', ')}</h3><p class="none">No service</p></div>}
     </div>
+    {insights.length > 0 && (
+      <div class="insights-box reveal">
+        <h3>Route Insights &amp; Schedule Notes</h3>
+        <ul class="insights-list">
+          {insights.map((line) => <li>{line}</li>)}
+        </ul>
+        <p class="small muted" style="margin:12px 0 0">
+          Planning a ride? See <a href={`/guides/${regionalGuide.slug}`}>{regionalGuide.h1}</a> or compare evening cutoffs in the <a href="/last-bus">Last Bus Finder</a>.
+        </p>
+      </div>
+    )}
   </section>
 
   {(route.exceptions.length > 0 || system.changesOn) && (

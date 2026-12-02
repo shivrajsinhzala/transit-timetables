@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Ad from '../../components/Ad.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { GUIDES } from '../../data/guides.js';
+import { COUNTRIES } from '../../lib/data.js';
+import { SITE } from '../../lib/site.js';
+
+const cats = ['Fare & Pass Guides', 'Travel Planning', 'How Timetables Work'];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Stopwatch', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE}/guides` },
+  ],
+}];
+---
+<Base
+  title="Transit Fare, Pass & Timetable Guides | Stopwatch"
+  description="Practical guides to UK bus fare caps, Toronto PRESTO transfers, Ireland Leap Cards, Australia Myki & 50c fares, airport links, and reading schedules."
+  path="guides"
+  pageType="CollectionPage"
+  jsonLd={jsonLd}
+>
+<main class="wrap">
+  <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Guides' }]} />
+
+  <section class="sys-hero in" style="padding-top:24px">
+    <div class="copy">
+      <p class="pill in"><i></i>Original Rider Handbooks · Fare Caps · Transfers</p>
+      <h1>Transit Fare, Pass &amp; Commute Guides</h1>
+      <p class="lede">Open timetable feeds tell you when a bus leaves, not which smartcard saves half your fare or when a Friday-night departure counts under Friday's schedule. These original guides fill the practical gaps across all six Stopwatch countries.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/last-bus"><Icon name="clock" /> Open Last Bus &amp; Service Finder</a>
+        <a class="btn btn-outline" href="/about#how-to-read"><Icon name="list-numbers" /> How to Read Tables</a>
+      </div>
+    </div>
+  </section>
+
+  <Ad />
+
+  {cats.map((cat) => {
+    const list = GUIDES.filter((g) => g.category === cat);
+    return (
+      <section class="sec reveal" aria-labelledby={`cat-${cat.replace(/\W+/g, '-').toLowerCase()}`}>
+        <div class="sec-head">
+          <h2 id={`cat-${cat.replace(/\W+/g, '-').toLowerCase()}`}>{cat}</h2>
+          <p>{list.length} {list.length === 1 ? 'guide' : 'guides'}</p>
+        </div>
+        <div class="cgrid">
+          {list.map((g) => (
+            <a class="ccard card" href={`/guides/${g.slug}`}>
+              <div class="top">
+                <span class="chip">{g.cc ? COUNTRIES[g.cc]?.name : 'All Regions'}</span>
+                <span class="go"><Icon name="arrow-right" /></span>
+              </div>
+              <div>
+                <h3 style="font-size:24px;line-height:1.1;margin-bottom:10px">{g.h1}</h3>
+                <p>{g.description}</p>
+              </div>
+              <div class="chips">
+                <span class="chip">{g.readTime}</span>
+                <span class="chip">Updated {g.updated}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+</main>
+</Base>

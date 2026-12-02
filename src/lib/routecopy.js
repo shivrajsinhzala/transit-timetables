@@ -98,3 +98,59 @@ export function routeIntro({ route, t, v, stopW, longest, mainDay, mainSummary }
   else out.push(`The longest direction calls at ${stopsText}.`);
   return out.join(' ');
 }
+
+/**
+ * Unique data-driven operational insights derived directly from a route's schedule matrix:
+ * peak vs off-peak run time, late-night or weekend cutoff differences, and partial trips.
+ */
+export function routeInsights({ route, longest, mainDay, mainSummary, t, v }) {
+  const insights = [];
+  const rows = longest?.schedules?.[mainDay.key] || [];
+  const timed = rows
+    .filter((r) => r[0] != null && r.at(-1) != null && r.at(-1) > r[0])
+    .map((r) => ({ start: r[0], dur: r.at(-1) - r[0] }));
+  const medianOf = (arr) => {
+    if (!arr.length) return null;
+    const s = [...arr].sort((a, b) => a - b);
+    return s[Math.floor(s.length / 2)];
+  };
+  const peak = timed.filter((x) => (x.start >= 420 && x.start <= 570) || (x.start >= 960 && x.start <= 1110)).map((x) => x.dur);
+  const offPeak = timed.filter((x) => (x.start > 570 && x.start < 960) || x.start >= 1170).map((x) => x.dur);
+  const peakMed = medianOf(peak);
+  const offMed = medianOf(offPeak);
+  const allMed = medianOf(timed.map((x) => x.dur));
+
+  if (peak.length >= 2 && offPeak.length >= 2 && peakMed != null && offMed != null && Math.abs(peakMed - offMed) >= 3) {
+    if (peakMed > offMed) {
+      insights.push(`Rush-hour travel impact: peak journeys (07:00 to 09:30 and 16:00 to 18:30) average ${minutesText(peakMed)}, about ${minutesText(peakMed - offMed)} longer than off-peak runs (${minutesText(offMed)}).`);
+    } else {
+      insights.push(`Consistent peak running: peak departures average ${minutesText(peakMed)} end to end compared to ${minutesText(offMed)} off-peak.`);
+    }
+  } else if (allMed != null) {
+    insights.push(`Scheduled end-to-end runtime stays close to ${minutesText(allMed)} across all ${longest.stops.length} stops along the main direction.`);
+  }
+
+  // Cutoff comparison across weekday vs Saturday / Sunday
+  const sat = route.days.find((d) => d.days?.includes(5));
+  const sun = route.days.find((d) => d.days?.includes(6));
+  const sunS = sun && route.summary[sun.key];
+  const satS = sat && route.summary[sat.key];
+  if (mainSummary.last >= 1440) {
+    insights.push(`Late-night service: ${mainDay.label} trips continue past midnight until ${t(mainSummary.last)} (part of the same operating day).`);
+  } else if (sunS && sun !== mainDay) {
+    const diff = mainSummary.last - sunS.last;
+    if (diff >= 15) {
+      insights.push(`Earlier Sunday finish: Sunday's last ${v} departs at ${t(sunS.last)}, which is ${minutesText(diff)} earlier than ${mainDay.label} (${t(mainSummary.last)}).`);
+    } else if (satS && sat !== mainDay && mainSummary.last - satS.last >= 15) {
+      insights.push(`Earlier Saturday finish: Saturday's last ${v} leaves at ${t(satS.last)} compared to ${t(mainSummary.last)} on ${mainDay.label}.`);
+    }
+  }
+
+  // Short-turn trips (trips missing timing columns)
+  const partialCount = rows.filter((r) => r.some((cell) => cell == null)).length;
+  if (partialCount > 0 && rows.length > partialCount) {
+    insights.push(`Partial & short-turn trips: ${partialCount} of ${rows.length} ${mainDay.label} departures start midway or terminate early (cells marked '-' in the table do not stop there).`);
+  }
+
+  return insights;
+}

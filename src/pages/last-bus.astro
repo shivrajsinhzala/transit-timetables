@@ -1,0 +1,206 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Ad from '../components/Ad.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Flag from '../components/Flag.astro';
+import Faq from '../components/Faq.astro';
+import { SYSTEM_INDEX, COUNTRIES, getSystem, isMain, countries } from '../lib/data.js';
+import { clockText } from '../lib/format.js';
+import { SITE } from '../lib/site.js';
+
+const allCountries = countries();
+const systemsData = isMain ? SYSTEM_INDEX.map((meta) => {
+  const sys = getSystem(meta.key);
+  if (!sys || !sys.routes?.length) return null;
+  const h24 = Boolean(COUNTRIES[meta.cc]?.h24);
+  const firstsAll = sys.routes.map((r) => r.summary[r.days[0]?.key]?.first).filter((m) => m != null);
+  const lastsAll = sys.routes.map((r) => r.summary[r.days[0]?.key]?.last).filter((m) => m != null);
+  const firsts = firstsAll.filter((m) => m >= 240);
+  const firstMin = firsts.length ? Math.min(...firsts) : Math.min(...firstsAll);
+  const lastMin = Math.max(...lastsAll);
+  const frequent = sys.routes.filter((r) => {
+    const s = r.summary[r.days[0]?.key];
+    return s?.gap && s.gap <= 15 && (r.days[0]?.days?.length || 0) >= 5;
+  }).length;
+  const sunRoutes = sys.routes.filter((r) => r.days.some((d) => d.days.includes(6))).length;
+  return {
+    key: meta.key,
+    cc: meta.cc,
+    name: meta.name,
+    area: meta.area,
+    tz: sys.timezone,
+    h24,
+    routes: sys.routes.length,
+    frequent,
+    sunRoutes,
+    firstMin,
+    lastMin,
+    firstText: Number.isFinite(firstMin) ? clockText(firstMin, h24) : '',
+    lastText: Number.isFinite(lastMin) ? clockText(lastMin, h24) + (lastMin >= 1440 ? ' (+1d)' : '') : '',
+    afterMidnight: lastMin >= 1440,
+  };
+}).filter(Boolean).sort((a, b) => b.routes - a.routes) : [];
+
+const nightCount = systemsData.filter((s) => s.afterMidnight).length;
+const totalRoutes = systemsData.reduce((a, s) => a + s.routes, 0);
+
+const faq = [
+  ['Why do some networks show last departures like 01:30 (+1d)?', 'Transit operators define a service day from roughly 04:00 until 03:59 the following morning. A 01:30 (+1d) departure belongs to the operating night that started the evening before rather than next morning.'],
+  ['Does Last Bus Finder show real-time delays or cancellations?', 'No. All start, span, and last-departure cutoffs reflect published GTFS schedules refreshed every week. On critical late-night or holiday connections, confirm live vehicle status with the operator.'],
+  ['Why do Sunday networks often finish earlier than Monday to Friday?', 'Weekday commuter corridors often sustain evening service past 23:00, whereas rural and suburban routes scale back on Sundays to hourly coverage ending between 18:00 and 22:00.'],
+];
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Stopwatch', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: 'Last Bus & Service Finder', item: `${SITE}/last-bus` },
+  ],
+}];
+---
+<Base
+  title="Last Bus & Night Service Finder (123 Networks) | Stopwatch"
+  description="Check tonight's last bus cutoff, post-midnight routes, Sunday coverage, and active service windows across 123 transit systems worldwide."
+  path="last-bus"
+  pageType="WebPage"
+  jsonLd={jsonLd}
+>
+<main class="wrap">
+  <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Last Bus & Service Finder' }]} />
+
+  <section class="sys-hero in" style="padding-top:24px">
+    <div class="copy">
+      <p class="pill in"><i></i>Service Cutoff Tool · 6 Countries · {totalRoutes.toLocaleString('en')} Routes</p>
+      <h1>Last Bus &amp; Night Service Explorer</h1>
+      <p class="lede">Check when transit starts, finishes, and whether after-midnight buses or Sunday services run across any of the {systemsData.length} networks covered on Stopwatch. Open any network to view individual route countdowns and stop-by-stop cutoffs.</p>
+      <div class="chips">
+        <span class="chip"><b>{systemsData.length}</b> transit networks</span>
+        <span class="chip"><b>{nightCount}</b> run past midnight</span>
+        <span class="chip"><a href="/guides/reading-night-bus-timetables" style="text-decoration:none;color:inherit">Read Night Timetable Guide</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Filter networks by last departure and country" style="padding-top:24px">
+    <div class="finder">
+      <div class="field">
+        <Icon name="magnifying-glass" />
+        <label for="lb-q" class="sr">Search city, region, or operator</label>
+        <input id="lb-q" type="search" placeholder="Filter city or operator (Toronto, Dublin, Brighton, Melbourne...)" data-lb-q />
+      </div>
+      <div class="seg" role="group" aria-label="Country filter">
+        <button type="button" data-lb-cc="" aria-pressed="true">All</button>
+        {allCountries.map((c) => <button type="button" data-lb-cc={c.cc} aria-pressed="false">{c.cc.toUpperCase()}</button>)}
+      </div>
+      <button type="button" class="switch" role="switch" aria-checked="false" data-lb-night>
+        <span class="track"></span>After-midnight only
+      </button>
+    </div>
+    <p class="small muted" style="margin:10px 2px 16px"><span data-lb-count>{systemsData.length}</span> networks shown. Times adjust to each city's local timezone and show +1d for post-midnight end-of-service times.</p>
+
+    <div class="lb-grid" data-lb-list>
+      {systemsData.map((s) => (
+        <a
+          class="lb-card card"
+          href={`/${s.key}`}
+          data-cc={s.cc}
+          data-q={`${s.name} ${s.area} ${s.cc}`.toLowerCase()}
+          data-night={s.afterMidnight ? '1' : '0'}
+          data-tz={s.tz}
+          data-first={s.firstMin}
+          data-last={s.lastMin}
+        >
+          <div class="lb-top">
+            <Flag cc={s.cc} w={26} h={17} />
+            <strong>{s.name}</strong>
+            {s.afterMidnight && <span class="chip lb-night-chip">Past midnight</span>}
+          </div>
+          <p class="lb-area">{s.area}</p>
+          <dl class="lb-stats">
+            <div><dt>First trip</dt><dd>{s.firstText}</dd></div>
+            <div><dt>Last cutoff</dt><dd>{s.lastText}</dd></div>
+            <div><dt>Routes</dt><dd>{s.routes} ({s.frequent} freq)</dd></div>
+            <div><dt>Sunday</dt><dd>{s.sunRoutes} / {s.routes}</dd></div>
+          </dl>
+          <div class="lb-status" data-lb-status>Open network timetables</div>
+        </a>
+      ))}
+    </div>
+    <p class="muted" data-lb-empty hidden style="margin-top:16px">No transit systems match those filters. Clear the search or turn off the after-midnight toggle.</p>
+  </section>
+
+  <Ad />
+
+  <section class="sec prose" style="max-width:none;padding-top:44px">
+    <h2>Planning late-night &amp; weekend journeys</h2>
+    <p>Transit service drops sharply after evening commute windows: a network whose headline last bus runs until 01:30 (+1d) often relies on one or two night trunk lines while feeder suburban routes stop at 22:00. Clicking into any network above lets you filter directly to <strong>Frequent</strong> corridors and use the interactive <strong>From Stop to To Stop</strong> calculator inside every route page to inspect the exact final departure from your boarding stop.</p>
+    <p>For regional ticketing caps, night transfer rules, and airport links, explore our <a href="/guides">Transit Fare &amp; Rider Guides</a> or review schedule limitations on the <a href="/disclaimer">Disclaimer page</a>.</p>
+  </section>
+
+  <Faq items={faq} title="Last-bus tool questions" />
+</main>
+<script>
+  (() => {
+    const qIn = document.querySelector('[data-lb-q]');
+    const list = document.querySelector('[data-lb-list]');
+    if (!list) return;
+    const cards = [...list.querySelectorAll('.lb-card')];
+    const countEl = document.querySelector('[data-lb-count]');
+    const emptyEl = document.querySelector('[data-lb-empty]');
+    const nightBtn = document.querySelector('[data-lb-night]');
+    const ccBtns = [...document.querySelectorAll('[data-lb-cc]')];
+    let cc = '', night = false;
+
+    const tzMinutes = (tz) => {
+      try {
+        const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+        const h = Number(parts.find((p) => p.type === 'hour')?.value || 0);
+        const m = Number(parts.find((p) => p.type === 'minute')?.value || 0);
+        let min = h * 60 + m;
+        if (min < 240) min += 1440;
+        return min;
+      } catch { return null; }
+    };
+
+    cards.forEach((c) => {
+      const st = c.querySelector('[data-lb-status]');
+      const min = tzMinutes(c.dataset.tz);
+      if (!st || min == null) return;
+      const first = Number(c.dataset.first), last = Number(c.dataset.last);
+      if (min >= first && min <= last) {
+        const rem = last - min;
+        st.textContent = rem <= 90 ? `In service now · network wraps up in ${rem} min` : 'In service now · view route cutoffs';
+        st.classList.add('live');
+      } else {
+        st.textContent = 'Overnight break · first trips resume at ' + c.querySelector('.lb-stats dd')?.textContent;
+      }
+    });
+
+    const apply = () => {
+      const q = (qIn?.value || '').trim().toLowerCase();
+      let vis = 0;
+      cards.forEach((c) => {
+        const show = (!cc || c.dataset.cc === cc) && (!night || c.dataset.night === '1') && (!q || (c.dataset.q || '').includes(q));
+        c.hidden = !show;
+        if (show) vis++;
+      });
+      if (countEl) countEl.textContent = String(vis);
+      if (emptyEl) emptyEl.hidden = vis > 0;
+    };
+
+    qIn?.addEventListener('input', apply);
+    ccBtns.forEach((b) => b.addEventListener('click', () => {
+      cc = b.dataset.lbCc || '';
+      ccBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    }));
+    nightBtn?.addEventListener('click', () => {
+      night = !night;
+      nightBtn.setAttribute('aria-checked', String(night));
+      apply();
+    });
+  })();
+</script>
+</Base>
