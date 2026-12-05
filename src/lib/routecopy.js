@@ -11,6 +11,7 @@
  *   sparse    (no gap, or longer)      the trips are listed: "N buses: 7:05 am, ..."
  */
 import { every, plural } from './format.js';
+import { networkFareNote } from './crosslinks.js';
 
 export function serviceClass(summary) {
   const gap = summary?.gap;
@@ -103,7 +104,7 @@ export function routeIntro({ route, t, v, stopW, longest, mainDay, mainSummary }
  * Unique data-driven operational insights derived directly from a route's schedule matrix:
  * peak vs off-peak run time, late-night or weekend cutoff differences, and partial trips.
  */
-export function routeInsights({ route, longest, mainDay, mainSummary, t, v }) {
+export function routeInsights({ system, route, longest, mainDay, mainSummary, t, v, stopW = 'stop' }) {
   const insights = [];
   const rows = longest?.schedules?.[mainDay.key] || [];
   const timed = rows
@@ -120,6 +121,12 @@ export function routeInsights({ route, longest, mainDay, mainSummary, t, v }) {
   const offMed = medianOf(offPeak);
   const allMed = medianOf(timed.map((x) => x.dur));
 
+  const spanMins = mainSummary.last > mainSummary.first ? mainSummary.last - mainSummary.first : 0;
+  const timingPts = longest?.columns?.length || 0;
+  if (spanMins >= 60 && longest?.stops?.length) {
+    insights.push(`Daily operating span: ${mainDay.label} service covers ${minutesText(spanMins)} (${t(mainSummary.first)} to ${t(mainSummary.last)}), serving ${longest.stops.length} ${stopW}s${timingPts > 2 ? ` including ${timingPts} scheduled timing points` : ''}.`);
+  }
+
   if (peak.length >= 2 && offPeak.length >= 2 && peakMed != null && offMed != null && Math.abs(peakMed - offMed) >= 3) {
     if (peakMed > offMed) {
       insights.push(`Rush-hour travel impact: peak journeys (07:00 to 09:30 and 16:00 to 18:30) average ${minutesText(peakMed)}, about ${minutesText(peakMed - offMed)} longer than off-peak runs (${minutesText(offMed)}).`);
@@ -127,7 +134,7 @@ export function routeInsights({ route, longest, mainDay, mainSummary, t, v }) {
       insights.push(`Consistent peak running: peak departures average ${minutesText(peakMed)} end to end compared to ${minutesText(offMed)} off-peak.`);
     }
   } else if (allMed != null) {
-    insights.push(`Scheduled end-to-end runtime stays close to ${minutesText(allMed)} across all ${longest.stops.length} stops along the main direction.`);
+    insights.push(`Scheduled end-to-end runtime stays close to ${minutesText(allMed)} across all ${longest.stops.length} ${stopW}s along the main direction.`);
   }
 
   // Cutoff comparison across weekday vs Saturday / Sunday
@@ -151,6 +158,9 @@ export function routeInsights({ route, longest, mainDay, mainSummary, t, v }) {
   if (partialCount > 0 && rows.length > partialCount) {
     insights.push(`Partial & short-turn trips: ${partialCount} of ${rows.length} ${mainDay.label} departures start midway or terminate early (cells marked '-' in the table do not stop there).`);
   }
+
+  const fareNote = system ? networkFareNote(system) : '';
+  if (fareNote) insights.push(fareNote);
 
   return insights;
 }

@@ -11,7 +11,8 @@ import Crumbs from '../../../components/Crumbs.astro';
 import { shardSystems, pageStops, busiestDay, hubs, regionOf, journeyPlaces, isIndexedStop } from '../../../lib/data.js';
 import { every, shortDate, routeLabel, plain, possessive, modeName, vehicle, plural, cap, stopWord } from '../../../lib/format.js';
 import { ctxFor, dateFor } from '../../../lib/page.js';
-import { guidesForCountry } from '../../../data/guides.js';
+import { GUIDES } from '../../../data/guides.js';
+import { SYSTEM_PROFILES, PRIORITY_ROUTES, RELATED_SYSTEMS, guidesForContext, cityTag } from '../../../lib/crosslinks.js';
 
 export function getStaticPaths() {
   return shardSystems().map((system) => ({ params: { cc: system.cc, system: system.slug }, props: { system } }));
@@ -54,7 +55,20 @@ const towns = journeyPlaces(system.key);
 const modes = [...new Set(system.routes.map((r) => modeName(r.type, system)))];
 const byMode = modes.length > 1 ? modes.map((m) => ({ m, n: system.routes.filter((r) => modeName(r.type, system) === m).length })) : null;
 const modeText = byMode ? byMode.map((b) => `${b.n} ${b.m} ${b.n === 1 ? routeWord : `${routeWord}s`}`).join(', ') : `${n} ${mode === 'transit' ? '' : `${mode} `}${routeWord}${n === 1 ? '' : 's'}`;
+const profile = SYSTEM_PROFILES[system.key] || null;
+const priorityList = (PRIORITY_ROUTES[system.key] || [])
+  .map((item) => ({ ...item, route: system.routes.find((r) => r.slug === item.slug) }))
+  .filter((item) => item.route);
+const relatedSystems = RELATED_SYSTEMS[system.key] || [];
+const sysGuides = guidesForContext(GUIDES, system.cc, system.key).slice(0, 4);
+const regionalGuide = sysGuides[0];
+const cTag = cityTag(system);
 const description = fit(155,
+  system.key === 'au/melbourne-trams'
+    ? `All ${n} Melbourne Trams (Yarra Trams) routes: Free Tram Zone boundaries, Fri-Sat Night Network, first & last trams (${t(Math.min(...firsts))} to ${t(Math.max(...lasts))}), and stop maps.`
+    : profile
+      ? `All ${n} ${what} ${routeWord}s (${t(Math.min(...firsts))} to ${t(Math.max(...lasts))} weekdays): ${profile.highlights[0].title.toLowerCase()}, full ${word}s, map & next ${veh}.`
+      : `All ${n} ${what} ${routeWord}s with full ${word}s, a map and the next ${veh}. First ${veh} ${t(Math.min(...firsts))}, last ${t(Math.max(...lasts))} on weekdays.`,
   `All ${n} ${what} ${routeWord}s with full ${word}s, a map and the next ${veh}. First ${veh} ${t(Math.min(...firsts))}, last ${t(Math.max(...lasts))} on weekdays.`,
   `All ${n} ${what} ${routeWord}s with full ${word}s, a map and the next ${veh}.`);
 const stopW = stopWord(system.routes.map((r) => r.type), system);
@@ -64,6 +78,7 @@ const faq = [
   [`What time do ${system.name} ${vehs} start and stop?`, `On a weekday the earliest ${routeWord} starts at ${t(Math.min(...firsts))} and the last ${veh} leaves at ${t(Math.max(...lasts))}. Each ${routeWord} page lists its own first and last ${veh} for every day.`],
   [`Does ${system.name} run on Sundays?`, sundayRoutes ? `${sundayRoutes} of the ${n} ${routeWord}s run on Sundays.${sundayRoutes < n ? ' The others do not; their pages say which days they run.' : ''}` : `No. None of the ${n} ${routeWord}s run on Sundays in the current ${word}.`],
   ...(holidays.length ? [[`Does ${system.name} run on public holidays?`, `${holidays.map((h) => `${h.holiday} (${shortDate(h.date)})`).join(' and ')} run a different ${word} on most ${routeWord}s. Each ${routeWord} page says which one.`]] : []),
+  ...(profile ? [[`How do fares & smartcards work on ${system.name}?`, `${profile.highlights[0].title}: ${profile.highlights[0].body}${profile.highlights[1] ? ` ${profile.highlights[1].body}` : ''}`]] : []),
   [`Is there a ${system.name} ${routeWord} map?`, `Yes. Open the map on this page to see every ${routeWord}, and open a ${routeWord} to see its ${stopW}s on the map.`],
   [`Where do the ${system.name} times come from?`, `From the open ${word} data published by ${plain(system.attribution?.text)}, refreshed ${dateFor(system.builtOn, system.cc)}. These are scheduled times, not live arrivals.`],
 ];
@@ -84,7 +99,6 @@ const modeOf = (r) => modeName(r.type, system);
 const modeChips = byMode ? byMode.map((b) => b.m) : [];
 const iconFor = (mm) => (/subway|metro/.test(mm) ? 'subway' : /tram|streetcar/.test(mm) ? 'tram' : /ferry/.test(mm) ? 'ferry' : /train|rail/.test(mm) ? 'rail' : 'bus');
 const searchText = (r) => `${r.short || ''} ${plain(r.label || r.name || routeLabel(r))}`.toLowerCase();
-const regionalGuide = guidesForCountry(system.cc)[0];
 
 ---
 <Base title={title} description={description} path={base.slice(1)} jsonLd={jsonLd} og={system.key} pageType="CollectionPage" speakable={['.lede', '.faq .answer']} system={system}>
@@ -124,6 +138,37 @@ const regionalGuide = guidesForCountry(system.cc)[0];
     <h2 style="font-size:28px;margin-bottom:14px">Your saved {system.name} {stopW}s</h2>
     <ul class="saved-list"></ul>
   </section>
+
+  {priorityList.length > 0 && (
+    <section class="sec reveal" aria-labelledby="prio-h" style="padding-top:24px">
+      <div class="sec-head">
+        <h2 id="prio-h" style="font-size:28px;margin:0">Popular {cTag || system.name} {routeWord}s</h2>
+        <p>Most searched {word}s on this network</p>
+      </div>
+      <ul class="rgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))">
+        {priorityList.map((p) => (
+          <li><a class="rcard card" href={`${base}/${p.slug}`}><RouteBadge route={p.route} size="md" /><span class="t">{p.label}<small>{p.desc}</small></span></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {profile && (
+    <section class="sec reveal" aria-labelledby="sys-prof-h" style="padding-top:24px">
+      <div class="about-box">
+        <h2 id="sys-prof-h" style="margin-bottom:10px">{profile.heading}</h2>
+        <p style="margin-bottom:16px">{profile.summary}</p>
+        <div class="glance">
+          {profile.highlights.map((h) => (
+            <div>
+              <h3>{h.title}</h3>
+              <p style="margin:0;font-size:14px;color:var(--ink2)">{h.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="sec" aria-labelledby="rf-h" data-finder>
     <div class="sec-head reveal">
@@ -203,10 +248,33 @@ const regionalGuide = guidesForCountry(system.cc)[0];
   )}
 
   <Faq items={faq} title={`${system.name} questions`} />
+  {relatedSystems.length > 0 && (
+    <section class="sec reveal" aria-labelledby="rel-sys-h" style="padding-top:24px">
+      <h2 id="rel-sys-h" style="font-size:26px;margin-bottom:12px">Connecting {cTag || x.c.name} networks</h2>
+      <div class="list-cols">
+        <ul class="list">
+          {relatedSystems.slice(0, Math.ceil(relatedSystems.length / 2)).map((rs) => (
+            <li><a href={`/${rs.key}`}><span>{rs.name}<span class="meta">{rs.note}</span></span><Icon name="arrow-right" class="go-i" /></a></li>
+          ))}
+        </ul>
+        {relatedSystems.length > 1 && (
+          <ul class="list">
+            {relatedSystems.slice(Math.ceil(relatedSystems.length / 2)).map((rs) => (
+              <li><a href={`/${rs.key}`}><span>{rs.name}<span class="meta">{rs.note}</span></span><Icon name="arrow-right" class="go-i" /></a></li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  )}
   {regionalGuide && (
     <div class="about-box reveal" style="margin-top:20px">
       <h2 style="font-size:20px;margin:0 0 6px">Fares, Transfers &amp; Night Cutoffs</h2>
-      <p style="margin:0 0 12px">Need fare caps, smartcard transfer rules, or to check post-midnight service? Read <a href={`/guides/${regionalGuide.slug}`}>{regionalGuide.h1}</a> or use the <a href="/last-bus">Last Bus &amp; Service Finder</a>.</p>
+      <p style="margin:0 0 12px">Read practical smartcard rules, Free Tram Zone limits, and fare caps or check post-midnight service in the Last Bus Finder:</p>
+      <div class="more-chips">
+        {sysGuides.map((g) => <a href={`/guides/${g.slug}`}>{g.h1}</a>)}
+        <a href="/last-bus">Last Bus &amp; Service Finder</a>
+      </div>
     </div>
   )}
   <Source system={system} extra="Disruptions and service alerts are published by the operator." />

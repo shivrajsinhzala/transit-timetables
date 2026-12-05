@@ -9,7 +9,8 @@ import Source from '../../../components/Source.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import { shardSystems, pageStops, linkedStopCodes, routeJourneys, routeEnds, pairDaily, mainRouteOf, routeConnections } from '../../../lib/data.js';
 import { routeIntro, routeInsights } from '../../../lib/routecopy.js';
-import { guidesForCountry } from '../../../data/guides.js';
+import { GUIDES } from '../../../data/guides.js';
+import { cityTag, PRIORITY_ROUTES, RELATED_SYSTEMS, guidesForContext } from '../../../lib/crosslinks.js';
 import { clock, every, shortDate, routeLabel, runsText, place, plain, slugify, possessive, modeName, vehicle, plural, brandFor, cap, stopWord, inkFor, badgeBg } from '../../../lib/format.js';
 import { ctxFor, dateFor } from '../../../lib/page.js';
 import { duration } from '../../../lib/journey.js';
@@ -66,7 +67,18 @@ const whereOf = (r) => {
 };
 const where = whereOf(route);
 const shorten = (w) => w.replace(/\s*\([^)]*\)/g, '').replace(/\s+via\s.*$/i, '').trim();
+const tighten = (w) => w
+  .replace(/\bVictoria Harbour Docklands\b/gi, 'Docklands')
+  .replace(/\bWaterfront City Docklands\b/gi, 'Docklands')
+  .replace(/\bCentral Pier Docklands\b/gi, 'Docklands')
+  .replace(/\bMelbourne University\b/gi, 'Melbourne Uni')
+  .replace(/\bFlinders Street\b/gi, 'Flinders St')
+  .replace(/\bUpper Mt Gravatt\b/gi, 'Mt Gravatt')
+  .replace(/\s+(Railway Station|Bus Station|Station|Shopping Centre|Interchange)\b/gi, '')
+  .trim();
 const shortWhere = shorten(where);
+const tightWhere = tighten(shortWhere);
+const cTag = cityTag(system);
 // Only an "A to B" leads the title: a corridor name stays as it was ("Phoenix Valley Metro Bus
 // Route 7 Schedule: 7th St" is our best-clicked title, and riders there search the street).
 const a2b = Boolean(num) && / to /.test(where);
@@ -107,14 +119,36 @@ const twinQs = byDays ? [twinQ, daysOf(route, true)] : [twinQ];
 // Australians search "<n> bus route" as often as "<n> bus timetable" (Search Console, Oct-Nov
 // 2026): their titles say both, "Route 400 Bus Timetable: ...", while room allows.
 const auNum = system.cc === 'au' && num ? `Route ${num}` : '';
+const tightUnique = !system.routes.some((r) => r !== route && same(r.short, route.short) && tighten(shorten(whereOf(r))) === tightWhere);
+const cityLabel = cTag && !where.toLowerCase().includes(cTag.toLowerCase()) ? cTag : '';
+const useTight = tightUnique ? tightWhere : shortWhere;
+const town = townOf(route);
 const titles = a2b
-  ? [...(auNum ? [`${auNum} ${Word}: ${where} (${system.name})`, `${auNum} ${Word}: ${shortWhere} (${system.name})`, `${auNum} ${Word}: ${where}`, `${auNum} ${Word}: ${shortWhere}`] : []),
-    `${num} ${Word}: ${where} (${system.name})`, `${num} ${Word}: ${shortWhere} (${system.name})`, `${num} ${Word}: ${where}`, `${num} ${Word}: ${shortWhere}`, `${num} ${Word} (${system.name})`]
+  ? [...(auNum
+      ? [
+          ...(cityLabel ? [`${auNum} ${Word}: ${useTight} (${cityLabel})`, `${num} ${Word}: ${useTight} (${cityLabel})`, `${cityLabel} ${num} ${Word}: ${useTight}`] : []),
+          `${auNum} ${Word}: ${where} (${system.name})`,
+          `${auNum} ${Word}: ${shortWhere} (${system.name})`,
+          `${auNum} ${Word}: ${useTight} (${system.name})`,
+          ...(town && cityLabel ? [`${auNum} ${Word}: ${town} (${cityLabel})`, `${num} ${Word}: ${town} (${cityLabel})`] : []),
+          ...(town ? [`${auNum} ${Word}: ${town}`, `${num} ${Word}: ${town}`] : []),
+          ...(cityLabel && tightUnique ? [`${auNum} ${Word}: ${where}`, `${auNum} ${Word} (${cityLabel})`, `${num} ${Word} (${cityLabel})`] : [`${auNum} ${Word}: ${where}`, `${auNum} ${Word}: ${shortWhere}`]),
+        ]
+      : []),
+    ...(cityLabel ? [`${num} ${Word}: ${useTight} (${cityLabel})`, `${num} ${Word} ${cityLabel}: ${useTight}`] : []),
+    `${num} ${Word}: ${where} (${system.name})`, `${num} ${Word}: ${shortWhere} (${system.name})`, `${num} ${Word}: ${where}`, `${num} ${Word}: ${shortWhere}`,
+    ...(town && cityLabel ? [`${num} ${Word}: ${town} (${cityLabel})`] : []),
+    ...(town ? [`${num} ${Word}: ${town}`] : []),
+    `${num} ${Word} (${system.name})`]
   : [`${head} ${Word}${name ? `: ${name}` : ''}`,
+    ...(num && sub && cityLabel ? [`${num} ${Word} (${cityLabel}): ${shortName}`] : []),
     ...(num && sub ? [`${num} ${Word}: ${sub}`, `${num} ${Word}: ${shortName}`] : []),
     `${head} ${Word} and Map`, `${head} ${Word}`, `${label} ${Word} (${system.name})`, `${label} ${Word}`];
 const plainTitle = twinQ
-  ? fit(60, ...twinQs.flatMap((q) => titles.filter((c) => !c.endsWith(`(${system.name})`) && !c.endsWith(' and Map')).map((c) => `${c} (${q})`)))
+  ? fit(60,
+      ...twinQs.flatMap((q) => titles.filter((c) => !c.endsWith(')') && !c.endsWith(' and Map')).map((c) => `${c} (${q})`)),
+      ...(auNum ? [`${auNum} ${Word} (${twinQ})`] : []),
+      `${num || label} ${Word} (${twinQ})`)
   : fit(60, ...titles);
 // The brand only when the whole title still fits a result line.
 const title = plainTitle.length + 12 <= 60 ? `${plainTitle} | Stopwatch` : plainTitle;
@@ -128,10 +162,12 @@ const h1 = !twinQ ? h1Base : h1Base.endsWith(')') ? h1Base.replace(/\)$/, `, ${t
 // 2:35 pm, last 2:35 pm" read as a bug in the snippet of our most-shown Phoenix page.
 const once = mainSummary.first === mainSummary.last;
 const span = once ? `one ${v} a day, at ${t(mainSummary.first)}` : `first ${v} ${t(mainSummary.first)}, last ${t(mainSummary.last)}`;
+const shortId = sharedNum && route.short ? `Route ${route.short}` : label;
 const description = fit(155,
   `${system.name} ${label}${name ? ` ${name}` : ''} ${word}: ${span} ${main.label}${mainSummary.gap ? `, ${every(mainSummary.gap)}` : ''}. All ${stopW}s, both directions, map and next ${v}.`,
   `${system.name} ${label} ${word}: ${span} ${main.label}${mainSummary.gap ? `, ${every(mainSummary.gap)}` : ''}. All ${stopW}s, map and next ${v}.`,
-  `${system.name} ${label} ${word}: ${span} ${main.label}. All ${stopW}s and next ${v}.`);
+  `${system.name} ${shortId} ${word}: ${span} ${main.label}. All ${stopW}s and next ${v}.`,
+  `${system.name} ${shortId} ${word}: ${span}. ${cap(stopW)}s and next ${v}.`);
 
 // A minor variant ("7S": one school trip on Route 7) sends riders and Google to its main route.
 const mainRoute = mainRouteOf(system.key, route.slug);
@@ -183,8 +219,10 @@ const stopHref = (code) => `${base}/stop/${encodeURIComponent(code)}`;
 const journeys = routeJourneys(system.key, route.slug, 10);
 const connections = routeConnections(system.key, route);
 const intro = routeIntro({ route, t, v, stopW, longest: along, mainDay: main, mainSummary });
-const insights = routeInsights({ route, longest: along, mainDay: main, mainSummary, t, v });
-const regionalGuide = guidesForCountry(system.cc)[0];
+const insights = routeInsights({ system, route, longest: along, mainDay: main, mainSummary, t, v, stopW });
+const sysGuides = guidesForContext(GUIDES, system.cc, system.key).slice(0, 3);
+const relatedSys = RELATED_SYSTEMS[system.key] || [];
+const topRouteChips = (PRIORITY_ROUTES[system.key] || []).filter((p) => p.slug !== route.slug).slice(0, 6);
 const hasSegmentStops = route.directions.some((d) => d.columns.length >= 2);
 const medianTime = (p) => { const d = p.trips[p.days[0].key].map((r) => r[1] - r[0]).sort((a, b) => a - b); return d[Math.floor(d.length / 2)]; };
 
@@ -385,9 +423,10 @@ const fmtLegend = h24 ? 'Times use the 24-hour clock.' : 'Times in 12-hour forma
         <ul class="insights-list">
           {insights.map((line) => <li>{line}</li>)}
         </ul>
-        <p class="small muted" style="margin:12px 0 0">
-          Planning a ride? See <a href={`/guides/${regionalGuide.slug}`}>{regionalGuide.h1}</a> or compare evening cutoffs in the <a href="/last-bus">Last Bus Finder</a>.
-        </p>
+        <div class="more-chips" style="margin-top:12px">
+          {sysGuides.map((g) => <a href={`/guides/${g.slug}`}>{g.h1}</a>)}
+          <a href="/last-bus">Last Bus &amp; Night Service Finder</a>
+        </div>
       </div>
     )}
   </section>
@@ -463,6 +502,24 @@ const fmtLegend = h24 ? 'Times use the 24-hour clock.' : 'Times in 12-hour forma
   <Source system={system} extra="These are scheduled times; disruptions and service alerts are published by the operator." />
 
   <Ad slot="9765370376" />
+
+  {(relatedSys.length > 0 || topRouteChips.length > 0) && (
+    <section class="sec reveal" aria-labelledby="cross-h" style="padding-top:16px">
+      <div class="about-box">
+        <h2 id="cross-h" style="font-size:22px;margin:0 0 10px">More {cTag || system.name} {word}s &amp; connecting networks</h2>
+        {topRouteChips.length > 0 && (
+          <div class="more-chips" style="margin-bottom:12px">
+            {topRouteChips.map((p) => <a href={`${base}/${p.slug}`}>{p.label}</a>)}
+          </div>
+        )}
+        {relatedSys.length > 0 && (
+          <div class="more-chips">
+            {relatedSys.map((rs) => <a href={`/${rs.key}`}>{rs.name}</a>)}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
 
   {others.length > 0 && (
     <section class="sec reveal" aria-labelledby="other-h">

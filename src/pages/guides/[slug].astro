@@ -18,8 +18,20 @@ export function getStaticPaths() {
 }
 
 const { guide } = Astro.props;
-const related = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 4);
+const related = [
+  ...GUIDES.filter((g) => g.slug !== guide.slug && guide.cc && g.cc === guide.cc),
+  ...GUIDES.filter((g) => g.slug !== guide.slug && (!guide.cc || g.cc !== guide.cc)),
+].slice(0, 4);
 const cInfo = guide.cc ? countries().find((x) => x.cc === guide.cc) : null;
+const asideSystems = cInfo
+  ? (cInfo.cc === 'au'
+      ? [...cInfo.systems].sort((a, b) => {
+          const rank = (k) => ({ 'au/melbourne-trams': 0, 'au/melbourne-buses': 1, 'au/melbourne-trains': 2, 'au/skybus': 3, 'au/brisbane': 4, 'au/adelaide': 5, 'au/vline-trains': 6 }[k] ?? 99);
+          return rank(a.key) - rank(b.key) || b.routes - a.routes;
+        })
+      : [...cInfo.systems].sort((a, b) => b.routes - a.routes)
+    ).slice(0, 8)
+  : [];
 const path = `guides/${guide.slug}`;
 
 const jsonLd = [
@@ -37,7 +49,7 @@ const jsonLd = [
     '@type': 'Article',
     headline: guide.h1,
     description: guide.description,
-    dateModified: '2026-12-02',
+    dateModified: '2026-12-06',
     author: { '@type': 'Person', name: 'Shivrajsinh Zala', url: 'https://shivrajsinh.in' },
     publisher: { '@id': `${SITE}/#organization` },
   },
@@ -47,7 +59,7 @@ const jsonLd = [
   title={guide.title}
   description={guide.description}
   path={path}
-  modified="2026-12-02"
+  modified="2026-12-06"
   jsonLd={jsonLd}
 >
 <main class="wrap">
@@ -66,7 +78,8 @@ const jsonLd = [
   </section>
 
   {guide.highlights.length > 0 && (
-    <section class="sec" aria-label="Key takeaways" style="padding-top:16px">
+    <section class="sec" aria-labelledby="guide-highlights" style="padding-top:16px">
+      <h2 id="guide-highlights" class="sr">Key takeaways</h2>
       <div class="glance">
         {guide.highlights.map((h) => (
           <div>
@@ -89,7 +102,15 @@ const jsonLd = [
           {sec.paragraphs.map((p) => <p>{p}</p>)}
         </section>
       ))}
-      <p class="small muted">Note: Ticketing policies and caps are summarized for convenience from operator publications. Verify exact fare rules before travel (<a href="/disclaimer">Disclaimer</a>).</p>
+      {guide.quickLinks?.length > 0 && (
+        <section style="padding-top:12px">
+          <h2>Direct Timetable Links</h2>
+          <div class="more-chips" style="margin-top:8px">
+            {guide.quickLinks.map((q) => <a href={q.href}>{q.label}</a>)}
+          </div>
+        </section>
+      )}
+      <p class="small muted" style="margin-top:20px">Note: Ticketing policies and caps are summarized for convenience from operator publications. Verify exact fare rules before travel (<a href="/disclaimer">Disclaimer</a>).</p>
     </article>
 
     <aside style="flex:1 1 280px;display:flex;flex-direction:column;gap:16px">
@@ -103,11 +124,11 @@ const jsonLd = [
         </div>
       </div>
 
-      {cInfo && (
+      {asideSystems.length > 0 && (
         <div class="about-box">
-          <h2 style="font-size:20px;margin:0 0 10px">Biggest {cInfo.name} networks</h2>
+          <h2 style="font-size:20px;margin:0 0 10px">Key {cInfo.name} networks</h2>
           <ul class="list">
-            {[...cInfo.systems].sort((a, b) => b.routes - a.routes).slice(0, 6).map((s) => (
+            {asideSystems.map((s) => (
               <li><a href={`/${s.key}`}><span>{s.name}<span class="meta">{s.routes} routes · {s.area}</span></span><Icon name="arrow-right" class="go-i" /></a></li>
             ))}
           </ul>

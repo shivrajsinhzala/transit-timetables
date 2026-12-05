@@ -58,7 +58,16 @@ const robotsNoindex = noindex || !indexable(path);
 const adsOn = !robotsNoindex;
 // Countries by size, as the header and menu list them.
 const byRoutes = [...allCountries].map((c) => ({ ...c, routes: c.systems.reduce((a, s) => a + s.routes, 0) })).sort((a, b) => b.routes - a.routes);
-const popular = FEATURED.map((f) => ({ href: `/${f.key}`, name: SYSTEM_INDEX.find((s) => s.key === f.key)?.name || f.city }));
+const popularExtra = [
+  { href: '/au/melbourne-trains', name: 'Melbourne Trains' },
+  { href: '/au/melbourne-buses', name: 'Melbourne Buses' },
+  { href: '/au/brisbane', name: 'Brisbane Translink' },
+  { href: '/au/adelaide', name: 'Adelaide Metro' },
+];
+const popular = [
+  ...FEATURED.map((f) => ({ href: `/${f.key}`, name: SYSTEM_INDEX.find((s) => s.key === f.key)?.name || f.city })),
+  ...popularExtra,
+];
 
 /*
  * One entity graph for the whole site: the site, the organisation behind it and its founder,
@@ -189,6 +198,7 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wg
       <nav aria-label="Stopwatch">
         <h3>Stopwatch</h3>
         <a href="/guides">Fare &amp; Transit Guides</a>
+        <a href="/guides/melbourne-free-tram-zone-timetable">Melbourne Free Tram Zone</a>
         <a href="/last-bus">Last Bus Finder</a>
         <a href="/about">About</a>
         <a href="/about#how-to-read">How to read a timetable</a>

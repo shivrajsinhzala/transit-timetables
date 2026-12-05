@@ -10,7 +10,8 @@ import RouteBadge from '../../components/RouteBadge.astro';
 import { isMain, countries, GROUPS, getSystem, busiestRoutes } from '../../lib/data.js';
 import { sharedMode, modeName, cap, plain, routeLabel, every } from '../../lib/format.js';
 import { dateFor, LANG } from '../../lib/page.js';
-import { guidesForCountry } from '../../data/guides.js';
+import { GUIDES } from '../../data/guides.js';
+import { COUNTRY_SPOTLIGHTS, COUNTRY_GUIDES_COPY, guidesForContext } from '../../lib/crosslinks.js';
 
 export function getStaticPaths() {
   return isMain ? countries().map((c) => ({ params: { cc: c.cc }, props: { c } })) : [];
@@ -75,13 +76,21 @@ const faq = [
 // ---- redesign ----
 const initials = (nm) => nm.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-const popular = systems.slice(0, 4).flatMap((s) => busiestRoutes(s.key, 2).map(({ route, url }) => {
-  const sys = getSystem(s.key);
-  const sm = route.summary[route.days[0].key];
-  return { route, url, name: `${sys.name} ${routeLabel(route)}`, sub: [plain(route.name) && plain(route.name) !== routeLabel(route) ? plain(route.name) : '', sm?.gap ? every(sm.gap) : ''].filter(Boolean).join(' · ') };
-}));
+const spotlights = COUNTRY_SPOTLIGHTS[c.cc];
+const popular = spotlights?.length
+  ? spotlights.map((sp) => {
+      const sys = getSystem(sp.key);
+      const r = sys?.routes?.find((x) => x.slug === sp.slug);
+      return r ? { route: r, url: `/${sp.key}/${sp.slug}`, name: sp.title, sub: sp.sub } : null;
+    }).filter(Boolean)
+  : systems.slice(0, 4).flatMap((s) => busiestRoutes(s.key, 2).map(({ route, url }) => {
+      const sys = getSystem(s.key);
+      const sm = route.summary[route.days[0].key];
+      return { route, url, name: `${sys.name} ${routeLabel(route)}`, sub: [plain(route.name) && plain(route.name) !== routeLabel(route) ? plain(route.name) : '', sm?.gap ? every(sm.gap) : ''].filter(Boolean).join(' · ') };
+    }));
 const regionTabs = sections.length > 1 ? sections : [];
-const countryGuides = guidesForCountry(c.cc);
+const countryGuides = guidesForContext(GUIDES, c.cc);
+const countryCopy = COUNTRY_GUIDES_COPY[c.cc];
 
 ---
 <Base title={title} description={description} path={c.cc} pageType="CollectionPage" lang={LANG[c.cc]} cc={c.cc} speakable={['.lede', '.faq .answer']} jsonLd={[{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Stopwatch', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: c.name, item: `${SITE}/${c.cc}` }] }]}>
@@ -167,8 +176,11 @@ const countryGuides = guidesForCountry(c.cc);
 
   <section class="sec reveal" aria-labelledby="cg-h" style="padding-top:40px">
     <div class="about-box">
-      <h2 id="cg-h" style="margin-bottom:10px">{c.name} Fares, Passes &amp; Rider Tools</h2>
-      <p style="margin-bottom:14px">Open our original guides for smartcards, fare caps, airport links, and post-midnight timetable rules across {c.name}, or check evening service spans in the Last Bus Finder.</p>
+      <h2 id="cg-h" style="margin-bottom:10px">{countryCopy ? countryCopy.heading : `${c.name} Fares, Passes & Rider Tools`}</h2>
+      {countryCopy
+        ? countryCopy.paragraphs.map((p) => <p style="margin-bottom:12px">{p}</p>)
+        : <p style="margin-bottom:14px">Open our original guides for smartcards, fare caps, airport links, and post-midnight timetable rules across {c.name}, or check evening service spans in the Last Bus Finder.</p>
+      }
       <div class="more-chips">
         {countryGuides.map((g) => <a href={`/guides/${g.slug}`}>{g.h1}</a>)}
         <a href="/last-bus">Last Bus &amp; Night Service Finder</a>
