@@ -258,12 +258,12 @@ export const RELATED_SYSTEMS = {
 export const SYSTEM_PROFILES = {
   'au/melbourne-trams': {
     heading: 'Operating hours, Free Tram Zone & Myki rules',
-    summary: 'Melbourne operates 24 Yarra Trams routes across the CBD and inner suburbs under Transport Victoria (PTV). Normal daytime trams start around 5:00 am on weekdays (about 6:00 am Saturday and 7:00 am Sunday) and run until roughly 12:30 am or 1:00 am, with Friday and Saturday Night Network trams running half-hourly overnight on Routes 11, 19, 67, 75, 86, 96, and 109.',
+    summary: 'Melbourne operates 24 Yarra Trams routes across the CBD and inner suburbs under Transport Victoria (PTV). Weekday services start as early as 4:11 am to 5:55 am and finish roughly between 12:01 am and 1:23 am Mon-Thu, while 6 core Friday-Saturday Night Network routes (19, 67, 75, 86, 96, and 109) run through early morning past 2:33 am to 3:28 am.',
     highlights: [
-      { title: 'CBD Free Tram Zone', body: 'Trams are free inside the CBD perimeter (Queen Victoria Market, Docklands, Spring St, and Flinders St). Do not touch on if your entire tram trip starts and ends inside the signed free zone.' },
-      { title: 'Tram-only Zone 1 cap', body: 'All suburban Melbourne tram travel is billed at the lower Myki Zone 1 fare, even on lines that reach Zone 2 suburbs such as Box Hill (Route 109) or Vermont South (Route 75).' },
-      { title: 'Touch on only on trams', body: 'When boarding outside the Free Tram Zone, touch on your Myki when entering and do not touch off, unless your trip stays strictly within Zone 2 on rail/bus.' },
-      { title: 'Route 35 City Circle', body: 'Route 35 circles the CBD edge free every day in heritage W-class trams, meeting Flinders Street Station, Federation Square, Parliament, and Docklands.' },
+      { title: 'CBD Free Tram Zone', body: 'Trams are free inside the CBD perimeter (Queen Victoria Market, Docklands, Spring St, and Flinders St). Do not touch on if your entire tram trip starts and ends inside the signed free zone (Routes 78 & 82 stay outside the CBD).' },
+      { title: 'Tram-only Zone 1 cap', body: 'All suburban Melbourne tram travel is billed at the lower Myki Zone 1 fare, even on lines that reach outer suburbs such as Box Hill (Route 109) or Bundoora (Route 86).' },
+      { title: 'Touch on only on trams', body: 'When boarding outside the Free Tram Zone, touch on your Myki when entering and do not touch off, unless transferring onto rail or bus outside Zone 1.' },
+      { title: 'Route 35 City Circle', body: 'Route 35 circles the CBD edge free every day between 9:39 am and 4:51 pm; after 5:00 pm regular Routes 30, 70, 75, 86, and 96 remain free inside the same CBD boundary.' },
     ],
   },
   'au/melbourne-buses': {
@@ -418,15 +418,113 @@ export function networkFareNote(system) {
   return '';
 }
 
+export const MELBOURNE_TRAM_NIGHT_ROUTES = new Set(['route-19', 'route-67', 'route-75', 'route-86', 'route-96', 'route-109']);
+export const MELBOURNE_TRAM_NO_FREE_ZONE = new Set(['route-78', 'route-82']);
+export const MELBOURNE_TRAM_SILO_GUIDES = [
+  'melbourne-free-tram-zone-timetable',
+  'melbourne-night-trams-last-tram-times',
+  'melbourne-tram-cbd-corridors-landmarks',
+  'melbourne-myki-tram-fares-visitors',
+];
+
+export const MELBOURNE_TRAM_CORRIDORS = [
+  {
+    id: 'bourke-docklands',
+    title: 'Bourke Street & Docklands Spine',
+    short: 'Bourke St Corridor',
+    summary: 'Cross-city trunk routes running along Bourke Street Mall past Parliament, Southern Cross Station, and Docklands.',
+    routes: [
+      { slug: 'route-86', label: 'Route 86', desc: 'Bundoora RMIT - Waterfront City Docklands (Night Network)' },
+      { slug: 'route-96', label: 'Route 96', desc: 'East Brunswick - St Kilda Beach (Night Network)' },
+    ],
+  },
+  {
+    id: 'collins-docklands',
+    title: 'Collins Street & Docklands Spine',
+    short: 'Collins St Corridor',
+    summary: 'Frequent commercial-core trams linking Victoria Harbour Docklands and Southern Cross with inner-east and bayside suburbs.',
+    routes: [
+      { slug: 'route-109', label: 'Route 109', desc: 'Box Hill - Port Melbourne (Night Network)' },
+      { slug: 'route-11', label: 'Route 11', desc: 'West Preston - Victoria Harbour Docklands' },
+      { slug: 'route-12', label: 'Route 12', desc: 'Victoria Gardens - St Kilda (Fitzroy St)' },
+      { slug: 'route-48', label: 'Route 48', desc: 'North Balwyn - Victoria Harbour Docklands' },
+    ],
+  },
+  {
+    id: 'swanston-st-kilda',
+    title: 'Swanston Street & St Kilda Road Spine',
+    short: 'Swanston St Corridor',
+    summary: 'Melbourne\'s highest-capacity north-south axis past Melbourne University, Melbourne Central, Bourke St Mall, and Flinders St Station.',
+    routes: [
+      { slug: 'route-1', label: 'Route 1', desc: 'East Coburg - South Melbourne Beach' },
+      { slug: 'route-3', label: 'Route 3', desc: 'Melbourne University - East Malvern' },
+      { slug: 'route-5', label: 'Route 5', desc: 'Melbourne University - Malvern' },
+      { slug: 'route-6', label: 'Route 6', desc: 'Moreland - Glen Iris' },
+      { slug: 'route-16', label: 'Route 16', desc: 'Melbourne University - Kew' },
+      { slug: 'route-64', label: 'Route 64', desc: 'Melbourne University - East Brighton' },
+      { slug: 'route-67', label: 'Route 67', desc: 'Melbourne University - Carnegie (Night Network)' },
+      { slug: 'route-72', label: 'Route 72', desc: 'Melbourne University - Camberwell' },
+    ],
+  },
+  {
+    id: 'elizabeth-northwest',
+    title: 'Elizabeth Street & North-West Spine',
+    short: 'Elizabeth St Corridor',
+    summary: 'Direct northern and north-western tram corridors terminating at Flinders Street Station via Queen Victoria Market.',
+    routes: [
+      { slug: 'route-19', label: 'Route 19', desc: 'North Coburg - Flinders Street Station (Night Network)' },
+      { slug: 'route-57', label: 'Route 57', desc: 'West Maribyrnong - Flinders Street Station' },
+      { slug: 'route-59', label: 'Route 59', desc: 'Airport West - Flinders Street Station' },
+    ],
+  },
+  {
+    id: 'flinders-cross-suburban',
+    title: 'City Circle, Flinders & Cross-Suburban',
+    short: 'Flinders & Cross-Suburban',
+    summary: 'Heritage Free City Circle loop, Flinders/La Trobe east-west trams, plus non-CBD suburban links in Chapel St and Footscray.',
+    routes: [
+      { slug: 'route-35', label: 'Route 35', desc: 'City Circle (Free Tourist Tram until 4:51 pm)' },
+      { slug: 'route-30', label: 'Route 30', desc: 'St Vincents Plaza - Central Pier Docklands' },
+      { slug: 'route-58', label: 'Route 58', desc: 'West Coburg - Toorak' },
+      { slug: 'route-70', label: 'Route 70', desc: 'Waterfront City Docklands - Wattle Park' },
+      { slug: 'route-75', label: 'Route 75', desc: 'Vermont South - Central Pier Docklands (Night Network)' },
+      { slug: 'route-78', label: 'Route 78', desc: 'North Richmond - Balaclava (Chapel St cross-suburban)' },
+      { slug: 'route-82', label: 'Route 82', desc: 'Moonee Ponds - Footscray (Inner-west cross-suburban)' },
+    ],
+  },
+];
+
+export function melbourneTramInfo(slug) {
+  const corridor = MELBOURNE_TRAM_CORRIDORS.find((c) => c.routes.some((r) => r.slug === slug));
+  if (!corridor) return null;
+  const isNightTram = MELBOURNE_TRAM_NIGHT_ROUTES.has(slug);
+  const isCityCircle = slug === 'route-35';
+  const outsideFreeZone = MELBOURNE_TRAM_NO_FREE_ZONE.has(slug);
+  const siblings = corridor.routes.filter((r) => r.slug !== slug);
+  const nightPeers = MELBOURNE_TRAM_CORRIDORS
+    .flatMap((c) => c.routes)
+    .filter((r) => MELBOURNE_TRAM_NIGHT_ROUTES.has(r.slug) && r.slug !== slug && !siblings.some((s) => s.slug === r.slug));
+  const freeZoneNote = isCityCircle
+    ? 'CBD Free Tram Zone: Route 35 runs wholly inside the Free Tram Zone with no Myki required, operating daily between 9:39 am and 4:51 pm.'
+    : outsideFreeZone
+      ? 'Outside CBD Free Tram Zone: this cross-suburban corridor never enters the Melbourne CBD, so touch on a valid Myki before every trip.'
+      : 'CBD Free Tram Zone access: trips starting and ending inside the central Hoddle Grid and Docklands require no Myki touch-on; touch on once before crossing past the CBD boundary.';
+  const nightNote = isNightTram
+    ? 'Weekend Night Network corridor: Friday and Saturday services run through the early hours past 2:30 am to 3:28 am before transitioning into weekend morning trips.'
+    : '';
+  return { corridor, siblings, nightPeers, isNightTram, isCityCircle, outsideFreeZone, freeZoneNote, nightNote };
+}
+
 export function guidesForContext(allGuides, cc, systemKey = '') {
+  if (systemKey === 'au/melbourne-trams') {
+    return MELBOURNE_TRAM_SILO_GUIDES.map((slug) => allGuides.find((g) => g.slug === slug)).filter(Boolean);
+  }
   const matching = allGuides.filter((g) => g.cc === cc || !g.cc);
   if (cc !== 'au') return matching;
-  const preferred = systemKey === 'au/melbourne-trams'
-    ? 'melbourne-free-tram-zone-timetable'
-    : (systemKey === 'au/brisbane' || systemKey === 'au/adelaide')
-      ? 'brisbane-adelaide-translink-metro-guide'
-      : systemKey.includes('melbourne') || systemKey.includes('vline') || systemKey.includes('skybus') || systemKey.includes('victoria')
-        ? 'melbourne-ptv-trains-buses-skybus'
-        : 'australia-myki-50c-fares';
+  const preferred = (systemKey === 'au/brisbane' || systemKey === 'au/adelaide')
+    ? 'brisbane-adelaide-translink-metro-guide'
+    : systemKey.includes('melbourne') || systemKey.includes('vline') || systemKey.includes('skybus') || systemKey.includes('victoria')
+      ? 'melbourne-ptv-trains-buses-skybus'
+      : 'australia-myki-50c-fares';
   return [...matching].sort((a, b) => (a.slug === preferred ? -1 : b.slug === preferred ? 1 : 0));
 }

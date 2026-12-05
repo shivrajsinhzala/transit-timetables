@@ -59,8 +59,8 @@ const fit = (max, ...c) => c.find((s) => s.length <= max) ?? c.at(-1);
 // UK stop codes are national (NaPTAN), so one stop can have a page under each operator that calls
 // there (Bournemouth: morebus and unibus): those titles name the operator to stay distinct.
 const title = fit(60, ...(system.cc === 'uk' ? [`${name}: ${system.name} ${timesWord} (Stop ${stop.code})`, `${name}, ${system.name} (Stop ${stop.code})`] : []), `${name} Stop ${stop.code} ${timesWord}${cTag ? ` (${cTag})` : ''}`, `${name} ${timesWord} (Stop ${stop.code})`, `${name} (Stop ${stop.code})`, `${name.slice(0, 40).trim()}… (Stop ${stop.code})`);
-const stopGuides = guidesForContext(GUIDES, system.cc, system.key).slice(0, 2);
-const relatedSys = RELATED_SYSTEMS[system.key] || [];
+const stopGuides = guidesForContext(GUIDES, system.cc, system.key).slice(0, system.key === 'au/melbourne-trams' ? 4 : 2);
+const relatedSys = system.key === 'au/melbourne-trams' ? [] : (RELATED_SYSTEMS[system.key] || []);
 const description = fit(155,
   `${cap(v === 'departure' ? 'departure' : v)} times at ${name}, ${system.name} (stop ${stop.code}): ${routeNums.length > 1 ? 'routes' : 'route'} ${routeList}.${mon ? ` Weekdays ${t(mon.first)} to ${t(mon.last)}.` : ''} Next ${v} and full ${word}.`,
   `${cap(v === 'departure' ? 'departure' : v)} times at ${name}, ${system.name} (stop ${stop.code}): ${routeNums.slice(0, 6).join(', ')}${routeNums.length > 6 ? ' and more' : ''}. Next ${v} and full ${word}.`,

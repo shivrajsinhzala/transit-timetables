@@ -10,7 +10,7 @@ import Crumbs from '../../../components/Crumbs.astro';
 import { shardSystems, pageStops, linkedStopCodes, routeJourneys, routeEnds, pairDaily, mainRouteOf, routeConnections } from '../../../lib/data.js';
 import { routeIntro, routeInsights } from '../../../lib/routecopy.js';
 import { GUIDES } from '../../../data/guides.js';
-import { cityTag, PRIORITY_ROUTES, RELATED_SYSTEMS, guidesForContext } from '../../../lib/crosslinks.js';
+import { cityTag, PRIORITY_ROUTES, RELATED_SYSTEMS, melbourneTramInfo, guidesForContext } from '../../../lib/crosslinks.js';
 import { clock, every, shortDate, routeLabel, runsText, place, plain, slugify, possessive, modeName, vehicle, plural, brandFor, cap, stopWord, inkFor, badgeBg } from '../../../lib/format.js';
 import { ctxFor, dateFor } from '../../../lib/page.js';
 import { duration } from '../../../lib/journey.js';
@@ -219,10 +219,13 @@ const stopHref = (code) => `${base}/stop/${encodeURIComponent(code)}`;
 const journeys = routeJourneys(system.key, route.slug, 10);
 const connections = routeConnections(system.key, route);
 const intro = routeIntro({ route, t, v, stopW, longest: along, mainDay: main, mainSummary });
+const tramSilo = system.key === 'au/melbourne-trams' ? melbourneTramInfo(route.slug) : null;
 const insights = routeInsights({ system, route, longest: along, mainDay: main, mainSummary, t, v, stopW });
-const sysGuides = guidesForContext(GUIDES, system.cc, system.key).slice(0, 3);
-const relatedSys = RELATED_SYSTEMS[system.key] || [];
-const topRouteChips = (PRIORITY_ROUTES[system.key] || []).filter((p) => p.slug !== route.slug).slice(0, 6);
+const sysGuides = guidesForContext(GUIDES, system.cc, system.key).slice(0, tramSilo ? 4 : 3);
+const relatedSys = tramSilo ? [] : (RELATED_SYSTEMS[system.key] || []);
+const topRouteChips = tramSilo
+  ? []
+  : (PRIORITY_ROUTES[system.key] || []).filter((p) => p.slug !== route.slug).slice(0, 6);
 const hasSegmentStops = route.directions.some((d) => d.columns.length >= 2);
 const medianTime = (p) => { const d = p.trips[p.days[0].key].map((r) => r[1] - r[0]).sort((a, b) => a - b); return d[Math.floor(d.length / 2)]; };
 
@@ -424,8 +427,9 @@ const fmtLegend = h24 ? 'Times use the 24-hour clock.' : 'Times in 12-hour forma
           {insights.map((line) => <li>{line}</li>)}
         </ul>
         <div class="more-chips" style="margin-top:12px">
+          {tramSilo && <a href={base}>All 24 {system.name} Timetables</a>}
           {sysGuides.map((g) => <a href={`/guides/${g.slug}`}>{g.h1}</a>)}
-          <a href="/last-bus">Last Bus &amp; Night Service Finder</a>
+          {!tramSilo && <a href="/last-bus">Last Bus &amp; Night Service Finder</a>}
         </div>
       </div>
     )}
@@ -503,7 +507,22 @@ const fmtLegend = h24 ? 'Times use the 24-hour clock.' : 'Times in 12-hour forma
 
   <Ad slot="9765370376" />
 
-  {(relatedSys.length > 0 || topRouteChips.length > 0) && (
+  {tramSilo ? (
+    <section class="sec reveal" aria-labelledby="cross-h" style="padding-top:16px">
+      <div class="about-box">
+        <h2 id="cross-h" style="font-size:22px;margin:0 0 8px">Melbourne Trams Cluster: {tramSilo.corridor.title}</h2>
+        <p style="margin:0 0 12px">{tramSilo.corridor.summary} Navigate back to the full network hub, same-corridor trams, or dedicated cluster guides:</p>
+        <div class="more-chips" style="margin-bottom:12px">
+          <a href={base}>All 24 Melbourne Trams (Hub)</a>
+          {tramSilo.siblings.map((p) => <a href={`${base}/${p.slug}`}>{p.label}</a>)}
+          {tramSilo.isNightTram && tramSilo.nightPeers.map((p) => <a href={`${base}/${p.slug}`}>{p.label} (Night)</a>)}
+        </div>
+        <div class="more-chips">
+          {sysGuides.map((g) => <a href={`/guides/${g.slug}`}>{g.h1}</a>)}
+        </div>
+      </div>
+    </section>
+  ) : (relatedSys.length > 0 || topRouteChips.length > 0) && (
     <section class="sec reveal" aria-labelledby="cross-h" style="padding-top:16px">
       <div class="about-box">
         <h2 id="cross-h" style="font-size:22px;margin:0 0 10px">More {cTag || system.name} {word}s &amp; connecting networks</h2>

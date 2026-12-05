@@ -18,10 +18,23 @@ export function getStaticPaths() {
 }
 
 const { guide } = Astro.props;
-const related = [
-  ...GUIDES.filter((g) => g.slug !== guide.slug && guide.cc && g.cc === guide.cc),
-  ...GUIDES.filter((g) => g.slug !== guide.slug && (!guide.cc || g.cc !== guide.cc)),
-].slice(0, 4);
+const isTramSilo = guide.cluster === 'melbourne-trams';
+const related = (isTramSilo
+  ? GUIDES.filter((g) => g.slug !== guide.slug && g.cluster === 'melbourne-trams')
+  : [
+      ...GUIDES.filter((g) => g.slug !== guide.slug && guide.cc && g.cc === guide.cc),
+      ...GUIDES.filter((g) => g.slug !== guide.slug && (!guide.cc || g.cc !== guide.cc)),
+    ]
+).slice(0, 4);
+const tramAsideRoutes = [
+  { href: '/au/melbourne-trams', name: 'Melbourne Trams Pillar (All 24)', meta: 'Complete 5 CBD street spines · Free Zone & Night Network' },
+  { href: '/au/melbourne-trams/route-86', name: 'Route 86 Tram', meta: 'Bundoora RMIT - Docklands · Night Network' },
+  { href: '/au/melbourne-trams/route-96', name: 'Route 96 Tram', meta: 'East Brunswick - St Kilda Beach · Night Network' },
+  { href: '/au/melbourne-trams/route-19', name: 'Route 19 Tram', meta: 'North Coburg - Flinders St · 317 trips/day' },
+  { href: '/au/melbourne-trams/route-109', name: 'Route 109 Tram', meta: 'Box Hill - Port Melbourne · Night Network' },
+  { href: '/au/melbourne-trams/route-75', name: 'Route 75 Tram', meta: 'Vermont South - Docklands · Night Network' },
+  { href: '/au/melbourne-trams/route-35', name: 'Route 35 City Circle', meta: 'Free heritage loop · 9:39 am to 4:51 pm daily' },
+];
 const cInfo = guide.cc ? countries().find((x) => x.cc === guide.cc) : null;
 const asideSystems = cInfo
   ? (cInfo.cc === 'au'
@@ -118,13 +131,25 @@ const jsonLd = [
         <h2 style="font-size:24px;margin:0 0 8px">Explore live timetables</h2>
         <p style="font-size:14px;color:#C3CDD9;margin:0 0 14px">Check exact first, daytime, and last-bus departure times alongside these fare rules.</p>
         <div style="display:flex;flex-direction:column;gap:8px">
-          {cInfo && <a class="btn btn-primary" href={`/${cInfo.cc}`} style="width:100%"><Flag cc={cInfo.cc} w={20} h={13} /> {cInfo.name} Timetables</a>}
+          {isTramSilo
+            ? <a class="btn btn-primary" href="/au/melbourne-trams" style="width:100%"><Flag cc="au" w={20} h={13} /> Melbourne Trams Hub</a>
+            : cInfo && <a class="btn btn-primary" href={`/${cInfo.cc}`} style="width:100%"><Flag cc={cInfo.cc} w={20} h={13} /> {cInfo.name} Timetables</a>
+          }
           <a class="btn" href="/last-bus" style="width:100%;background:var(--boardRow);color:#fff;border-color:var(--boardRule)"><Icon name="clock" /> Last Bus &amp; Service Finder</a>
           <a class="btn" href="/guides" style="width:100%;background:transparent;color:#EEF2F6;border-color:var(--boardRule)">All Rider Guides</a>
         </div>
       </div>
 
-      {asideSystems.length > 0 && (
+      {isTramSilo ? (
+        <div class="about-box">
+          <h2 style="font-size:20px;margin:0 0 10px">Melbourne Trams Pillar &amp; Spokes</h2>
+          <ul class="list">
+            {tramAsideRoutes.map((s) => (
+              <li><a href={s.href}><span>{s.name}<span class="meta">{s.meta}</span></span><Icon name="arrow-right" class="go-i" /></a></li>
+            ))}
+          </ul>
+        </div>
+      ) : asideSystems.length > 0 && (
         <div class="about-box">
           <h2 style="font-size:20px;margin:0 0 10px">Key {cInfo.name} networks</h2>
           <ul class="list">
@@ -142,7 +167,7 @@ const jsonLd = [
   <Ad slot="9765370376" />
 
   <section class="sec reveal" aria-labelledby="more-guides-h">
-    <h2 id="more-guides-h" style="font-size:28px;margin-bottom:14px">More Transit &amp; Fare Guides</h2>
+    <h2 id="more-guides-h" style="font-size:28px;margin-bottom:14px">{isTramSilo ? 'More Melbourne Trams Cluster Guides' : 'More Transit & Fare Guides'}</h2>
     <div class="cgrid">
       {related.map((r) => (
         <a class="ccard card" href={`/guides/${r.slug}`}>

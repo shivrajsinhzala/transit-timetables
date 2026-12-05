@@ -11,7 +11,7 @@
  *   sparse    (no gap, or longer)      the trips are listed: "N buses: 7:05 am, ..."
  */
 import { every, plural } from './format.js';
-import { networkFareNote } from './crosslinks.js';
+import { networkFareNote, melbourneTramInfo } from './crosslinks.js';
 
 export function serviceClass(summary) {
   const gap = summary?.gap;
@@ -159,8 +159,15 @@ export function routeInsights({ system, route, longest, mainDay, mainSummary, t,
     insights.push(`Partial & short-turn trips: ${partialCount} of ${rows.length} ${mainDay.label} departures start midway or terminate early (cells marked '-' in the table do not stop there).`);
   }
 
-  const fareNote = system ? networkFareNote(system) : '';
-  if (fareNote) insights.push(fareNote);
+  const tram = system?.key === 'au/melbourne-trams' ? melbourneTramInfo(route.slug) : null;
+  if (tram) {
+    insights.push(`Melbourne Tram Corridor: ${tram.corridor.title}. ${tram.corridor.summary}`);
+    insights.push(tram.freeZoneNote);
+    if (tram.nightNote) insights.push(tram.nightNote);
+  } else {
+    const fareNote = system ? networkFareNote(system) : '';
+    if (fareNote) insights.push(fareNote);
+  }
 
   return insights;
 }

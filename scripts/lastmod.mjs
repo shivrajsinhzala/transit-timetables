@@ -58,10 +58,12 @@ function urlOf(rel) {
   return p === 'index' ? `${SITE}/` : `${SITE}/${p}`;
 }
 
-/** Records every page in a built shard and sets its file time to the date its content last changed. */
+/** Records every page in a built shard and sets its file time to the exact change time (so same-day rebuilds never trigger stale 304s). */
 export function stampPages(dir) {
   const map = load();
-  const day = today();
+  const now = new Date();
+  const day = now.toISOString().slice(0, 10);
+  const nowMs = now.getTime();
   let changed = 0, same = 0;
   (function walk(d) {
     for (const f of fs.readdirSync(d, { withFileTypes: true })) {
@@ -71,10 +73,16 @@ export function stampPages(dir) {
       const url = keyOf(urlOf(path.relative(dir, p)));
       const fp = fingerprint(fs.readFileSync(p, 'utf8'));
       const prev = map.get(url);
-      let date = day;
-      if (prev?.[0] === fp) { date = prev[1]; same++; } else { map.set(url, [fp, day]); changed++; }
-      const t = new Date(`${date}T00:00:00Z`);
-      fs.utimesSync(p, t, t);
+      let mtime;
+      if (prev?.[0] === fp) {
+        mtime = prev[2] ? new Date(prev[2]) : new Date(`${prev[1]}T00:00:00Z`);
+        same++;
+      } else {
+        map.set(url, [fp, day, nowMs]);
+        mtime = now;
+        changed++;
+      }
+      fs.utimesSync(p, mtime, mtime);
     }
   })(dir);
   fs.writeFileSync(FILE, JSON.stringify(Object.fromEntries(map)));

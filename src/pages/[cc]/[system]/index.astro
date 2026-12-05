@@ -12,7 +12,7 @@ import { shardSystems, pageStops, busiestDay, hubs, regionOf, journeyPlaces, isI
 import { every, shortDate, routeLabel, plain, possessive, modeName, vehicle, plural, cap, stopWord } from '../../../lib/format.js';
 import { ctxFor, dateFor } from '../../../lib/page.js';
 import { GUIDES } from '../../../data/guides.js';
-import { SYSTEM_PROFILES, PRIORITY_ROUTES, RELATED_SYSTEMS, guidesForContext, cityTag } from '../../../lib/crosslinks.js';
+import { SYSTEM_PROFILES, PRIORITY_ROUTES, RELATED_SYSTEMS, MELBOURNE_TRAM_CORRIDORS, guidesForContext, cityTag } from '../../../lib/crosslinks.js';
 
 export function getStaticPaths() {
   return shardSystems().map((system) => ({ params: { cc: system.cc, system: system.slug }, props: { system } }));
@@ -62,6 +62,12 @@ const priorityList = (PRIORITY_ROUTES[system.key] || [])
 const relatedSystems = RELATED_SYSTEMS[system.key] || [];
 const sysGuides = guidesForContext(GUIDES, system.cc, system.key).slice(0, 4);
 const regionalGuide = sysGuides[0];
+const tramCorridors = system.key === 'au/melbourne-trams'
+  ? MELBOURNE_TRAM_CORRIDORS.map((c) => ({
+      ...c,
+      items: c.routes.map((r) => ({ ...r, route: system.routes.find((sr) => sr.slug === r.slug) })).filter((r) => r.route),
+    }))
+  : [];
 const cTag = cityTag(system);
 const description = fit(155,
   system.key === 'au/melbourne-trams'
@@ -170,6 +176,39 @@ const searchText = (r) => `${r.short || ''} ${plain(r.label || r.name || routeLa
     </section>
   )}
 
+  {tramCorridors.length > 0 && (
+    <section class="sec reveal" aria-labelledby="tram-silo-h" style="padding-top:24px">
+      <div class="sec-head">
+        <h2 id="tram-silo-h" style="font-size:28px;margin:0">Melbourne Trams by CBD Street Spine &amp; Guides</h2>
+        <p>All 24 routes grouped by CBD corridor plus dedicated tram handbooks</p>
+      </div>
+      <div class="cgrid" style="margin-bottom:20px">
+        {sysGuides.map((g) => (
+          <a class="ccard card" href={`/guides/${g.slug}`}>
+            <div class="top"><span class="chip">{g.category}</span><span class="go"><Icon name="arrow-right" /></span></div>
+            <div><h3 style="font-size:20px;line-height:1.2;margin-bottom:6px">{g.h1}</h3><p>{g.description}</p></div>
+          </a>
+        ))}
+      </div>
+      <div class="about-box">
+        <h3 style="font-size:20px;margin:0 0 12px">5 CBD Street Spines (24 Yarra Trams Corridors)</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px">
+          {tramCorridors.map((c) => (
+            <div style="padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)">
+              <h4 style="font-size:17px;margin:0 0 6px">{c.title}</h4>
+              <p style="font-size:13.5px;color:var(--ink2);margin:0 0 10px">{c.summary}</p>
+              <div class="more-chips">
+                {c.items.map((item) => (
+                  <a href={`${base}/${item.slug}`}><RouteBadge route={item.route} size="sm" />{item.label}</a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="sec" aria-labelledby="rf-h" data-finder>
     <div class="sec-head reveal">
       <h2 id="rf-h">Find a {routeWord}</h2>
@@ -267,7 +306,7 @@ const searchText = (r) => `${r.short || ''} ${plain(r.label || r.name || routeLa
       </div>
     </section>
   )}
-  {regionalGuide && (
+  {tramCorridors.length === 0 && regionalGuide && (
     <div class="about-box reveal" style="margin-top:20px">
       <h2 style="font-size:20px;margin:0 0 6px">Fares, Transfers &amp; Night Cutoffs</h2>
       <p style="margin:0 0 12px">Read practical smartcard rules, Free Tram Zone limits, and fare caps or check post-midnight service in the Last Bus Finder:</p>
