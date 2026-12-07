@@ -7,7 +7,8 @@ import { GUIDES } from '../../data/guides.js';
 import { COUNTRIES } from '../../lib/data.js';
 import { SITE } from '../../lib/site.js';
 
-const cats = ['Fare & Pass Guides', 'Travel Planning', 'How Timetables Work'];
+const preferred = ['Fare & Pass Guides', 'Melbourne Trams', 'Travel Planning', 'How Timetables Work'];
+const cats = [...new Set([...preferred, ...GUIDES.map((g) => g.category)])].filter((c) => GUIDES.some((g) => g.category === c));
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',

@@ -189,8 +189,8 @@ export const GUIDES = [
       { label: 'Melbourne Trains, Buses & SkyBus Guide', href: '/guides/melbourne-ptv-trains-buses-skybus' },
       { label: 'Brisbane 50c & Adelaide Metro Guide', href: '/guides/brisbane-adelaide-translink-metro-guide' },
       { label: 'Melbourne Trams (24 Routes)', href: '/au/melbourne-trams' },
-      { label: 'Brisbane Translink (530 Routes)', href: '/au/brisbane' },
-      { label: 'Adelaide Metro (517 Routes)', href: '/au/adelaide' },
+      { label: 'Brisbane Translink (529 Routes)', href: '/au/brisbane' },
+      { label: 'Adelaide Metro (526 Routes)', href: '/au/adelaide' },
     ],
   },
   {
@@ -327,14 +327,14 @@ export const GUIDES = [
       {
         heading: 'Brisbane Translink: City Rockets, suburban buses & 50-cent rules',
         paragraphs: [
-          'South East Queensland Translink timetables span 530 bus, rail, tram, and CityCat ferry corridors connecting downtown Brisbane (Cultural Centre, Roma Street, King George Square, Creek St) out to Wishart (Route 186 Rocket), Boondall (Route 325 Express), Redland Bay (Route 272), Kenmore (Route 426), Ipswich/Springfield (Route 531), and Southport/Robina (Route 747).',
+          'South East Queensland Translink timetables span 529 bus, rail, tram, and CityCat ferry corridors connecting downtown Brisbane (Cultural Centre, Roma Street, King George Square, Creek St) out to Wishart (Route 186 Rocket), Boondall (Route 325 Express), Redland Bay (Route 272), Kenmore (Route 426), Ipswich/Springfield (Route 531), and Southport/Robina (Route 747).',
           'Under Queensland 50-cent flat fares, riders paying with go card or contactless Visa, Mastercard, Apple Pay, or Google Pay pay a flat 50 cents regardless of zone distance, provided you tap both ON and OFF on every boarding (private Airtrain airport services carry a separate gate fee).',
         ],
       },
       {
         heading: 'Adelaide Metro: Northern interchanges, O-Bahn & southern loops',
         paragraphs: [
-          'Adelaide Metro serves 517 bus, train, and tram lines across greater Adelaide. Major northern corridors radiate from Elizabeth Interchange and Salisbury (Routes 400, 404R, 405), Mawson Interchange (Route 565), West Lakes (Route 110), southern loops at Seaford (Route 745) and Marion (Route 991), and high-speed O-Bahn busway corridors linking Tea Tree Plaza to Currie/Grenfell Street in the CBD.',
+          'Adelaide Metro serves 526 bus, train, and tram lines across greater Adelaide. Major northern corridors radiate from Elizabeth Interchange and Salisbury (Routes 400, 404R, 405), Mawson Interchange (Route 565), West Lakes (Route 110), southern loops at Seaford (Route 745) and Marion (Route 991), and high-speed O-Bahn busway corridors linking Tea Tree Plaza to Currie/Grenfell Street in the CBD.',
           'Validate your MetroCARD or contactless credit/debit card upon boarding for a 2-hour unlimited transfer window, and ride trams free between South Terrace, Adelaide Railway Station, and Entertainment Centre.',
         ],
       },
@@ -345,12 +345,12 @@ export const GUIDES = [
       ['Does Canberra Light Rail accept bank cards?', 'Yes. Canberra MyWay+ validators accept contactless Visa/Mastercard and digital wallets alongside MyWay+ smartcards on Route R1.'],
     ],
     quickLinks: [
-      { label: 'Brisbane Translink Network (530 Routes)', href: '/au/brisbane' },
+      { label: 'Brisbane Translink Network (529 Routes)', href: '/au/brisbane' },
       { label: 'Brisbane Route 186 (Wishart - City)', href: '/au/brisbane/route-186' },
       { label: 'Brisbane Route 272 (Redland Bay)', href: '/au/brisbane/route-272' },
       { label: 'Brisbane Route 325 (Boondall Express)', href: '/au/brisbane/route-325' },
       { label: 'Brisbane Route 747 (Gold Coast)', href: '/au/brisbane/route-747' },
-      { label: 'Adelaide Metro Network (517 Routes)', href: '/au/adelaide' },
+      { label: 'Adelaide Metro Network (526 Routes)', href: '/au/adelaide' },
       { label: 'Adelaide Route 400 (Elizabeth - Salisbury)', href: '/au/adelaide/route-400' },
       { label: 'Adelaide Route 404R (Paralowie Loop)', href: '/au/adelaide/route-404r' },
       { label: 'Adelaide Route 745 (Seaford Circuit)', href: '/au/adelaide/route-745' },

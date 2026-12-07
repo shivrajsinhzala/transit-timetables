@@ -124,7 +124,7 @@ kbd { font: 700 12px var(--font); min-width: 24px; height: 26px; display: inline
 .head-nav { display: flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 600; }
 .head-nav a, .icon-btn, .menu-btn {
   display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 12px; color: var(--ink);
-  text-decoration: none; background: transparent; border: 0; cursor: pointer; font-weight: 600;
+  text-decoration: none; background: transparent; border: 0; cursor: pointer; font-weight: 600; white-space: nowrap;
 }
 .head-nav a:hover, .icon-btn:hover, .menu-btn:hover { background: var(--chip); }
 .menu-btn { border: 1.5px solid var(--line); background: var(--surface); margin-left: 4px; padding: 0 14px; font-weight: 700; white-space: nowrap; }
@@ -419,14 +419,13 @@ dialog.menu::backdrop { background: rgba(11, 18, 32, .52); -webkit-backdrop-filt
 .faq details[open] .fq-i { transform: rotate(45deg); }
 .faq .answer { margin: 0 0 20px; max-width: 72ch; font-size: 16px; line-height: 1.65; }
 
-/* ---------- ads: labelled, reserved space, never inside a timetable ---------- */
+/* ---------- ads: labelled, never show empty frames before approval ---------- */
 .ad { margin: 44px auto 0; max-width: 970px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.ad .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.ad ins { display: block; width: 100%; min-height: 250px; border-radius: 12px; background: var(--surface2); }
-@media (min-width: 900px) { .ad ins { min-height: 90px; } }
-.ad ins[data-ad-status=filled] { background: transparent; }
-.ad.ad-gone { display: none; }
-.ad.ad-empty .label { visibility: hidden; }
+.ad .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: none; }
+.ad:has(> ins[data-ad-status=filled]) .label, .ad.ad-filled .label { display: block; }
+.ad ins { display: block; width: 100%; min-height: 0; border-radius: 12px; background: transparent; color: #0F172A; }
+.ad.ad-gone, .ad:has(> ins[data-ad-status=unfilled]) { display: none; }
+.ad.ad-empty .label { display: none; }
 
 /* ---------- page heads (route, stop, system, country) ---------- */
 .page-head { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; padding: 20px 0 26px; }

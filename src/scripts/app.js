@@ -894,6 +894,16 @@ function setupAds() {
     if (ins.dataset.requested || !ins.offsetWidth) return false;
     ins.dataset.requested = '1';
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { /* blocked */ }
+    setTimeout(() => {
+      const st = ins.dataset.adStatus;
+      const box = ins.closest('.ad');
+      if (!box) return;
+      if (st === 'filled') {
+        box.classList.add('ad-filled');
+      } else if (st !== 'unfill-optimized' && !ins.querySelector('iframe[src*="google"]')) {
+        box.classList.add('ad-gone');
+      }
+    }, 3500);
     return true;
   };
   if (!('IntersectionObserver' in window)) { slots.forEach(fill); return; }
@@ -905,24 +915,21 @@ function setupAds() {
 }
 
 /**
- * An ad AdSense leaves unfilled keeps its reserved space while any of it is on screen or above
- * it, and is folded away only while it sits wholly below the viewport. Hiding it at once (the old
- * CSS rule) pulled everything under it up by 120-250 px in front of the rider: a layout shift on
- * every unfilled slot, and a timetable row jumping away from a thumb.
+ * Collapse empty ad containers whenever AdSense marks a slot unfilled or leaves it without a fill
+ * frame, so pre-approval or unfilled units never leave blank dark rectangles in the page flow.
  */
 function watchUnfilled(slots) {
-  const below = (el) => el.getBoundingClientRect().top > innerHeight;
-  const fold = (box) => { if (below(box)) { box.classList.add('ad-gone'); return true; } return false; };
-  const pending = new Set();
-  const onScroll = () => { for (const box of pending) if (fold(box)) pending.delete(box); if (!pending.size) removeEventListener('scroll', onScroll); };
   const mo = new MutationObserver((records) => {
     for (const r of records) {
-      if (r.target.dataset.adStatus !== 'unfilled') continue;
+      const st = r.target.dataset.adStatus;
       const box = r.target.closest('.ad');
-      if (!box || fold(box)) continue;
-      box.classList.add('ad-empty');
-      if (!pending.size) addEventListener('scroll', onScroll, { passive: true });
-      pending.add(box);
+      if (!box) continue;
+      if (st === 'filled') {
+        box.classList.remove('ad-gone', 'ad-empty');
+        box.classList.add('ad-filled');
+      } else if (st === 'unfilled') {
+        box.classList.add('ad-gone');
+      }
     }
   });
   slots.forEach((ins) => mo.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] }));
