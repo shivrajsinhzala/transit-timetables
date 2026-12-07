@@ -898,9 +898,10 @@ function setupAds() {
       const st = ins.dataset.adStatus;
       const box = ins.closest('.ad');
       if (!box) return;
-      if (st === 'filled') {
+      const overflows = ins.scrollWidth > box.clientWidth + 4;
+      if (st === 'filled' && !overflows) {
         box.classList.add('ad-filled');
-      } else if (st !== 'unfill-optimized' && !ins.querySelector('iframe[src*="google"]')) {
+      } else if (overflows || (st !== 'unfill-optimized' && !ins.querySelector('iframe[src*="google"]'))) {
         box.classList.add('ad-gone');
       }
     }, 3500);
@@ -927,7 +928,7 @@ function watchUnfilled(slots) {
       if (st === 'filled') {
         box.classList.remove('ad-gone', 'ad-empty');
         box.classList.add('ad-filled');
-      } else if (st === 'unfilled') {
+      } else if (st === 'unfilled' || (st === 'unfill-optimized' && r.target.scrollWidth > box.clientWidth + 4)) {
         box.classList.add('ad-gone');
       }
     }

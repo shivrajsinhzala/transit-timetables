@@ -61,9 +61,9 @@
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 140px; background: var(--bg); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 140px; background: var(--bg); overflow-x: clip; }
 body {
-  margin: 0; background: var(--bg); color: var(--ink);
+  margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
   font: 400 16px/1.55 var(--font); font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
@@ -420,10 +420,10 @@ dialog.menu::backdrop { background: rgba(11, 18, 32, .52); -webkit-backdrop-filt
 .faq .answer { margin: 0 0 20px; max-width: 72ch; font-size: 16px; line-height: 1.65; }
 
 /* ---------- ads: labelled, never show empty frames before approval ---------- */
-.ad { margin: 44px auto 0; max-width: 970px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ad { margin: 44px auto 0; width: 100%; max-width: 970px; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .ad .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: none; }
 .ad:has(> ins[data-ad-status=filled]) .label, .ad.ad-filled .label { display: block; }
-.ad ins { display: block; width: 100%; min-height: 0; border-radius: 12px; background: transparent; color: #0F172A; }
+.ad ins { display: block; width: 100% !important; max-width: 100% !important; min-height: 0; overflow: hidden; border-radius: 12px; background: transparent; color: #0F172A; }
 .ad.ad-gone, .ad:has(> ins[data-ad-status=unfilled]) { display: none; }
 .ad.ad-empty .label { display: none; }
 
