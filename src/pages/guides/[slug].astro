@@ -6,7 +6,8 @@ import Faq from '../../components/Faq.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Flag from '../../components/Flag.astro';
 import { GUIDES } from '../../data/guides.js';
-import { COUNTRIES, isMain, countries } from '../../lib/data.js';
+import { COUNTRIES, isMain, countries, getSystem } from '../../lib/data.js';
+import { clockText } from '../../lib/format.js';
 import { SITE } from '../../lib/site.js';
 
 export function getStaticPaths() {
@@ -45,6 +46,40 @@ const asideSystems = cInfo
       : [...cInfo.systems].sort((a, b) => b.routes - a.routes)
     ).slice(0, 8)
   : [];
+
+// Live timetable tables: a section can ask for `timetable: { system, routes, days? }` and the
+// numbers are read from the same GTFS build as the route pages, so a guide never goes stale
+// when timetables change. `days` picks day-type keys; default is the first day type, Saturday
+// and Sunday where they exist.
+function liveTable(spec) {
+  const sys = getSystem(spec.system);
+  if (!sys) return null;
+  const h24 = Boolean(COUNTRIES[sys.cc]?.h24);
+  const t = (m) => (m == null ? '' : clockText(m, h24) + (m >= 1440 ? ' (+1)' : ''));
+  const want = spec.routes.map(String);
+  const routes = sys.routes.filter((r) => want.includes(String(r.short)) || want.includes(r.slug))
+    .sort((a, b) => want.indexOf(String(a.short)) - want.indexOf(String(b.short)));
+  // Day indexes run Monday = 0 to Sunday = 6: default columns are the first day type, then the
+  // day types that hold Friday, Saturday and Sunday, without repeats.
+  const holding = (i) => sys.dayTypes.find((d) => d.days.includes(i))?.key;
+  const dayKeys = spec.days || [...new Set([sys.dayTypes[0]?.key, holding(4), holding(5), holding(6)])].filter(Boolean);
+  const days = dayKeys.map((k) => sys.dayTypes.find((d) => d.key === k)).filter(Boolean);
+  return {
+    caption: spec.caption || `${sys.name}: first and last service and daytime frequency (timetable data built ${sys.builtOn})`,
+    head: ['Route', ...days.map((d) => d.label)],
+    rows: routes.map((r) => ({
+      href: `/${spec.system}/${r.slug}`,
+      label: `${r.short ? r.short + ' ' : ''}${r.name || r.label || ''}`.trim(),
+      cells: days.map((d) => {
+        const sm = r.summary?.[d.key];
+        if (!sm) return 'No service';
+        return `${t(sm.first)} to ${t(sm.last)}${sm.gap ? `, every ${sm.gap} min` : ''}`;
+      }),
+    })),
+  };
+}
+const sectionsView = guide.sections.map((sec) => ({ ...sec, live: sec.timetable ? liveTable(sec.timetable) : null }));
+
 const path = `guides/${guide.slug}`;
 
 const jsonLd = [
@@ -62,7 +97,8 @@ const jsonLd = [
     '@type': 'Article',
     headline: guide.h1,
     description: guide.description,
-    dateModified: '2026-12-06',
+    ...(guide.published ? { datePublished: guide.published } : {}),
+    dateModified: guide.modified || guide.published || '2026-12-06',
     author: { '@type': 'Person', name: 'Shivrajsinh Zala', url: 'https://shivrajsinh.in' },
     publisher: { '@id': `${SITE}/#organization` },
   },
@@ -109,12 +145,45 @@ const jsonLd = [
 
   <div class="sec twocol" style="padding-top:36px;align-items:flex-start">
     <article class="prose" style="flex:2 1 560px;min-width:0">
-      {guide.sections.map((sec) => (
+      {sectionsView.map((sec) => (
         <section style="padding-top:0">
           <h2>{sec.heading}</h2>
-          {sec.paragraphs.map((p) => <p>{p}</p>)}
+          {(sec.paragraphs || []).map((p) => <p>{p}</p>)}
+          {sec.list?.length > 0 && <ul>{sec.list.map((li) => <li>{li}</li>)}</ul>}
+          {sec.table && (
+            <div style="overflow-x:auto;margin:12px 0 18px">
+              <table class="tt-table" style="width:100%;border-collapse:collapse;font-size:15px">
+                {sec.table.caption && <caption style="text-align:left;font-size:13px;color:var(--muted,#5b6878);padding-bottom:6px">{sec.table.caption}</caption>}
+                <thead><tr>{sec.table.head.map((h) => <th scope="col" style="text-align:left;padding:8px;border-bottom:2px solid #d5dce4">{h}</th>)}</tr></thead>
+                <tbody>{sec.table.rows.map((row) => <tr>{row.map((c) => <td style="padding:8px;border-bottom:1px solid #e6ebf0;vertical-align:top">{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          )}
+          {sec.live && sec.live.rows.length > 0 && (
+            <div style="overflow-x:auto;margin:12px 0 18px">
+              <table class="tt-table" style="width:100%;border-collapse:collapse;font-size:15px">
+                <caption style="text-align:left;font-size:13px;color:var(--muted,#5b6878);padding-bottom:6px">{sec.live.caption}</caption>
+                <thead><tr>{sec.live.head.map((h) => <th scope="col" style="text-align:left;padding:8px;border-bottom:2px solid #d5dce4">{h}</th>)}</tr></thead>
+                <tbody>{sec.live.rows.map((row) => (
+                  <tr>
+                    <td style="padding:8px;border-bottom:1px solid #e6ebf0;vertical-align:top"><a href={row.href}>{row.label}</a></td>
+                    {row.cells.map((c) => <td style="padding:8px;border-bottom:1px solid #e6ebf0;vertical-align:top;font-variant-numeric:tabular-nums">{c}</td>)}
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          )}
+          {(sec.after || []).map((p) => <p>{p}</p>)}
         </section>
       ))}
+      {guide.sources?.length > 0 && (
+        <section style="padding-top:12px">
+          <h2>Sources</h2>
+          <ul class="small">
+            {guide.sources.map((src) => <li><a href={src.url} rel="nofollow noopener" target="_blank">{src.label}</a>{src.note ? ` (${src.note})` : ''}</li>)}
+          </ul>
+        </section>
+      )}
       {guide.quickLinks?.length > 0 && (
         <section style="padding-top:12px">
           <h2>Direct Timetable Links</h2>
