@@ -6,7 +6,7 @@ export default {
   "updated": "12 December 2026",
   "modified": "2026-12-12",
   "title": "Christmas, Holiday and School-Day Bus Timetables | Stopwatch",
-  "description": "Why buses change over Christmas and school holidays, the December 2026 timetable change dates for 20+ networks, and how to read school-day-only and holiday services.",
+  "description": "Why buses change over Christmas and school holidays, December 2026 change dates for 20+ networks, and how to read school-day and holiday services.",
   "h1": "Christmas, public holiday and school-day timetables: how they work",
   "lede": "The second half of December is the busiest time of year for timetable changes. Schools break up, commuter demand falls, Christmas and New Year bring holiday timetables, and many operators publish brand-new timetables at the same time. This guide explains how holiday and school-day timetables work in the UK, Ireland, Australia, Canada and New Zealand, lists the change dates published by more than 20 networks on Stopwatch for December 2026, and shows how to tell whether the bus you rely on will run.",
   "highlights": [

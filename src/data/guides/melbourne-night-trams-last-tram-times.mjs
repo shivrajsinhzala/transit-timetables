@@ -8,7 +8,7 @@ export default {
   "updated": "12 December 2026",
   "modified": "2026-12-12",
   "title": "Melbourne Last Tram Times & Night Network Trams | Stopwatch",
-  "description": "When the last tram leaves on every Melbourne route, which six routes run all night on Friday and Saturday, how often they come, and how to get home after midnight.",
+  "description": "The last tram on every Melbourne route, the six routes that run all night on Friday and Saturday, how often they come and how to get home after midnight.",
   "h1": "Melbourne last tram times and Night Network trams",
   "lede": "Most Melbourne trams stop running between about midnight and 1:30 am, but six routes keep going all night on Friday and Saturday. This guide uses the current timetable data behind Stopwatch's route pages to show when each route finishes, what changes at the weekend, and how to plan a trip home that does not end with a long walk.",
   "highlights": [
@@ -188,6 +188,13 @@ export default {
       ]
     },
     {
+      "heading": "New Year's Eve and special events",
+      "paragraphs": [
+        "New Year's Eve is the biggest night of the year for Melbourne's trams. Extra services run late into the night and through to the morning on many routes, and some city streets close to trams around the fireworks, so routes may be diverted or cut short. Transport Victoria publishes a special timetable for the night; check it, and the route page, before you go.",
+        "Big events at the MCG, Marvel Stadium, Rod Laver Arena and the Arts Centre also bring extra late trams, particularly on routes 70, 75, 86, 96 and the Swanston Street routes. After a late finish, the first trams are crowded; waiting 15 to 20 minutes for the crowd to clear often gets you a seat on a later tram."
+      ]
+    },
+    {
       "heading": "When timetables change",
       "paragraphs": [
         "Late-night timetables change more often than daytime ones. Major events such as the Australian Open, AFL finals and New Year's Eve bring extra and longer services, while track works close sections of a route for a weekend and replace trams with buses. PTV publishes planned works and event timetables in advance, and its journey planner shows them for the date you choose.",
@@ -275,5 +282,5 @@ export default {
       "note": "source of every service time on this page"
     }
   ],
-  "readTime": "8 min read"
+  "readTime": "9 min read"
 };

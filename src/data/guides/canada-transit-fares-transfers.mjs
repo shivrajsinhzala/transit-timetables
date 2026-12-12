@@ -6,8 +6,8 @@ export default {
   "order": 2,
   "updated": "12 December 2026",
   "modified": "2026-12-12",
-  "title": "Canada Transit Fares and Transfers: TTC, YRT, BC Transit | Stopwatch",
-  "description": "How fares and transfers work on the TTC, York Region Transit and BC Transit: Presto and contactless, the 2-hour TTC transfer, One Fare, Umo and when service runs.",
+  "title": "Canada Transit Fares: TTC, YRT and BC Transit | Stopwatch",
+  "description": "How fares and transfers work on the TTC, York Region Transit and BC Transit: Presto, contactless, the 2-hour TTC transfer, One Fare, Umo and service hours.",
   "h1": "Canadian transit fares and transfers: Toronto, York Region and BC Transit",
   "lede": "Stopwatch covers Toronto's TTC, York Region Transit, Lévis and more than 30 BC Transit systems from Victoria to Fort St. John. Each charges differently, but they share a few principles: pay electronically to get a transfer, know how long your transfer lasts, and check how often the bus runs before you rely on it. This guide explains the fare and transfer rules, with the timetable data behind Stopwatch's route pages showing when the main routes run.",
   "highlights": [

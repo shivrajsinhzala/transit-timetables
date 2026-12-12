@@ -7,7 +7,7 @@ export default {
   "order": 5,
   "updated": "12 December 2026",
   "modified": "2026-12-12",
-  "title": "Melbourne Free Tram Zone: Map, Rules & City Circle Times | Stopwatch",
+  "title": "Melbourne Free Tram Zone: Rules and City Circle Times | Stopwatch",
   "description": "Where Melbourne's Free Tram Zone starts and ends, when you must touch on, which trams cross it, and when the City Circle tram runs, with live timetable data.",
   "h1": "Melbourne Free Tram Zone: where it is, the rules, and which trams to catch",
   "lede": "Every tram inside Melbourne's central city is free to ride, with no ticket and no time limit. The catch is knowing exactly where the free area ends, because a trip that crosses the boundary needs a paid fare. This guide explains the boundary, the touch-on rule, the City Circle tram and the routes that are most useful for getting around the centre.",
@@ -176,6 +176,26 @@ export default {
       ]
     },
     {
+      "heading": "Common mistakes in the Free Tram Zone",
+      "list": [
+        "Staying on past the boundary without touching on. If your trip leaves the zone, touch on before the tram crosses it, ideally as you board.",
+        "Assuming every tram in the CBD is free to its destination. The trip is free only while it stays inside the zone.",
+        "Waiting for the City Circle in the evening. Route 35 runs only from about 9:40 am to 4:50 pm.",
+        "Thinking Southern Cross Station or Docklands are outside the zone. Both are inside it, so trips from there into the CBD are free.",
+        "Forgetting that trains and buses are not free. The Free Tram Zone applies only to trams, so a train between two City Loop stations needs a fare.",
+        "Relying on the boundary sign alone. Listen for the on-board announcement too, because signs can be hard to see from a crowded tram."
+      ]
+    },
+    {
+      "heading": "Using the zone with a Myki or contactless card",
+      "paragraphs": [
+        "You do not need any card for trips inside the zone, but it is worth carrying one if there is any chance you will travel further. A Myki, Mobile Myki on an Android phone, or a contactless bank card or phone where accepted, lets you touch on as soon as your plans change. Until 31 December 2026, fares are half price across Victoria, with a full-fare daily cap of $5.70, and from 1 January 2027 the cap returns to $11.40. Children and teenagers under 18 travel free.",
+        "If you touch on for a trip that leaves the zone, the fare covers your whole trip, including the part inside the zone, and counts towards the 2-hour fare and daily cap. A later trip within the zone that same day is still free and does not need a touch-on.",
+        "For visitors staying in the CBD, this means many days cost nothing at all. A day that includes one trip out, to St Kilda, Fitzroy or the zoo, costs at most the daily cap, however many further trips you make that day.",
+        "Ticket inspectors check fares on trams just outside the zone, such as on St Kilda Road, Lygon Street and Brunswick Street. If you are stopped, the record of your touch-on is your proof of payment."
+      ]
+    },
+    {
       "heading": "Is the zone free at night and on public holidays?",
       "paragraphs": [
         "Yes. The free area does not depend on the time of day. Any tram running inside the zone is free to ride, including after midnight on Friday and Saturday nights, when six routes run all night. On public holidays trams usually run a Sunday or Saturday timetable, and the zone rules are the same.",
@@ -263,5 +283,5 @@ export default {
       "note": "source of every service time on this page"
     }
   ],
-  "readTime": "7 min read"
+  "readTime": "9 min read"
 };

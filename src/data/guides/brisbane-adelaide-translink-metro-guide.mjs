@@ -7,7 +7,7 @@ export default {
   "updated": "12 December 2026",
   "modified": "2026-12-12",
   "title": "Brisbane and Adelaide Public Transport Guide | Stopwatch",
-  "description": "How Brisbane's Metro, buses, CityCat and G:link and Adelaide's trains, tram and Go Zone buses work: first and last services, frequencies and how to read the timetables.",
+  "description": "How Brisbane's Metro, buses, CityCat and G:link and Adelaide's trains, tram and Go Zone buses work: first and last services, frequencies and timetables.",
   "h1": "Brisbane and Adelaide public transport: how the networks and timetables work",
   "lede": "Brisbane and Adelaide are both mid-sized cities whose public transport is built around a few very frequent corridors and a large web of less frequent suburban routes. Knowing which is which is the key to using either network without long waits. This guide uses the timetable data behind Stopwatch's route pages to show the backbone routes in each city, when they start and finish, and how service changes at night and at weekends.",
   "highlights": [

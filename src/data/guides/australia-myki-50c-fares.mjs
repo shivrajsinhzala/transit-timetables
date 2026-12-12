@@ -6,8 +6,8 @@ export default {
   "order": 4,
   "updated": "12 December 2026",
   "modified": "2026-12-12",
-  "title": "Australian Transit Fares: Myki, 50c Translink, MetroCARD | Stopwatch",
-  "description": "How fares work in Melbourne, Brisbane and Adelaide in December 2026: the Victorian half-price cap ending 1 January, Translink's 50c fare, and Adelaide's MetroCARD.",
+  "title": "Australian Fares: Myki Half Price, 50c Translink | Stopwatch",
+  "description": "How fares work in Melbourne, Brisbane and Adelaide in December 2026: Victoria's half-price cap ending 1 January, Translink's 50c fare and Adelaide's MetroCARD.",
   "h1": "Australian transit fares explained: Myki, 50c Translink and MetroCARD",
   "lede": "Australia's three biggest timetable networks on Stopwatch each charge in a different way. Victoria caps your daily spend and is halfway through a half-price period that ends on 1 January 2027, South East Queensland charges a flat 50 cents for any trip, and Adelaide uses a time-based MetroCARD fare. This guide explains what you pay, how to pay it, and how the frequency of each network affects whether a cap or a single fare is the better deal.",
   "highlights": [
