@@ -49,14 +49,14 @@ export default {
       "timetable": {
         "system": "au/melbourne-trains",
         "routes": [
-          "sunbury",
-          "frankston",
-          "werribee",
-          "pakenham",
-          "craigieburn",
-          "lilydale",
-          "glen-waverley",
-          "sandringham"
+          "route-sunbury",
+          "route-frankston",
+          "route-werribee",
+          "route-pakenham",
+          "route-craigieburn",
+          "route-lilydale",
+          "route-glen-waverley",
+          "route-sandringham"
         ],
         "caption": "Melbourne train lines: first and last service and frequency (timetable data built 7 December 2026)"
       },
@@ -120,11 +120,11 @@ export default {
       "timetable": {
         "system": "au/vline-trains",
         "routes": [
-          "geelong",
-          "ballarat-ballarat-wendouree-melbourne-via-melton",
-          "bendigo",
-          "traralgon-traralgon-melbourne-via-morwell-moe-pakenham",
-          "seymour-seymour-melbourne-via-broadmeadows"
+          "route-geelong",
+          "route-ballarat-ballarat-wendouree-melbourne-via-melton",
+          "route-bendigo",
+          "route-traralgon-traralgon-melbourne-via-morwell-moe-pakenham",
+          "route-seymour-seymour-melbourne-via-broadmeadows"
         ],
         "caption": "V/Line's main regional lines (timetable data built 7 December 2026)"
       },
