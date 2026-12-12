@@ -17,12 +17,12 @@ Tourism sites link to "how to get here without a car" timetables. These pages ar
 
 | Page | Who links to it |
 |---|---|
-| https://transit.shivrajsinh.in/ca/whistler | Tourism Whistler, hotels in the Village, ski-rental shops, hostels |
-| https://transit.shivrajsinh.in/ca/tofino-ucluelet | Tourism Tofino, Ucluelet Chamber, surf schools, campgrounds |
-| https://transit.shivrajsinh.in/ca/salt-spring-island | Salt Spring Chamber of Commerce, B&Bs, Saturday Market listings |
-| https://transit.shivrajsinh.in/au/skybus | Melbourne hotels' "getting here" pages, travel blogs on Melbourne airport transfers |
-| https://transit.shivrajsinh.in/nz/queenstown | Destination Queenstown, backpacker hostels, ski-field transport pages |
-| https://transit.shivrajsinh.in/ie/luas | Dublin hotels and hostels near Luas stops, Dublin visitor guides |
+| https://stopwatchtimetables.com/ca/whistler | Tourism Whistler, hotels in the Village, ski-rental shops, hostels |
+| https://stopwatchtimetables.com/ca/tofino-ucluelet | Tourism Tofino, Ucluelet Chamber, surf schools, campgrounds |
+| https://stopwatchtimetables.com/ca/salt-spring-island | Salt Spring Chamber of Commerce, B&Bs, Saturday Market listings |
+| https://stopwatchtimetables.com/au/skybus | Melbourne hotels' "getting here" pages, travel blogs on Melbourne airport transfers |
+| https://stopwatchtimetables.com/nz/queenstown | Destination Queenstown, backpacker hostels, ski-field transport pages |
+| https://stopwatchtimetables.com/ie/luas | Dublin hotels and hostels near Luas stops, Dublin visitor guides |
 
 How to find contacts: search `"getting here" whistler hotel bus`, `tofino accommodation "by bus"`,
 `site:*.co.nz queenstown "public transport"`. Look for pages that already list bus info or link to
@@ -39,7 +39,7 @@ I run Stopwatch, a free timetable site built from [BC Transit]'s open data. Your
 
 Our [Whistler] page shows every route's whole day on one screen, the next bus from each stop,
 and a map, and it works offline once opened, which helps guests without roaming:
-https://transit.shivrajsinh.in/ca/[whistler]
+https://stopwatchtimetables.com/ca/[whistler]
 
 If it's useful for your guests, a link from that page would be great. It's refreshed weekly
 from the official data, has no sign-up, and the ads are kept away from the timetables.
@@ -66,7 +66,7 @@ r/kelowna, r/vernonbc, r/Nanaimo, r/toronto (TTC), r/BritishColumbia.
 Title: I made a free site that shows a whole day of Victoria bus times on one screen
 
 I got tired of pinching and zooming the BC Transit PDFs, so I built a timetable site from their
-open data: https://transit.shivrajsinh.in/ca/victoria
+open data: https://stopwatchtimetables.com/ca/victoria
 
 - every route's full weekday, Saturday and Sunday timetable on one page
 - the next bus from any stop, without an app or an account
@@ -86,7 +86,7 @@ with odd names or routes that look off.
 Section "Using Data → Consumer Apps → Web Apps (closed source)". Entry in their format:
 
 ```
-- [Stopwatch](https://transit.shivrajsinh.in) - Readable timetables for 90+ bus, tram, train and ferry systems in six countries, built from open GTFS: a route's whole day on one screen, next departures per stop, and offline use, with no app or account.
+- [Stopwatch](https://stopwatchtimetables.com) - Readable timetables for 120+ bus, tram, train and ferry systems in six countries, built from open GTFS: a route's whole day on one screen, next departures per stop, and offline use, with no app or account.
 ```
 
 I can open this PR from your GitHub account when you say so (it's public).
