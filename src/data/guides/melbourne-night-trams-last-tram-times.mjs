@@ -230,6 +230,10 @@ export default {
   ],
   "quickLinks": [
     {
+      "label": "Australian Open 2027 by tram",
+      "href": "/guides/australian-open-melbourne-park-tram-guide"
+    },
+    {
       "label": "Melbourne Trams: all 24 routes",
       "href": "/au/melbourne-trams"
     },

@@ -330,6 +330,20 @@ export default {
       "href": "/au/melbourne-trams"
     }
   ],
+  "quickLinks": [
+    {
+      "label": "Australian Open 2027 by tram",
+      "href": "/guides/australian-open-melbourne-park-tram-guide"
+    },
+    {
+      "label": "Route 70 Docklands to Wattle Park",
+      "href": "/au/melbourne-trams/route-70"
+    },
+    {
+      "label": "Melbourne last tram times",
+      "href": "/guides/melbourne-night-trams-last-tram-times"
+    }
+  ],
   "sources": [
     {
       "label": "Transport Victoria: tram network map",
