@@ -71,9 +71,16 @@ function liveTable(spec) {
       href: `/${spec.system}/${r.slug}`,
       label: `${r.short ? r.short + ' ' : ''}${r.name || r.label || ''}`.trim(),
       cells: days.map((d) => {
-        const sm = r.summary?.[d.key];
+        // Routes group days on their own ("Monday to Wednesday"), so the system's day key often
+        // does not exist on the route: use the route's day type that covers most of this column,
+        // and name it when it covers only part of it.
+        const shared = (rd) => d.days.filter((i) => rd.days.includes(i)).length;
+        const rd = r.days.find((x) => x.key === d.key)
+          || [...r.days].sort((x, y) => shared(y) - shared(x)).find((x) => shared(x) > 0);
+        const sm = rd && r.summary?.[rd.key];
         if (!sm) return 'No service';
-        return `${t(sm.first)} to ${t(sm.last)}${sm.gap ? `, every ${sm.gap} min` : ''}`;
+        const part = shared(rd) < d.days.length ? ` (${rd.label})` : '';
+        return `${t(sm.first)} to ${t(sm.last)}${sm.gap ? `, every ${sm.gap} min` : ''}${part}`;
       }),
     })),
   };

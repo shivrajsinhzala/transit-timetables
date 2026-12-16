@@ -4,8 +4,8 @@ export default {
   "category": "How Timetables Work",
   "order": 16,
   "published": "2026-12-14",
-  "updated": "14 December 2026",
-  "modified": "2026-12-14",
+  "updated": "16 December 2026",
+  "modified": "2026-12-16",
   "title": "Christmas and New Year 2026 Transport by City | Stopwatch",
   "description": "What runs on Christmas Day and New Year's Eve 2026 in Melbourne, Brisbane, Adelaide, Canberra, Toronto and UK towns, with live timetables and change dates.",
   "h1": "Christmas and New Year's Eve 2026: public transport city by city",
@@ -24,7 +24,7 @@ export default {
     {
       "label": "New Year's Eve",
       "value": "Thursday 31 Dec",
-      "note": "Free evening travel ran last year in Melbourne, Brisbane, Adelaide, Canberra and Toronto. 2026 details are usually confirmed in late December."
+      "note": "Free evening travel ran last year in Melbourne, Brisbane, Adelaide, Canberra and Toronto. Toronto is confirmed for 2026; the others usually confirm in late December."
     },
     {
       "label": "Timetable changes",
@@ -294,7 +294,7 @@ export default {
       "heading": "Toronto",
       "paragraphs": [
         "The TTC has already published its 2026 holiday service. Christmas Day, Friday 25 December, runs Sunday service, with the subway starting at about 8 am and running every 4 to 5 minutes. Boxing Day, Saturday 26 December, runs holiday service. New Year's Day, Friday 1 January 2027, is also Sunday service with the subway from about 8 am. Christmas Eve and New Year's Eve are not listed as special days on the TTC page, so plan on the regular Thursday service until the TTC says otherwise.",
-        "For New Year's Eve 2025, the TTC, GO Transit and UP Express were free from 7 pm on 31 December until 8 am on 1 January, with extra subway trains on Lines 1 and 2 in the evening and the overnight bus network running until morning. The TTC and Metrolinx have not yet announced the 2026 arrangement. The TTC's next timetable change, in its published data, is on 29 December 2026."
+        "For New Year's Eve 2025, the TTC, GO Transit and UP Express were free from 7 pm on 31 December until 8 am on 1 January, with extra subway trains on Lines 1 and 2 in the evening and the overnight bus network running until morning. The same free hours are confirmed for 2026: CBC News reported on 9 December that the TTC, GO Transit and UP Express will be free from 7 pm on 31 December 2026 until 8 am on 1 January 2027, with special UP trains from Union Station every 30 minutes from 1:15 to 3:45 am. The TTC's next timetable change, in its published data, is on 29 December 2026."
       ],
       "table": {
         "caption": "Toronto TTC: subway Lines 1 and 2 and the 504 King streetcar (timetable data built 13 December 2026)",
@@ -386,7 +386,7 @@ export default {
   "faq": [
     [
       "Is public transport free on New Year's Eve 2026?",
-      "Not confirmed yet in most cities. Last year Melbourne was free from 6 pm to 6 am, Adelaide from 5 pm to 6 am, Canberra all day, Toronto from 7 pm to 8 am, and Brisbane has offered free travel from 8 pm to 5:30 am in past years. Governments usually confirm in the last week of December."
+      "Toronto is confirmed: free from 7 pm on 31 December 2026 to 8 am on 1 January 2027. Most other cities had not confirmed when this guide was last updated. Last year Melbourne was free from 6 pm to 6 am, Adelaide from 5 pm to 6 am, Canberra all day, and Brisbane has offered free travel from 8 pm to 5:30 am in past years. Governments usually confirm in the last week of December."
     ],
     [
       "What runs on Christmas Day 2026?",
@@ -406,6 +406,10 @@ export default {
     ]
   ],
   "quickLinks": [
+    {
+      "label": "Toronto late-night TTC guide",
+      "href": "/guides/toronto-ttc-late-night-service"
+    },
     {
       "label": "Melbourne Trains: all lines",
       "href": "/au/melbourne-trains"
@@ -448,6 +452,10 @@ export default {
     }
   ],
   "sources": [
+    {
+      "label": "CBC News: free New Year's Eve service in the Toronto area (9 December 2026)",
+      "url": "https://www.cbc.ca/news/canada/toronto/ttc-metrolinx-new-years-eve-free-service-9.7454779"
+    },
     {
       "label": "Operators' GTFS timetable data (via Stopwatch)",
       "url": "https://stopwatchtimetables.com/about",
