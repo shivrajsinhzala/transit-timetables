@@ -95,9 +95,9 @@ const entityLd = [
     '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: 'Stopwatch', url: `${SITE}/`,
     logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png`, width: 512, height: 512 },
     description: `Independent website publishing bus, tram, train and ferry timetables for ${SYSTEM_INDEX.length} transit systems in ${countryNames(allCountries)}, built from the operators' open data.`,
-    email: 'zalashivraj2642003@gmail.com',
-    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'zalashivraj2642003@gmail.com', url: `${SITE}/about` },
-    founder: { '@type': 'Person', '@id': PERSON_ID, name: 'Shivrajsinh Zala', jobTitle: 'Web developer', url: 'https://shivrajsinh.in', email: 'zalashivraj2642003@gmail.com', sameAs: ['https://shivrajsinh.in', 'https://github.com/shivrajsinhzala'] },
+    email: 'hello@shivrajsinh.in',
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'hello@shivrajsinh.in', url: `${SITE}/contact` },
+    founder: { '@type': 'Person', '@id': PERSON_ID, name: 'Shivrajsinh Zala', jobTitle: 'Founder & Publisher', url: 'https://shivrajsinh.in', email: 'hello@shivrajsinh.in', sameAs: ['https://shivrajsinh.in', 'https://github.com/shivrajsinhzala'] },
     areaServed: allCountries.map((c) => ({ '@type': 'Country', name: c.name })),
   },
 ];
@@ -212,13 +212,13 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wg
       <nav aria-label="Stopwatch">
         <h3>Stopwatch</h3>
         <a href="/guides">Fare &amp; Transit Guides</a>
-        <a href="/guides/melbourne-free-tram-zone-timetable">Melbourne Free Tram Zone</a>
         <a href="/last-bus">Last Bus Finder</a>
-        <a href="/about">About</a>
-        <a href="/about#how-to-read">How to read a timetable</a>
+        <a href="/about">About Stopwatch</a>
+        <a href="/methodology">Methodology &amp; Editorial Policy</a>
         <a href="/contact">Contact &amp; Corrections</a>
-        <a href="/disclaimer">Disclaimer</a>
-        <a href="/privacy">Privacy</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Use</a>
+        <a href="/disclaimer">Disclaimer &amp; Open Data</a>
       </nav>
       <div>
         <h3>About the data</h3>
@@ -275,11 +275,12 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wg
       <ul class="menu-links">
         <li><a href="/guides">Transit &amp; Fare Guides<Icon name="chevron-right" /></a></li>
         <li><a href="/last-bus">Last Bus &amp; Night Service Finder<Icon name="chevron-right" /></a></li>
-        <li><a href="/about#how-to-read">How to read a timetable<Icon name="chevron-right" /></a></li>
+        <li><a href="/methodology">Methodology &amp; Editorial Policy<Icon name="chevron-right" /></a></li>
         <li><a href="/about">About Stopwatch<Icon name="chevron-right" /></a></li>
         <li><a href="/contact">Contact &amp; Corrections<Icon name="chevron-right" /></a></li>
+        <li><a href="/privacy">Privacy Policy<Icon name="chevron-right" /></a></li>
+        <li><a href="/terms">Terms of Use<Icon name="chevron-right" /></a></li>
         <li><a href="/disclaimer">Disclaimer &amp; Open Data<Icon name="chevron-right" /></a></li>
-        <li><a href="/privacy">Privacy<Icon name="chevron-right" /></a></li>
       </ul>
       <div class="appearance">
         <span id="mm-th">Appearance</span>

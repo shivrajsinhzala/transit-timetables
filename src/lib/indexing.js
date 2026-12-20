@@ -22,14 +22,12 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { keptPage } from './data.js';
-import { indexedPair } from './journey.js';
+import { PRIORITY_ROUTES } from './crosslinks.js';
 
-/** Routes with fewer trips a week than this (school specials, one-a-week shoppers) are noindex. */
-export const ROUTE_MIN_WEEKLY_TRIPS = 10;
-/** A stop is a major interchange when it serves more routes than this share of its system's stops. */
+/** Only high-demand trunk routes (500+ weekly trips, ~70+ departures/day) or curated priority corridors are indexable. */
+export const ROUTE_MIN_WEEKLY_TRIPS = 500;
+/** Kept for scripts/indexed-stops.mjs compatibility (stop pages are now noindex, follow). */
 export const MAJOR_STOP_PERCENTILE = 0.98;
-/** ...and at least this many routes, so a small town's "busiest" stop with two routes is not one. */
 export const MAJOR_STOP_MIN_ROUTES = 3;
 
 const ROOT = process.cwd();
@@ -56,6 +54,11 @@ function servedRoutes(key) {
   });
 }
 
+/** Curated priority routes from src/lib/crosslinks.js, always indexable for their system. */
+function priorityRoutes(key) {
+  return memo(`priority:${key}`, () => new Set((PRIORITY_ROUTES[key] || []).map((r) => r.slug)));
+}
+
 function majorStops() {
   return memo('stops', () => {
     const j = readJson('src/data/indexed-stops.json');
@@ -64,38 +67,23 @@ function majorStops() {
 }
 export const isMajorStop = (key, code) => Boolean(majorStops()[key]?.has(String(code)));
 
-/** Town pairs with enough service, as "a/b" slugs. */
-function servedPairs(key) {
-  return memo(`pairs:${key}`, () => {
-    const j = readJson(`src/data/journeys/${key}.json`);
-    return new Set(j ? j.pairs.filter(indexedPair).map((p) => `${j.places[p.a].slug}/${j.places[p.b].slug}`) : []);
-  });
-}
-
-/** Hubs that hold a major stop, as slugs (scripts/indexed-stops.mjs writes them beside the stops). */
-function majorHubs() {
-  return memo('hubs', () => {
-    const j = readJson('src/data/indexed-hubs.json');
-    return j ? Object.fromEntries(Object.entries(j).map(([k, v]) => [k, new Set(v)])) : {};
-  });
-}
-
 /**
  * Whether Google may index the page at `pagePath` (no leading slash, '' for the homepage).
  * Pages that are never for search (404, offline, embed) pass noindex to the layout themselves.
+ *
+ * Quality-first indexing policy (Dec 2026 AdSense & Search recovery):
+ *   - Indexable: homepage, guides (/guides, /guides/*), interactive tools (/last-bus), trust/policy
+ *     pages (/about, /contact, /privacy, /disclaimer, /terms, /methodology), country hubs, city/network
+ *     hubs, and high-demand trunk routes (500+ weekly trips or curated priority corridors).
+ *   - noindex, follow (kept live for riders, excluded from XML sitemaps, zero ads): all stop pages,
+ *     all hub/interchange stubs, all town / from-to combo pages, and minor/low-frequency routes.
  */
 export function indexable(pagePath) {
   const parts = pagePath.split('/').filter(Boolean);
-  if (parts.length <= 2) return true; // home, about, privacy, country, system
+  if (parts.length <= 2) return true; // home, trust pages, guides, guides/*, country, system
   const key = `${parts[0]}/${parts[1]}`;
-  const kept = keptPage(parts.map(decodeURIComponent).join('/')) === true;
   const kind = parts[2];
-  if (kind === 'stop') return kept || isMajorStop(key, decodeURIComponent(parts[3] || ''));
-  if (kind === 'hub') return kept || Boolean(majorHubs()[key]?.has(parts[3]));
-  if (kind === 'from') {
-    if (parts.length === 4) return false; // town page: a list of links
-    return kept && servedPairs(key).has(`${parts[3]}/${parts[5]}`);
-  }
-  if (parts.length === 3) return kept || servedRoutes(key).has(kind); // route
+  if (kind === 'stop' || kind === 'hub' || kind === 'from') return false;
+  if (parts.length === 3) return servedRoutes(key).has(kind) || priorityRoutes(key).has(kind); // route
   return false;
 }

@@ -234,9 +234,10 @@ const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: x.c.name, item: `${SITE}/${system.cc}` },
-    { '@type': 'ListItem', position: 2, name: system.name, item: `${SITE}${base}` },
-    { '@type': 'ListItem', position: 3, name: label, item: `${SITE}/${path}` },
+    { '@type': 'ListItem', position: 1, name: 'Stopwatch', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: x.c.name, item: `${SITE}/${system.cc}` },
+    { '@type': 'ListItem', position: 3, name: system.name, item: `${SITE}${base}` },
+    { '@type': 'ListItem', position: 4, name: label, item: `${SITE}/${path}` },
   ],
 }];
 const cfg = { tz: system.timezone, h24, routes: { [route.slug]: { days: route.days.map(({ key, days }) => ({ key, days })), exceptions: route.exceptions.map(({ date, runs }) => ({ date, runs })) } } };
@@ -247,8 +248,8 @@ const faq = [
   ...(mainSummary.gap ? [[`How often does ${label} run?`, `${route.days.map((d) => route.summary[d.key]?.gap && `${d.label}: ${every(route.summary[d.key].gap)}`).filter(Boolean).join('. ')}, between ${t(420)} and ${t(1140)}.`]] : []),
   [`Does ${label} run at weekends?`, `Saturday: ${covered.has(5) ? 'yes' : 'no service'}. Sunday: ${covered.has(6) ? 'yes' : 'no service'}.`],
   ...(holidayList.length ? [[`Does ${label} run on public holidays?`, `${holidayList.map((e) => `${e.holiday} (${shortDate(e.date)}): ${runsText(e, route.days)}`).join('. ')}.`]] : []),
-  [`Where does ${label} go?`, `${label} serves ${placesText}. The full list of ${stopW}s for each direction is below the ${word}s.`],
-  [`Are these live ${v} times?`, `No. They are the published ${word} from ${possessive(plain(system.attribution?.text || system.name))} open data, refreshed ${dateFor(system.builtOn, system.cc)}. A ${v} can run early or late, and disruptions are not shown.`],
+  [`Where does ${label} go and how many ${stopW}s does it have?`, `${label} serves ${placesText}, calling at ${along.stops.length} ${stopW}s along its longest direction (${along.columns.length} main timing points). The full list of ${stopW}s for each direction is below the ${word}s.`],
+  [`Are these live ${v} times?`, `No. They are the published ${word} from ${possessive(plain(system.attribution?.text || system.name))} open data, refreshed ${dateFor(system.builtOn, system.cc)}. A ${v} can run early or late, and live disruptions or fares should be checked on the official operator site.`],
 ];
 
 // ---- redesign: the next-departures panel, the stop line and its connections ----
@@ -274,7 +275,7 @@ const fmtLegend = h24 ? 'Times use the 24-hour clock.' : 'Times in 12-hour forma
 ---
 <Base title={title} description={description} path={path} canonicalPath={mainRoute ? `${base.slice(1)}/${mainRoute.slug}` : undefined} jsonLd={jsonLd} og={system.key} speakable={['.lede', '.faq .answer']} system={system}>
 <main class="wrap">
-  <Crumbs cc={system.cc} items={[{ name: x.c.name, href: `/${system.cc}` }, { name: system.name, href: base }, { name: label }]} />
+  <Crumbs cc={system.cc} items={[{ name: 'Home', href: '/' }, { name: x.c.name, href: `/${system.cc}` }, { name: system.name, href: base }, { name: label }]} />
 
   <section class="page-head in">
     <RouteBadge route={route} lg />
@@ -430,6 +431,7 @@ const fmtLegend = h24 ? 'Times use the 24-hour clock.' : 'Times in 12-hour forma
           {tramSilo && <a href={base}>All 24 {system.name} Timetables</a>}
           {sysGuides.map((g) => <a href={`/guides/${g.slug}`}>{g.h1}</a>)}
           {!tramSilo && <a href="/last-bus">Last Bus &amp; Night Service Finder</a>}
+          {system.attribution?.url && <a href={system.attribution.url} rel="nofollow noopener" target="_blank">Official {plain(system.attribution.text)} Fares &amp; Live Alerts</a>}
         </div>
       </div>
     )}

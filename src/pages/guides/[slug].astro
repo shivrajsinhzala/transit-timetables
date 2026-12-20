@@ -115,7 +115,7 @@ const jsonLd = [
   title={guide.title}
   description={guide.description}
   path={path}
-  modified="2026-12-06"
+  modified={guide.modified || guide.published || '2026-12-20'}
   jsonLd={jsonLd}
 >
 <main class="wrap">
@@ -126,8 +126,10 @@ const jsonLd = [
       <p class="pill"><i></i>{guide.category} · {guide.readTime}</p>
       <h1>{guide.h1}</h1>
       <div class="meta-row">
+        <span>By <a href="/about">Shivrajsinh Zala</a> · Stopwatch Editorial Team</span>
         {cInfo && <span><Flag cc={cInfo.cc} w={22} h={14} />{cInfo.name} ({cInfo.systems.length} networks)</span>}
         <span><Icon name="calendar-blank" />Updated {guide.updated}</span>
+        <span><a href="/methodology">Editorial Policy</a></span>
       </div>
       <p class="lede" style="margin-top:8px">{guide.lede}</p>
     </div>

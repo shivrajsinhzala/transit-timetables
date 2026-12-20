@@ -127,6 +127,32 @@ export function routeInsights({ system, route, longest, mainDay, mainSummary, t,
     insights.push(`Daily operating span: ${mainDay.label} service covers ${minutesText(spanMins)} (${t(mainSummary.first)} to ${t(mainSummary.last)}), serving ${longest.stops.length} ${stopW}s${timingPts > 2 ? ` including ${timingPts} scheduled timing points` : ''}.`);
   }
 
+  // Peak vs off-peak headway (departure frequency) computed directly from first-stop departure times.
+  const starts = rows.map((r) => r.find((val) => val != null)).filter((val) => val != null).sort((a, b) => a - b);
+  const gapMedian = (arr) => {
+    const gaps = arr.slice(1).map((m, i) => m - arr[i]).filter((g) => g > 0 && g <= 120);
+    return gaps.length >= 2 ? medianOf(gaps) : null;
+  };
+  const amPeakStarts = starts.filter((m) => m >= 420 && m <= 570);
+  const pmPeakStarts = starts.filter((m) => m >= 960 && m <= 1110);
+  const peakGaps = [
+    ...amPeakStarts.slice(1).map((m, i) => m - amPeakStarts[i]),
+    ...pmPeakStarts.slice(1).map((m, i) => m - pmPeakStarts[i]),
+  ].filter((g) => g > 0 && g <= 120);
+  const peakHeadway = peakGaps.length >= 2 ? medianOf(peakGaps) : null;
+  const offPeakHeadway = gapMedian(starts.filter((m) => m > 570 && m < 960));
+  if (peakHeadway != null && offPeakHeadway != null) {
+    if (peakHeadway < offPeakHeadway) {
+      insights.push(`Peak vs off-peak frequency: ${mainDay.label} peak departures (7:00 to 9:30 and 16:00 to 18:30) average ${every(peakHeadway)}, tightening from ${every(offPeakHeadway)} during midday off-peak hours.`);
+    } else if (peakHeadway === offPeakHeadway) {
+      insights.push(`Consistent daytime frequency: ${mainDay.label} service holds steady at ${every(peakHeadway)} across both rush hours and midday off-peak periods.`);
+    } else {
+      insights.push(`Daytime headway: ${mainDay.label} departures average ${every(peakHeadway)} during rush hours and ${every(offPeakHeadway)} at midday.`);
+    }
+  } else if (peakHeadway != null) {
+    insights.push(`Peak frequency: ${mainDay.label} rush-hour departures average ${every(peakHeadway)}.`);
+  }
+
   if (peak.length >= 2 && offPeak.length >= 2 && peakMed != null && offMed != null && Math.abs(peakMed - offMed) >= 3) {
     if (peakMed > offMed) {
       insights.push(`Rush-hour travel impact: peak journeys (07:00 to 09:30 and 16:00 to 18:30) average ${minutesText(peakMed)}, about ${minutesText(peakMed - offMed)} longer than off-peak runs (${minutesText(offMed)}).`);
@@ -137,11 +163,19 @@ export function routeInsights({ system, route, longest, mainDay, mainSummary, t,
     insights.push(`Scheduled end-to-end runtime stays close to ${minutesText(allMed)} across all ${longest.stops.length} ${stopW}s along the main direction.`);
   }
 
-  // Cutoff comparison across weekday vs Saturday / Sunday
+  // Cutoff and volume comparison across weekday vs Saturday / Sunday
   const sat = route.days.find((d) => d.days?.includes(5));
   const sun = route.days.find((d) => d.days?.includes(6));
   const sunS = sun && route.summary[sun.key];
   const satS = sat && route.summary[sat.key];
+  if (sat !== mainDay && sun !== mainDay && (satS || sunS)) {
+    const wkndParts = [];
+    if (satS) wkndParts.push(`Saturday runs ${satS.trips} trips (${t(satS.first)} to ${t(satS.last)}${satS.gap ? `, ${every(satS.gap)}` : ''})`);
+    else wkndParts.push('no Saturday service');
+    if (sunS) wkndParts.push(`Sunday runs ${sunS.trips} trips (${t(sunS.first)} to ${t(sunS.last)}${sunS.gap ? `, ${every(sunS.gap)}` : ''})`);
+    else wkndParts.push('no Sunday service');
+    insights.push(`Weekday vs weekend comparison: ${mainDay.label} operates ${mainSummary.trips} trips, while ${wkndParts.join(' and ')}.`);
+  }
   if (mainSummary.last >= 1440) {
     insights.push(`Late-night service: ${mainDay.label} trips continue past midnight until ${t(mainSummary.last)} (part of the same operating day).`);
   } else if (sunS && sun !== mainDay) {

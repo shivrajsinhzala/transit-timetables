@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { SITE } from '../lib/site.js';
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Stopwatch', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: 'Terms of Use', item: `${SITE}/terms` },
+  ],
+}];
+---
+<Base
+  title="Terms of Use | Stopwatch Timetables"
+  description="Terms of use for Stopwatch Timetables, covering open-data schedules, editorial fare guides, acceptable use, and liability limits."
+  path="terms"
+  pageType="WebPage"
+  jsonLd={jsonLd}
+>
+<main class="wrap prose" style="max-width:820px">
+  <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Terms of Use' }]} />
+  <h1>Terms of Use</h1>
+  <p class="lede">By accessing <code>stopwatchtimetables.com</code> ("Stopwatch"), published by Shivrajsinh Zala, you agree to the following terms governing use of our timetables, interactive tools, and editorial transit guides.</p>
+
+  <h2>1. Informational and reference purpose</h2>
+  <p>Stopwatch provides scheduled public-transport timetables derived from official General Transit Feed Specification (GTFS) open data, together with original commuter guides covering smartcards, fare caps, and late-night services. All content is provided strictly for general travel reference and planning.</p>
+
+  <h2>2. No warranty of real-time accuracy</h2>
+  <p>Published schedules cannot account for real-time traffic delays, strikes, trackwork, weather diversions, or last-minute operator cancellations. Always verify time-critical journeys (such as airport connections, last night services, or public holiday travel) directly with the operating transit authority linked on every page.</p>
+
+  <h2>3. Intellectual property and open-data licences</h2>
+  <p>Underlying GTFS schedule feeds remain the property of their respective transport authorities and are republished under their open-data licences (such as Open Government Licence v3.0 and Creative Commons CC BY 4.0), credited on <a href="/about">About Stopwatch</a> and on each network page. Original editorial guides, layout design, route analysis copy, and interactive tools are copyright Stopwatch (Shivrajsinh Zala).</p>
+
+  <h2>4. Acceptable use</h2>
+  <p>You may browse, print, save offline for personal travel, or link to Stopwatch pages freely. Automated bulk scraping that degrades server availability or republishes our original editorial guides without written permission is prohibited.</p>
+
+  <h2>5. Third-party links and advertising</h2>
+  <p>Stopwatch links to official transit operators and displays third-party advertisements (Google AdSense) on select pages. We are not responsible for the content, ticketing systems, or privacy practices of external websites. See our <a href="/privacy">Privacy Policy</a> for advertising and cookie details.</p>
+
+  <h2>6. Limitation of liability</h2>
+  <p>To the fullest extent permitted by applicable law, Stopwatch and its publisher shall not be liable for missed connections, travel expenses, or indirect damages arising from reliance on scheduled timetable data or fare summaries.</p>
+
+  <h2>7. Contact</h2>
+  <p>Questions regarding these Terms of Use may be sent to <a href="mailto:hello@shivrajsinh.in">hello@shivrajsinh.in</a> or via <a href="/contact">Contact &amp; Corrections</a>.</p>
+  <p class="small muted">Last updated 20 December 2026.</p>
+</main>
+</Base>

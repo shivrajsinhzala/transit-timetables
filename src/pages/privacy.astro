@@ -1,20 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Privacy Policy | Stopwatch Transit Timetables" description="What Stopwatch collects (no accounts, no personal data), the cookies its Google ads use, what stays on your phone, and how to turn off personalised ads." path="privacy">
+<Base title="Privacy Policy | Stopwatch Transit Timetables" description="How Stopwatch handles local offline storage, Google Analytics, Google AdSense cookies, and EEA/UK GDPR privacy rights." path="privacy">
 <main class="wrap prose" style="max-width:820px">
-  <h1>Privacy</h1>
-  <p>Stopwatch has no accounts and no forms, and does not ask for or store personal information on its servers.</p>
-  <h2>What stays on your phone</h2>
-  <p>Saved stops and routes are kept in your browser’s own storage and never sent anywhere. Timetables you open are cached by your browser so they work offline. “Stops near me” uses your location only inside your browser to sort stops by distance; it is never sent to Stopwatch.</p>
-  <h2>Advertising</h2>
-  <p>This site shows ads served by Google AdSense. Google and its partners use cookies to serve ads based on your visits to this and other websites. You can turn off personalised advertising in <a href="https://adssettings.google.com" rel="nofollow">Google’s Ad Settings</a>, and read <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">how Google uses information from sites that use its services</a>.</p>
-  <h2>Maps</h2>
-  <p>When you open a map, map images are loaded from OpenFreeMap, which receives a standard web request (such as your IP address) to send them.</p>
-  <h2>Hosting</h2>
-  <p>The site is served from our own server through Cloudflare. Both keep standard request logs to operate and protect the service.</p>
-  <h2>Contact</h2>
-  <p>Questions or timetable corrections: <a href="/contact">Contact Stopwatch</a> or email <a href="mailto:zalashivraj2642003@gmail.com">zalashivraj2642003@gmail.com</a>.</p>
-  <p class="small muted">Last updated 2 December 2026.</p>
+  <h1>Privacy Policy</h1>
+  <p class="lede">Stopwatch (<code>stopwatchtimetables.com</code>), published by Shivrajsinh Zala, does not require user accounts, does not collect personal registration forms, and does not sell personal data. This policy explains what stays on your device and how third-party analytics, maps, and advertising services operate.</p>
+
+  <h2>1. What stays on your device</h2>
+  <p>Saved stops, saved routes, and your light/dark theme preference are stored locally in your browser (<code>localStorage</code>) and are never transmitted to Stopwatch servers. Pages you visit are cached by our service worker so timetables continue working offline. If you use "Stops near me", your browser computes distances locally using your coordinates without sending your location to Stopwatch.</p>
+
+  <h2>2. Advertising and Google AdSense cookies</h2>
+  <p>Stopwatch displays advertising served by Google AdSense on select indexable pages to fund hosting and weekly timetable refreshes. Third-party vendors, including Google, use cookies or similar identifiers to serve ads based on your prior visits to Stopwatch or other websites.</p>
+  <p>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and other sites on the Internet. You may opt out of personalised advertising at any time through <a href="https://adssettings.google.com" rel="nofollow noopener" target="_blank">Google Ad Settings</a>, or opt out of a third-party vendor's use of cookies for personalised advertising via <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a>. Learn more in <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener" target="_blank">How Google uses information from sites or apps that use our services</a>.</p>
+
+  <h2>3. EEA, UK, and Swiss visitors (GDPR &amp; consent)</h2>
+  <p>For visitors in the European Economic Area (EEA), the United Kingdom, and Switzerland, Stopwatch respects the EU General Data Protection Regulation (GDPR) and UK GDPR. Where required by law, Google's certified Consent Management Platform (CMP) requests your consent before setting non-essential advertising or analytics cookies. You may accept, decline, or manage your consent choices at any time, and you have the right to request access, deletion, or restriction of any personal data processed by us or our processors.</p>
+
+  <h2>4. Analytics</h2>
+  <p>We use Google Analytics 4 (GA4) to measure aggregate readership, popular transit corridors, and page performance so we can prioritise guide updates and data coverage. GA4 collects aggregated usage statistics (such as page views, country-level geography, and device type) without identifying individual riders.</p>
+
+  <h2>5. Maps and hosting logs</h2>
+  <p>When you click to load an interactive route map, map tiles are requested directly from OpenFreeMap, which receives a standard web request (including IP address and user agent) to deliver the tiles. Stopwatch itself is hosted on our web server behind Cloudflare; both maintain standard security and access logs to mitigate abuse and keep the service online.</p>
+
+  <h2>6. Contact and data requests</h2>
+  <p>For privacy questions, GDPR inquiries, or timetable corrections, visit <a href="/contact">Contact &amp; Corrections</a> or email <a href="mailto:hello@shivrajsinh.in">hello@shivrajsinh.in</a>. You can also review our <a href="/terms">Terms of Use</a> and <a href="/disclaimer">Disclaimer</a>.</p>
+  <p class="small muted">Last updated 20 December 2026.</p>
 </main>
 </Base>

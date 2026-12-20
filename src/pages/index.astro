@@ -134,11 +134,27 @@ const faq = [
       <ul class="saved-list" hidden></ul>
     </section>
 
+    <section class="sec reveal" aria-labelledby="guides-home-h" style="padding-top:56px">
+      <div class="sec-head">
+        <div><p class="eyebrow">01 · Editorial Guides</p><h2 id="guides-home-h" style="font-size:clamp(34px,4vw,52px);margin:0">Original Rider Handbooks &amp; Fare Guides</h2></div>
+        <p><a href="/guides">Browse all {GUIDES.length} guides</a> · <a href="/last-bus">Last Bus &amp; Night Service Finder</a></p>
+      </div>
+      <div class="cgrid">
+        {GUIDES.slice(0, 9).map((g) => (
+          <a class="ccard card" href={`/guides/${g.slug}`}>
+            <div class="top"><span class="chip">{g.category}</span><span class="go"><Icon name="arrow-right" /></span></div>
+            <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">{g.h1}</h3><p>{g.description}</p></div>
+            <div class="chips"><span class="chip">{g.readTime}</span><span class="chip">Updated {g.updated}</span></div>
+          </a>
+        ))}
+      </div>
+    </section>
+
     <Ad />
 
-    <section id="countries" class="sec" aria-labelledby="countries-h" style="padding-top:72px">
+    <section id="countries" class="sec" aria-labelledby="countries-h" style="padding-top:64px">
       <div class="sec-head reveal">
-        <div><p class="eyebrow">01 · Countries</p><h2 id="countries-h" style="font-size:clamp(40px,4.6vw,60px)">Timetables by country</h2></div>
+        <div><p class="eyebrow">02 · Countries</p><h2 id="countries-h" style="font-size:clamp(40px,4.6vw,60px)">Timetables by country</h2></div>
         <p>Times use the local format: 24-hour in the UK and Ireland; am/pm in Canada, the US, Australia and New Zealand.</p>
       </div>
       <div class="cgrid">
@@ -154,7 +170,7 @@ const faq = [
 
     <section class="sec" style="padding-top:88px;display:flex;flex-wrap:wrap;gap:48px">
       <div role="region" aria-labelledby="nets-h" class="reveal" style="flex:1 1 440px;min-width:0">
-        <p class="eyebrow">02 · Scale</p>
+        <p class="eyebrow">03 · Scale</p>
         <h2 id="nets-h" style="margin-bottom:22px">The biggest networks</h2>
         <ol class="nets">
           {big.map((s) => (
@@ -167,7 +183,7 @@ const faq = [
         </ol>
       </div>
       <div role="region" aria-labelledby="pop-h" class="reveal" style="flex:1.35 1 560px;min-width:0">
-        <p class="eyebrow">03 · Popular</p>
+        <p class="eyebrow">04 · Popular</p>
         <h2 id="pop-h" style="margin-bottom:22px">Popular routes in {boards[0].city}</h2>
         <ul class="rgrid">
           {popular.map((p) => <li><a class="rcard card" href={p.url}><RouteBadge route={p.route} size="md" /><span class="t">{p.name}<small>{p.sub}</small></span></a></li>)}
@@ -217,57 +233,12 @@ const faq = [
       </div>
     </section>
 
-    <section class="sec reveal" aria-labelledby="guides-home-h" style="padding-top:72px">
-      <div class="sec-head">
-        <div><p class="eyebrow">04 · Fare &amp; Transit Guides</p><h2 id="guides-home-h" style="margin:0">Smartcards, Fare Caps &amp; Rider Handbooks</h2></div>
-        <p><a href="/guides">All {GUIDES.length} guides</a> · <a href="/last-bus">Last Bus &amp; Night Service Finder</a></p>
-      </div>
-      <div class="cgrid">
-        <a class="ccard card" href="/guides/melbourne-free-tram-zone-timetable">
-          <div class="top"><span class="chip">Melbourne Trams</span><span class="go"><Icon name="arrow-right" /></span></div>
-          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">Melbourne Free Tram Zone &amp; Yarra Trams</h3><p>CBD free perimeter, 6 Friday-Saturday Night Network routes (19, 67, 75, 86, 96, 109), Zone 1 cap &amp; Route 35.</p></div>
-        </a>
-        <a class="ccard card" href="/guides/melbourne-ptv-trains-buses-skybus">
-          <div class="top"><span class="chip">Melbourne &amp; VIC</span><span class="go"><Icon name="arrow-right" /></span></div>
-          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">Melbourne Trains, SmartBus, SkyBus &amp; V/Line</h3><p>Suburban Metro lines, orbital SmartBus 900-903, Tullamarine Bus 901 vs SkyBus, and regional V/Line caps.</p></div>
-        </a>
-        <a class="ccard card" href="/guides/brisbane-adelaide-translink-metro-guide">
-          <div class="top"><span class="chip">Brisbane &amp; Adelaide</span><span class="go"><Icon name="arrow-right" /></span></div>
-          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">Brisbane 50c Bus &amp; Adelaide Metro Guide</h3><p>Translink 50-cent flat fares in SE Queensland, City Rockets, Adelaide O-Bahn busway &amp; 2-hour transfers.</p></div>
-        </a>
-        <a class="ccard card" href="/guides/australia-myki-50c-fares">
-          <div class="top"><span class="chip">Australia Fares</span><span class="go"><Icon name="arrow-right" /></span></div>
-          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">Australian Smartcards: Myki, go card &amp; MetroCARD</h3><p>Compare state transit ticketing rules across Victoria, Queensland, South Australia, and Canberra.</p></div>
-        </a>
-        <a class="ccard card" href="/guides/uk-bus-fares-passes">
-          <div class="top"><span class="chip">United Kingdom</span><span class="go"><Icon name="arrow-right" /></span></div>
-          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">UK Single Bus Fare Caps &amp; Concession Passes</h3><p>England GBP 3 fare caps, TfL Hopper changes, tap-on/off contactless limits, and free Scotland/Wales bus travel.</p></div>
-        </a>
-        <a class="ccard card" href="/guides/canada-transit-fares-transfers">
-          <div class="top"><span class="chip">Canada</span><span class="go"><Icon name="arrow-right" /></span></div>
-          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">Toronto PRESTO 2-Hour Window &amp; BC Transit</h3><p>Ontario One Fare free GO/TTC transfers, streetcar validation tips, and Umo DayPASS savings across BC cities.</p></div>
-        </a>
-        <a class="ccard card" href="/guides/ireland-leap-card-fares">
-          <div class="top"><span class="chip">Ireland</span><span class="go"><Icon name="arrow-right" /></span></div>
-          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">TFI 90-Minute Leap Card &amp; Dublin Connections</h3><p>Combine Dublin Bus, Go-Ahead Ireland, and Luas under one fare cap plus Student 50% and Expressway coach notes.</p></div>
-        </a>
-        <a class="ccard card" href="/guides/airport-bus-rail-connections">
-          <div class="top"><span class="chip">Airport Transit</span><span class="go"><Icon name="arrow-right" /></span></div>
-          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">Public Buses vs Express Airport Rail Links</h3><p>Compare standard municipal links vs airport shuttles for Melbourne, Brisbane, Toronto Pearson, and Dublin.</p></div>
-        </a>
-        <a class="ccard card" href="/last-bus">
-          <div class="top"><span class="chip">Interactive Tool</span><span class="go"><Icon name="arrow-right" /></span></div>
-          <div><h3 style="font-size:22px;line-height:1.15;margin-bottom:8px">Last Bus &amp; Night Cutoff Explorer</h3><p>Filter all 123 transit systems by post-midnight service, active city hours, Sunday trips, and first/last cutoffs.</p></div>
-        </a>
-      </div>
-    </section>
-
     <section class="sec reveal" aria-labelledby="guide-h" style="padding-top:64px">
       <div class="prose" style="max-width:none">
         <p class="eyebrow">05 · Methodology</p>
         <h2 id="guide-h" style="margin-bottom:16px">How Stopwatch verifies and formats timetables</h2>
         <p>Every route and interchange timetable on Stopwatch is compiled from official open-data schedules (GTFS) published by transit authorities in Canada, the United Kingdom, Ireland, the United States, Australia, and New Zealand. Before publishing, short-turn deadhead runs are separated from full corridor patterns, after-midnight trips stay aligned with their service day so late-night buses remain easy to read, and each route inherits its official badge colour.</p>
-        <p>Timetable conventions stay true to local riders: UK and Ireland schedules use the 24-hour clock (for example 17:05), while Canada, the United States, Australia, and New Zealand use 12-hour am/pm notation. Upcoming bank and public holiday service switches are flagged automatically on affected networks, and every page credits the publishing transport authority and licence. Read full methodology notes in <a href="/about#how-to-read">How to read a timetable</a> or report a feed update via <a href="/contact">Contact &amp; Corrections</a>.</p>
+        <p>Timetable conventions stay true to local riders: UK and Ireland schedules use the 24-hour clock (for example 17:05), while Canada, the United States, Australia, and New Zealand use 12-hour am/pm notation. Upcoming bank and public holiday service switches are flagged automatically on affected networks, and every page credits the publishing transport authority and licence. Read our full <a href="/methodology">Data Methodology &amp; Editorial Policy</a>, <a href="/about#how-to-read">How to read a timetable</a>, or report a feed update via <a href="/contact">Contact &amp; Corrections</a>.</p>
       </div>
     </section>
 

@@ -868,7 +868,12 @@ function setupActions() {
  * when it does, and Auto Ads still run.
  */
 const AD_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7164999486301748';
+const isProdAdHost = () => {
+  const h = location.hostname;
+  return h === 'stopwatchtimetables.com' || h === 'www.stopwatchtimetables.com';
+};
 function loadAdSense() {
+  if (!isProdAdHost()) return;
   if (window.__stopwatchAds || document.querySelector('script[src*="pagead2.googlesyndication.com"]')) {
     window.__stopwatchAds = true;
     return;
@@ -881,6 +886,7 @@ function loadAdSense() {
   document.head.append(s);
 }
 function scheduleAdSense() {
+  if (!isProdAdHost()) return;
   const go = () => loadAdSense();
   ['scroll', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, go, { once: true, passive: true }));
   const idle = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 800));
@@ -888,6 +894,7 @@ function scheduleAdSense() {
 }
 
 function setupAds() {
+  if (!isProdAdHost()) return;
   const slots = [...document.querySelectorAll('ins.adsbygoogle:not([data-adsbygoogle-status])')];
   if (!slots.length) return;
   const fill = (ins) => {

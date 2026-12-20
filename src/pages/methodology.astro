@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { SYSTEM_INDEX, countries } from '../lib/data.js';
+import { GUIDES } from '../data/guides.js';
+import { SITE } from '../lib/site.js';
+
+const all = countries();
+const routes = SYSTEM_INDEX.reduce((a, s) => a + s.routes, 0);
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Stopwatch', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: 'Methodology & Editorial Policy', item: `${SITE}/methodology` },
+  ],
+}];
+---
+<Base
+  title="Data Methodology & Editorial Policy | Stopwatch"
+  description="How Stopwatch sources official GTFS transit feeds, verifies timetables weekly, computes peak headways, and researches original rider guides."
+  path="methodology"
+  pageType="WebPage"
+  jsonLd={jsonLd}
+>
+<main class="wrap prose" style="max-width:820px">
+  <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Methodology & Editorial Policy' }]} />
+  <h1>Data Methodology &amp; Editorial Policy</h1>
+  <p class="lede">Stopwatch publishes schedules for {routes.toLocaleString('en')} routes across {SYSTEM_INDEX.length} transit systems in {all.length} countries alongside {GUIDES.length} in-depth commuter handbooks. This page documents how our data pipeline and editorial team verify every number we publish.</p>
+
+  <h2>1. Official GTFS data sourcing</h2>
+  <p>We never scrape unofficial third-party sites or enter departure times by hand. Every timetable on Stopwatch is compiled directly from General Transit Feed Specification (GTFS) archives published under open licences by transport authorities and operators (including Public Transport Victoria, Translink Queensland, Transport for Ireland, TTC Toronto, BC Transit, Valley Metro, and UK BODS operators). Every network and route page names its exact data publisher, licence, and last refresh date.</p>
+
+  <h2>2. Weekly refresh and automated quality checks</h2>
+  <p>Our build pipeline refreshes operator feeds on a weekly cycle. Before any release goes live:</p>
+  <ul>
+    <li><strong>Continuity protection:</strong> If an upstream operator feed fails to download or parses with zero trips, the pipeline preserves the previous verified schedule rather than publishing empty tables.</li>
+    <li><strong>Lapsed-feed disclosure:</strong> When an agency has not yet uploaded its next timetable period, Stopwatch flags the feed expiry date directly in the source line of affected pages.</li>
+    <li><strong>Automated page audits:</strong> Every generated HTML page is verified automatically for valid titles, meta descriptions, canonical URLs, single-heading structure, and non-empty departure grids before deployment.</li>
+    <li><strong>Local time conventions:</strong> Schedules in the UK and Ireland are formatted in 24-hour time; Canada, the US, Australia, and New Zealand use 12-hour am/pm notation. After-midnight departures remain grouped with their operating evening so late-night riders never miss the last trip.</li>
+  </ul>
+
+  <h2>3. Computed commuter insights</h2>
+  <p>Beyond raw departure grids, Stopwatch computes practical corridor metrics directly from each route's schedule matrix: total daily operating span (first to last trip), median peak (07:00 to 09:30 and 16:00 to 18:30) vs midday off-peak headways, rush-hour runtime impact, weekday vs Saturday and Sunday trip comparisons, and partial or short-turn trip counts.</p>
+
+  <h2>4. Editorial standards for rider guides</h2>
+  <p>Our long-form guides in <a href="/guides">Transit &amp; Fare Guides</a> are written and reviewed by Shivrajsinh Zala and the Stopwatch Editorial Team to answer questions that raw timetables cannot: smartcard transfer windows, daily and weekly fare caps, free tram zones, airport bus vs express rail trade-offs, and public holiday rules.</p>
+  <ul>
+    <li><strong>Primary-source verification:</strong> Every fare price, cap, and concession rule is checked against official agency documentation and linked in the guide's Sources section.</li>
+    <li><strong>Live timetable embedding:</strong> Departure summary tables inside our guides are generated live from the same verified GTFS dataset as our route pages, so guide tables update automatically when operator timetables change.</li>
+    <li><strong>No sponsored rankings:</strong> Stopwatch does not accept payment from transit operators, shuttle companies, or ticketing apps to alter guide recommendations.</li>
+  </ul>
+
+  <h2>5. Corrections and editorial accountability</h2>
+  <p>Public transport fares and schedules change throughout the year. If you spot an outdated fare cap, holiday exception, or timetable discrepancy, please report it to <a href="mailto:hello@shivrajsinh.in">hello@shivrajsinh.in</a> or via <a href="/contact">Contact &amp; Corrections</a>. Verified reader corrections are prioritised in the next build cycle and noted with an updated date on the affected guide.</p>
+  <p class="small muted">Published by Shivrajsinh Zala · Stopwatch Editorial Team · Last updated 20 December 2026.</p>
+</main>
+</Base>
