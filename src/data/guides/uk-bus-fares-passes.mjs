@@ -117,7 +117,11 @@ export default {
           "7",
           "25"
         ],
-        "caption": "Brighton and Hove's busiest routes (timetable data built 6 December 2026)"
+        "days": [
+          "mon-fri",
+          "sun"
+        ],
+        "caption": "Brighton and Hove's busiest routes (weekday and Sunday scheduled service)"
       }
     },
     {
