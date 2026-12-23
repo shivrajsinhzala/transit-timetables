@@ -98,7 +98,7 @@ const jsonLd = [
     containedInPlace: { '@type': 'Place', name: system.area },
   },
 ];
-const cfg = { tz: system.timezone, h24, routes: Object.fromEntries(stop.routes.map((r) => { const route = routeOf(r.route); return [`${r.route}|${r.headsign}`, { days: route?.days.map(({ key, days }) => ({ key, days })) || [], exceptions: route?.exceptions.map(({ date, runs }) => ({ date, runs })) || [] }]; })) };
+const cfg = { tz: system.timezone, h24, unknown: [...new Set([system, ...stop.routes.map((r) => routeOf(r.route))].flatMap((r) => r?.unknownDays || []))], routes: Object.fromEntries(stop.routes.map((r) => { const route = routeOf(r.route); return [`${r.route}|${r.headsign}`, { days: route?.days.map(({ key, days }) => ({ key, days })) || [], exceptions: route?.exceptions.map(({ date, runs }) => ({ date, runs })) || [] }]; })) };
 
 // ---- redesign ----
 // Night-only routes (every time between 11 pm and 5:30 am) fold into one row under the daytime ones.

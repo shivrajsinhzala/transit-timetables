@@ -78,7 +78,7 @@ function liveTable(spec) {
         const rd = r.days.find((x) => x.key === d.key)
           || [...r.days].sort((x, y) => shared(y) - shared(x)).find((x) => shared(x) > 0);
         const sm = rd && r.summary?.[rd.key];
-        if (!sm) return 'No service';
+        if (!sm) return d.days.some((i) => [...(sys.unknownDays || []), ...(r.unknownDays || [])].includes(i)) ? 'Not published yet' : 'No service';
         const part = shared(rd) < d.days.length ? ` (${rd.label})` : '';
         return `${t(sm.first)} to ${t(sm.last)}${sm.gap ? `, every ${sm.gap} min` : ''}${part}`;
       }),

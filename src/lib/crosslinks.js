@@ -3,6 +3,7 @@
  * and operator-specific transit context across shards.
  * Keep all text free of en-dashes and em-dashes (verify-build.mjs forbids U+2013 and U+2014).
  */
+import { NETWORK_NOTES } from '../data/network-notes.js';
 
 const SYSTEM_CITY = {
   'au/melbourne-trams': 'Melbourne',
@@ -256,6 +257,7 @@ export const RELATED_SYSTEMS = {
 
 /** Operator-specific handbooks rendered on /[cc]/[system] system hub pages. */
 export const SYSTEM_PROFILES = {
+  ...NETWORK_NOTES,
   'au/melbourne-trams': {
     heading: 'Operating hours, Free Tram Zone & Myki rules',
     summary: 'Melbourne operates 24 Yarra Trams routes across the CBD and inner suburbs under Transport Victoria (PTV). Weekday services start as early as 4:11 am to 5:55 am and finish roughly between 12:01 am and 1:23 am Mon-Thu, while 6 core Friday-Saturday Night Network routes (19, 67, 75, 86, 96, and 109) run through early morning past 2:33 am to 3:28 am.',
@@ -319,7 +321,7 @@ export const SYSTEM_PROFILES = {
   },
   'au/brisbane': {
     heading: 'Queensland Translink 50c flat fares & South East Queensland network',
-    summary: 'Brisbane Translink encompasses 530 bus, CityCat ferry, and Queensland Rail suburban routes across Brisbane, Gold Coast, Ipswich, Logan, Redland Bay, Moreton Bay, and the Sunshine Coast.',
+    summary: 'Brisbane Translink brings together the bus, CityCat ferry and Queensland Rail suburban routes across Brisbane, Gold Coast, Ipswich, Logan, Redland Bay, Moreton Bay, and the Sunshine Coast.',
     highlights: [
       { title: '50-cent flat fare across SEQ', body: 'Translink charges a flat 50 cents per journey across buses, trains, trams, and ferries using go card or contactless Visa/Mastercard/device tap.' },
       { title: 'Tap on and off every leg', body: 'Touch on when boarding and touch off with the exact same bank card or go card when leaving to avoid missing-tapoff penalties.' },
@@ -328,7 +330,7 @@ export const SYSTEM_PROFILES = {
   },
   'au/adelaide': {
     heading: 'Adelaide MetroCARD, O-Bahn busway & free city trams',
-    summary: 'Adelaide Metro connects 517 bus, O-Bahn guided busway, tram, and train corridors from Gawler and Elizabeth in the north through the CBD out to Marion, Noarlunga, and the Adelaide Hills.',
+    summary: 'Adelaide Metro connects bus, O-Bahn guided busway, tram and train routes from Gawler and Elizabeth in the north through the CBD out to Marion, Noarlunga, and the Adelaide Hills.',
     highlights: [
       { title: '2-hour unlimited transfers', body: 'Validate with MetroCARD or contactless Visa/Mastercard on any Adelaide bus, tram, or train to ride unlimited transfers within 2 hours.' },
       { title: 'O-Bahn high-speed busway', body: 'O-Bahn services (J1, M44, C1, G40 corridors) bypass surface traffic along dedicated concrete tracks between the CBD and Tea Tree Plaza.' },

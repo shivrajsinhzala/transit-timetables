@@ -4,17 +4,17 @@ export default {
   "category": "Fare & Pass Guides",
   "cc": "uk",
   "order": 1,
-  "updated": "12 December 2026",
-  "modified": "2026-12-12",
-  "title": "UK Bus Fares, the £3 Cap, Contactless and Bus Passes | Stopwatch",
-  "description": "UK bus fares in December 2026: England's £3 single fare cap, contactless capping, day tickets, free travel in Scotland and older person's bus passes.",
-  "h1": "UK bus fares and passes: the £3 cap, contactless and concessions",
-  "lede": "Buying a bus ticket in the UK depends on where you are. In England most single fares are capped at £3, Scotland gives free bus travel to under-22s and over-60s, Wales and Northern Ireland have their own schemes, and London is different again. Stopwatch covers 65 UK bus operators, from Brighton to Glasgow. This guide explains what you pay, which ticket to buy, how contactless capping works and, from the timetable data behind Stopwatch's route pages, how often the buses run.",
+  "updated": "24 December 2026",
+  "modified": "2026-12-24",
+  "title": "UK Bus Fares 2027: £2 Cap, Contactless and Bus Passes | Stopwatch",
+  "description": "UK bus fares: England's single fare cap drops from £3 to £2 on 1 January 2027, plus contactless capping, day tickets, free travel in Scotland and bus passes.",
+  "h1": "UK bus fares and passes: the £2 cap from January 2027, contactless and concessions",
+  "lede": "Buying a bus ticket in the UK depends on where you are. In England most single fares are capped at £3 until the end of 2026 and at £2 throughout 2027, Scotland gives free bus travel to under-22s and over-60s, Wales and Northern Ireland have their own schemes, and London is different again. Stopwatch covers 65 UK bus operators, from Brighton to Glasgow. This guide explains what you pay, which ticket to buy, how contactless capping works and, from the timetable data behind Stopwatch's route pages, how often the buses run.",
   "highlights": [
     {
       "label": "England single fare",
-      "value": "£3 maximum",
-      "note": "Single fares on most local buses in England are capped at £3, extended to at least March 2027."
+      "value": "£3, then £2 from 1 January",
+      "note": "Single fares on participating buses outside London: £3 at most until 31 December 2026, £2 at most from 1 January to 31 December 2027."
     },
     {
       "label": "Scotland",
@@ -36,17 +36,17 @@ export default {
     {
       "heading": "The short version",
       "paragraphs": [
-        "On most local buses in England, a single fare costs no more than £3, however far you go, under the national bus fare cap. If you will make more than two trips in a day, a day ticket or contactless capping is usually cheaper. Most operators accept contactless bank cards and phones, and many cap what you pay at the price of a day or week ticket, so you never pay more than you would with the best ticket.",
+        "On most local buses in England, a single fare costs no more than £3 until 31 December 2026, and no more than £2 from 1 January 2027, however far you go. If you will make more than two trips in a day, a day ticket or contactless capping is usually cheaper. Most operators accept contactless bank cards and phones, and many cap what you pay at the price of a day or week ticket, so you never pay more than you would with the best ticket.",
         "In Scotland, residents under 22 and over 60 travel free on local buses with a National Entitlement Card, while in England, older person's bus passes give free off-peak travel from state pension age. Wales and Northern Ireland have their own concession schemes, and London has its own fares set by Transport for London.",
         "Fares and schemes change, especially around April and January. The figures below are current as of December 2026; check the operator's fare page or GOV.UK before relying on them."
       ]
     },
     {
-      "heading": "England's £3 single fare cap",
+      "heading": "England's single fare cap: £3 now, £2 in 2027",
       "paragraphs": [
-        "The national bus fare cap limits single fares on most local bus services in England outside London to £3. It replaced the earlier £2 cap at the start of 2025 and has been extended to at least March 2027. Around 5,000 routes are covered. Short trips that already cost less than £3 stay at their lower price. The biggest savings are on long rural and interurban routes, where adult single fares were often well above £3 before the cap was introduced, so a long trip across a county can now cost the same as a short hop in town.",
+        "The national bus fare cap limits single fares on most local bus services in England outside London to £3. It replaced the earlier £2 cap at the start of 2025. On 22 July 2026 the government announced that the cap returns to £2 from 1 January to 31 December 2027, replacing the £3 cap. Around 5,000 routes are covered. Short trips that already cost less than £3 stay at their lower price. The biggest savings are on long rural and interurban routes, where adult single fares were often well above £3 before the cap was introduced, so a long trip across a county can now cost the same as a short hop in town.",
         "The cap applies to adult single tickets on participating routes. It does not usually apply to return tickets, day or week tickets, which have their own prices and are often better value, and some services are excluded, such as certain tourist, rail replacement and long-distance coach services. Several mayoral combined authorities, such as Greater Manchester, set their own lower caps on their networks.",
-        "Some sources report plans for further changes to the cap in 2027. Until a change takes effect, assume £3 is the most you will pay for a single on a covered route, and check GOV.UK or your operator for the latest."
+        "If you are buying before the change, note that a single bought in 2026 is charged at the £3 level. The cap covers participating services only, so check GOV.UK or your operator if a fare looks higher than you expect."
       ]
     },
     {
@@ -61,7 +61,7 @@ export default {
         "rows": [
           [
             "One trip",
-            "Single (max £3 on covered routes)",
+            "Single (max £3 in 2026, £2 in 2027)",
             "The cap limits the price"
           ],
           [
@@ -142,7 +142,7 @@ export default {
     {
       "heading": "Scotland and Wales",
       "paragraphs": [
-        "In Glasgow, First Glasgow's network includes the 500 Glasgow Airport Express, which runs around the clock, and frequent city routes such as the 75 and 266. In Cardiff, Cardiff Bus routes 9, 44 and 61 run every 12 to 15 minutes on weekdays. Fares in Scotland and Wales are not covered by England's £3 cap; each operator sets its own fares, with concessions under the national schemes."
+        "In Glasgow, all single trips on First buses have been capped at £2 since 7 September 2026, including the airport express. First Glasgow's network includes the 500 Glasgow Airport Express, which runs around the clock, and frequent city routes such as the 75 and 266. In Cardiff, Cardiff Bus routes 9, 44 and 61 run every 12 to 15 minutes on weekdays. Fares in Scotland and Wales are not covered by England's cap; each operator sets its own fares, with concessions under the national schemes."
       ],
       "timetable": {
         "system": "uk/first-glasgow",
@@ -179,14 +179,14 @@ export default {
     {
       "heading": "Rural buses, evenings and Sundays",
       "paragraphs": [
-        "Outside the big towns and cities, many routes run only every hour or two, with no evening or Sunday service at all. Of the 80 routes Brighton and Hove Buses runs, 46 operate on Sundays; of Cardiff Bus's 62 routes, 29 do. In rural areas the share is often lower. The £3 cap makes long rural trips much cheaper than they used to be, but it does not add buses, so the timetable is the first thing to check.",
+        "Outside the big towns and cities, many routes run only every hour or two, with no evening or Sunday service at all. Of the 80 routes Brighton and Hove Buses runs, 46 operate on Sundays; of Cardiff Bus's 62 routes, 29 do. In rural areas the share is often lower. The fare cap makes long rural trips much cheaper than they used to be, but it does not add buses, so the timetable is the first thing to check.",
         "Some rural areas have demand-responsive services, which you book in advance by app or phone, instead of fixed routes. Councils also support some evening and Sunday journeys that commercial operators would not run, and these can change when funding changes, often in April or September."
       ]
     },
     {
       "heading": "London is different",
       "paragraphs": [
-        "London's buses are run under contract to Transport for London and have their own fares. You cannot pay cash; you pay with contactless, Oyster or a Travelcard. The Hopper fare lets you make unlimited bus and tram journeys within one hour of your first tap for the price of a single fare, and daily and weekly caps apply. England's national £3 cap does not apply in London, because London's single bus fare is already lower. Older Londoners can get a Freedom Pass, which gives free travel on London's buses, Tube and many trains."
+        "London's buses are run under contract to Transport for London and have their own fares. You cannot pay cash; you pay with contactless, Oyster or a Travelcard. The Hopper fare lets you make unlimited bus and tram journeys within one hour of your first tap for the price of a single fare, and daily and weekly caps apply. England's national cap does not apply in London, which sets its own fares. Older Londoners can get a Freedom Pass, which gives free travel on London's buses, Tube and many trains."
       ]
     },
     {
@@ -198,7 +198,7 @@ export default {
     {
       "heading": "Example days",
       "paragraphs": [
-        "A shopping trip in Nottingham: one bus into the city and one home. Two singles, or a return if cheaper, with each single capped at £3 on covered routes.",
+        "A shopping trip in Nottingham: one bus into the city and one home. Two singles, or a return if cheaper, with each single capped at £3 on covered routes, or £2 from 1 January 2027.",
         "A day out in Brighton: buses to the seafront, the Marina, Hove and Rottingdean. A day ticket or contactless cap is likely to be cheaper than several singles.",
         "A commuter in Oxford: a weekly ticket or the weekly contactless cap, depending on how many trips you make.",
         "A student in Glasgow aged under 22 and living in Scotland: free bus travel with a National Entitlement Card."
@@ -226,8 +226,8 @@ export default {
   ],
   "faq": [
     [
-      "How much is a bus fare in England in 2026?",
-      "Most local bus single fares in England outside London are capped at £3 under the national bus fare cap, extended to at least March 2027. Shorter trips can cost less."
+      "How much is a bus fare in England in 2027?",
+      "From 1 January to 31 December 2027, single fares on participating buses in England outside London are capped at £2. Until 31 December 2026 the cap is £3. Shorter trips can cost less."
     ],
     [
       "Can I pay by card on UK buses?",
@@ -242,7 +242,7 @@ export default {
       "From 9:30 am to 11 pm on weekdays and all day at weekends and bank holidays. Some councils allow earlier travel."
     ],
     [
-      "Does the £3 cap apply in London?",
+      "Does the £2 cap apply in London?",
       "No. London has its own bus fares set by Transport for London, with the Hopper fare and daily caps."
     ]
   ],
@@ -274,12 +274,12 @@ export default {
   ],
   "sources": [
     {
-      "label": "Bus News: £3 bus fare cap extended to March 2027",
-      "url": "https://bus-news.com/uk-3-bus-fare-cap-extended-to-march-2027/"
+      "label": "GOV.UK: £2 bus fares from January 2027",
+      "url": "https://www.gov.uk/government/speeches/2-bus-fares-from-january-2027"
     },
     {
-      "label": "Bus Users: bus fare cap extension",
-      "url": "https://bususers.org/uk/bus-fare-cap-extension/"
+      "label": "First Bus: £2 fare cap in Glasgow",
+      "url": "https://www.firstbus.co.uk/greater-glasgow/tickets/ps2-fare-cap"
     },
     {
       "label": "GOV.UK: apply for an older person's bus pass",

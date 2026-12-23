@@ -41,7 +41,12 @@ for (const conf of ['deploy/headway-moved.conf', 'deploy/busclock-moved.conf']) 
   if (!fs.existsSync(conf)) continue;
   for (const m of fs.readFileSync(conf, 'utf8').matchAll(/^(\/\S*) "googlebot: noindex";$/gm)) entries.delete(`${SITE}${m[1]}`);
 }
-if (entries.size < 500) throw new Error(`only ${entries.size} URLs found in ${sources.length} sitemaps under ${dir}: is this a full build?`);
+// Every page on the list, or the build is partial (or a listed page is gone and the list needs an edit).
+const LISTED = JSON.parse(fs.readFileSync('src/data/google-pages.json', 'utf8'));
+const absent = LISTED.filter((p) => !entries.has(`${SITE}/${p}`));
+if (absent.length > 5) throw new Error(`${absent.length} pages of src/data/google-pages.json are not in the sitemaps under ${dir}: is this a full build? ${absent.slice(0, 10).join(', ')}`);
+if (absent.length) console.warn(`! listed for Google but not built: ${absent.join(', ')}`);
+if (entries.size < 100) throw new Error(`only ${entries.size} URLs found in ${sources.length} sitemaps under ${dir}: is this a full build?`);
 
 // Fallback dates: a system's refresh date, a country's newest, the site's newest.
 const INDEX = JSON.parse(fs.readFileSync('src/data/index.json', 'utf8'));

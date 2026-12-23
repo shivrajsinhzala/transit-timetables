@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * Which stop and interchange pages Google may index (src/lib/indexing.js reads both files):
+ * Which stop and interchange pages other pages link to (src/lib/data.js linkedStopCodes). None of
+ * them is indexable any more (src/lib/indexing.js); the lists only decide which get links:
  *   src/data/indexed-stops.json  { "<cc>/<system>": [code, …] }
  *   src/data/indexed-hubs.json   { "<cc>/<system>": [hub slug, …] }
  *
- * A stop page is indexable when it is a major interchange or people already search for it:
+ * A stop page is listed when it is a major interchange or people already searched for it:
  *   - it serves more distinct routes than MAJOR_STOP_PERCENTILE of its system's stop pages, and
- *     at least MAJOR_STOP_MIN_ROUTES routes (src/lib/indexing.js), or
+ *     at least MAJOR_STOP_MIN_ROUTES routes, or
  *   - Search Console showed it impressions (data/stops-keep.txt, data/index-keep.txt).
- * A hub (an exchange with several bays) is indexable when one of its bays is.
+ * A hub (an exchange with several bays) is listed when one of its bays is.
  *
  * Every other stop keeps its page for riders, linked from its routes, with noindex,follow and out of
  * the sitemaps. Before Oct 2026 every stop with 100+ departures a day was indexable: ~22,000 pages
@@ -16,7 +17,9 @@
  */
 import fs from 'node:fs';
 import { SYSTEM_INDEX, getStops, busiestDay, MIN_STOP_DEPARTURES, hubs, forget } from '../src/lib/data.js';
-import { MAJOR_STOP_PERCENTILE, MAJOR_STOP_MIN_ROUTES } from '../src/lib/indexing.js';
+
+const MAJOR_STOP_PERCENTILE = 0.98;
+const MAJOR_STOP_MIN_ROUTES = 3;
 
 const OUT = 'src/data/indexed-stops.json';
 const OUT_HUBS = 'src/data/indexed-hubs.json';
@@ -55,4 +58,4 @@ for (const { key } of SYSTEM_INDEX) {
 fs.writeFileSync(OUT, JSON.stringify(out));
 fs.writeFileSync(OUT_HUBS, JSON.stringify(outHubs));
 const hubCount = Object.values(outHubs).reduce((a, v) => a + v.length, 0);
-console.log(`${OUT}: ${major + proven} of ${pages} stop pages indexable (${major} major interchanges, ${proven} more with Search Console impressions); ${OUT_HUBS}: ${hubCount} hubs`);
+console.log(`${OUT}: ${major + proven} of ${pages} stop pages linked (${major} major interchanges, ${proven} more with Search Console impressions); ${OUT_HUBS}: ${hubCount} hubs`);

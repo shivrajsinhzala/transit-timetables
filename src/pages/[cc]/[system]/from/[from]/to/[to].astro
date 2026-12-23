@@ -86,7 +86,7 @@ const jsonLd = [{
     { '@type': 'ListItem', position: 4, name: `${A} to ${B}`, item: `${SITE}/${path}` },
   ],
 }];
-const cfg = { tz: system.timezone, h24, routes: { journey: { days: pair.days.map(({ key, days }) => ({ key, days })), exceptions: exceptions.map(({ date, runs }) => ({ date, runs })) } } };
+const cfg = { tz: system.timezone, h24, unknown: [...new Set([system, ...routes].flatMap((r) => r.unknownDays || []))], routes: { journey: { days: pair.days.map(({ key, days }) => ({ key, days })), exceptions: exceptions.map(({ date, runs }) => ({ date, runs })) } } };
 
 const faq = [
   [`How long does the ${v} from ${A} to ${B} take?`, `About ${duration(typical)}. The quickest ${v === 'departure' ? 'one' : v} takes ${duration(durs[0])} and the slowest ${duration(durs.at(-1))}. ${A} and ${B} are about ${Math.round(pair.km)} km apart in a straight line.`],

@@ -8,9 +8,10 @@ import RouteBadge from '../../../components/RouteBadge.astro';
 import Faq from '../../../components/Faq.astro';
 import Source from '../../../components/Source.astro';
 import Crumbs from '../../../components/Crumbs.astro';
-import { shardSystems, pageStops, busiestDay, hubs, regionOf, journeyPlaces, isIndexedStop } from '../../../lib/data.js';
+import { shardSystems, pageStops, busiestDay, hubs, regionOf, journeyPlaces, isIndexedStop, routeEnds } from '../../../lib/data.js';
 import { every, shortDate, routeLabel, plain, possessive, modeName, vehicle, plural, cap, stopWord } from '../../../lib/format.js';
 import { ctxFor, dateFor } from '../../../lib/page.js';
+import { isListed, listedRoutes } from '../../../lib/indexing.js';
 import { GUIDES } from '../../../data/guides.js';
 import { SYSTEM_PROFILES, PRIORITY_ROUTES, RELATED_SYSTEMS, MELBOURNE_TRAM_CORRIDORS, guidesForContext, cityTag } from '../../../lib/crosslinks.js';
 
@@ -59,6 +60,31 @@ const profile = SYSTEM_PROFILES[system.key] || null;
 const priorityList = (PRIORITY_ROUTES[system.key] || [])
   .map((item) => ({ ...item, route: system.routes.find((r) => r.slug === item.slug) }))
   .filter((item) => item.route);
+// The routes people open most (src/data/google-pages.json) lead the popular list, described from
+// the timetable itself: a hand-written "Brockville to City" outlives the route it described.
+const popular = listedRoutes(system.key)
+  .map((slug) => system.routes.find((r) => r.slug === slug)).filter(Boolean)
+  .map((r) => { const e = routeEnds(system.key, r.slug); return { slug: r.slug, route: r, label: routeLabel(r), desc: plain(r.name && routeLabel(r) !== r.name ? r.name : '') || (e && e.from !== e.to ? `${e.from} to ${e.to}` : '') }; });
+priorityList.unshift(...popular);
+for (let i = priorityList.length - 1; i >= 0; i--) if (priorityList.findIndex((p) => p.slug === priorityList[i].slug) !== i || i >= Math.max(10, popular.length)) priorityList.splice(i, 1);
+
+// Network pages offered to Google also say where routes meet and which run latest, from the data.
+const detailed = isListed(system.key);
+const spot = (name) => plain(name).replace(/\s*[/,(-]?\s*\b(platform|stand|stop|bay|gate)\b\s*'?[\w#-]*'?\)?$/i, '').replace(/^Stop [A-Z]?\d+ (?=[A-Z])/, '').replace(/ - (North|South|East|West)[\w ]* side$/i, '').trim();
+const meeting = !detailed ? [] : (() => {
+  const at = new Map();
+  for (const s of pageStops(system.key)) {
+    const k = spot(s.name);
+    if (!at.has(k)) at.set(k, new Set());
+    for (const r of s.routes) at.get(k).add(r.route);
+  }
+  return [...at].filter(([, set]) => set.size >= 2).sort((a, b) => b[1].size - a[1].size).slice(0, 6)
+    .map(([name, set]) => ({ name, n: set.size, routes: system.routes.filter((r) => set.has(r.slug)).sort((a, b) => (mainOf(b)?.trips || 0) - (mainOf(a)?.trips || 0)).slice(0, 6) }));
+})();
+const nightDay = [4, 5, 0].map((w) => ({ w, name: ['Monday', '', '', '', 'Friday', 'Saturday'][w], on: (r) => r.days.find((d) => d.days.includes(w)) })).find((d) => system.routes.some(d.on));
+const latest = !detailed || !nightDay ? [] : system.routes
+  .map((r) => ({ r, s: r.summary[nightDay.on(r)?.key] })).filter((o) => o.s && o.s.trips >= 4)
+  .sort((a, b) => b.s.last - a.s.last).slice(0, 8);
 const relatedSystems = RELATED_SYSTEMS[system.key] || [];
 const sysGuides = guidesForContext(GUIDES, system.cc, system.key).slice(0, 4);
 const regionalGuide = sysGuides[0];
@@ -175,6 +201,34 @@ const searchText = (r) => `${r.short || ''} ${plain(r.label || r.name || routeLa
             </div>
           ))}
         </div>
+        {profile.source && <p class="muted" style="margin:14px 0 0;font-size:14px">Checked {profile.checked}. Source: <a href={profile.source.url} rel="nofollow noopener" target="_blank">{profile.source.label}</a>.</p>}
+      </div>
+    </section>
+  )}
+
+  {(meeting.length > 1 || latest.length > 2) && (
+    <section class="sec reveal" aria-labelledby="meet-h" style="padding-top:24px">
+      <div class="sec-head">
+        <h2 id="meet-h" style="font-size:28px;margin:0">Where to change, and the last {veh} home</h2>
+        <p>Worked out from the current {word}</p>
+      </div>
+      <div class="glance">
+        {meeting.length > 1 && (
+          <div>
+            <h3>Where most {routeWord}s meet</h3>
+            <ul class="insights-list">
+              {meeting.map((p) => <li><b>{p.name}</b>: {p.n} {routeWord}s, including {p.routes.map((r, i) => <>{i > 0 && ', '}<a href={`${base}/${r.slug}`}>{r.short || routeLabel(r)}</a></>)}</li>)}
+            </ul>
+          </div>
+        )}
+        {latest.length > 2 && (
+          <div>
+            <h3>Running latest on a {nightDay.name}</h3>
+            <ul class="insights-list">
+              {latest.map((o) => <li><a href={`${base}/${o.r.slug}`}>{routeLabel(o.r)}</a>: last {vehicle(o.r.type, system)} {t(o.s.last)}{o.s.last >= 1440 ? ' (after midnight)' : ''}</li>)}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   )}

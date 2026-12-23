@@ -14,6 +14,7 @@ import { cityTag, PRIORITY_ROUTES, RELATED_SYSTEMS, melbourneTramInfo, guidesFor
 import { clock, every, shortDate, routeLabel, runsText, place, plain, slugify, possessive, modeName, vehicle, plural, brandFor, cap, stopWord, inkFor, badgeBg } from '../../../lib/format.js';
 import { ctxFor, dateFor } from '../../../lib/page.js';
 import { duration } from '../../../lib/journey.js';
+import { routeNote } from '../../../data/route-notes.js';
 
 export function getStaticPaths() {
   return shardSystems().flatMap((system) => system.routes.map((route) => ({
@@ -177,7 +178,10 @@ const mainSpan = mainRoute && mainRoute.summary[mainDay.key];
 
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const covered = new Set(route.days.flatMap((d) => d.days));
-const missing = WEEKDAYS.filter((_, i) => !covered.has(i));
+const unknown = [...new Set([...(system.unknownDays || []), ...(route.unknownDays || [])])].sort().filter((i) => !covered.has(i));
+const unpublished = WEEKDAYS.filter((_, i) => unknown.includes(i));
+const missing = WEEKDAYS.filter((_, i) => !covered.has(i) && !unknown.includes(i));
+const runsOn = (i) => (covered.has(i) ? 'yes' : unknown.includes(i) ? 'times not published yet' : 'no service');
 
 // Places served, in the order a rider passes them: the timepoints (the stops the operator itself
 // names) of the longest direction. Mixing both directions jumbled the lede ("serving Bargy Road,
@@ -220,6 +224,13 @@ const journeys = routeJourneys(system.key, route.slug, 10);
 const connections = routeConnections(system.key, route);
 const intro = routeIntro({ route, t, v, stopW, longest: along, mainDay: main, mainSummary });
 const tramSilo = system.key === 'au/melbourne-trams' ? melbourneTramInfo(route.slug) : null;
+// Routes offered to Google carry a written note and the last departure from every main stop.
+const note = routeNote(system.key, route.slug);
+const lastBy = !note ? [] : route.directions.map((d, i) => {
+  const days = route.days.filter((day) => d.schedules[day.key]?.length).slice(0, 4);
+  const rows = d.columns.slice(0, -1).map((c, ci) => ({ name: plain(c.name), at: days.map((day) => { const xs = d.schedules[day.key].map((r) => r[ci]).filter((y) => y != null); return xs.length ? Math.max(...xs) : null; }) })).filter((r) => r.at.some((y) => y != null));
+  return { heading: dirNames[i].heading, days, rows };
+}).filter((d) => d.rows.length);
 const insights = routeInsights({ system, route, longest: along, mainDay: main, mainSummary, t, v, stopW });
 const sysGuides = guidesForContext(GUIDES, system.cc, system.key).slice(0, tramSilo ? 4 : 3);
 const relatedSys = tramSilo ? [] : (RELATED_SYSTEMS[system.key] || []);
@@ -240,13 +251,13 @@ const jsonLd = [{
     { '@type': 'ListItem', position: 4, name: label, item: `${SITE}/${path}` },
   ],
 }];
-const cfg = { tz: system.timezone, h24, routes: { [route.slug]: { days: route.days.map(({ key, days }) => ({ key, days })), exceptions: route.exceptions.map(({ date, runs }) => ({ date, runs })) } } };
+const cfg = { tz: system.timezone, h24, unknown, routes: { [route.slug]: { days: route.days.map(({ key, days }) => ({ key, days })), exceptions: route.exceptions.map(({ date, runs }) => ({ date, runs })) } } };
 
 const faq = [
   [`What time is the first ${label} ${v}?`, `${route.days.map((d) => route.summary[d.key] && `${d.label}: ${t(route.summary[d.key].first)}`).filter(Boolean).join('. ')}.`],
   [`What time is the last ${label} ${v}?`, `${route.days.map((d) => route.summary[d.key] && `${d.label}: ${t(route.summary[d.key].last)}`).filter(Boolean).join('. ')}. A time after midnight belongs to the evening before.`],
   ...(mainSummary.gap ? [[`How often does ${label} run?`, `${route.days.map((d) => route.summary[d.key]?.gap && `${d.label}: ${every(route.summary[d.key].gap)}`).filter(Boolean).join('. ')}, between ${t(420)} and ${t(1140)}.`]] : []),
-  [`Does ${label} run at weekends?`, `Saturday: ${covered.has(5) ? 'yes' : 'no service'}. Sunday: ${covered.has(6) ? 'yes' : 'no service'}.`],
+  [`Does ${label} run at weekends?`, `Saturday: ${runsOn(5)}. Sunday: ${runsOn(6)}.`],
   ...(holidayList.length ? [[`Does ${label} run on public holidays?`, `${holidayList.map((e) => `${e.holiday} (${shortDate(e.date)}): ${runsText(e, route.days)}`).join('. ')}.`]] : []),
   [`Where does ${label} go and how many ${stopW}s does it have?`, `${label} serves ${placesText}, calling at ${along.stops.length} ${stopW}s along its longest direction (${along.columns.length} main timing points). The full list of ${stopW}s for each direction is below the ${word}s.`],
   [`Are these live ${v} times?`, `No. They are the published ${word} from ${possessive(plain(system.attribution?.text || system.name))} open data, refreshed ${dateFor(system.builtOn, system.cc)}. A ${v} can run early or late, and live disruptions or fares should be checked on the official operator site.`],
@@ -408,6 +419,27 @@ const fmtLegend = h24 ? 'Times use the 24-hour clock.' : 'Times in 12-hour forma
   ))}
   </div>
 
+  {note && (
+    <section class="sec reveal" aria-labelledby="note-h" style="padding-top:48px">
+      <h2 id="note-h" style="font-size:28px;margin-bottom:14px">Using {label}</h2>
+      <div class="about-box">
+        <p style="margin:0 0 12px">{note.where}</p>
+        <p style="margin:0"><b>Good to know:</b> {note.tip}</p>
+      </div>
+      <h3 style="font-size:22px;margin:28px 0 6px">Last {v} from each main stop</h3>
+      <p class="muted" style="margin:0 0 12px">The latest scheduled departure, so you know when to be there. Times after midnight belong to the evening before.</p>
+      {lastBy.map((d) => (
+        <div style="overflow-x:auto;margin-bottom:18px">
+          <table class="tt-table" style="width:100%;border-collapse:collapse;font-size:15px">
+            <caption style="text-align:left;font-weight:700;padding:6px 0">{d.heading}</caption>
+            <thead><tr><th scope="col" style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)">{cap(stopW)}</th>{d.days.map((day) => <th scope="col" style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)">{day.label}</th>)}</tr></thead>
+            <tbody>{d.rows.map((r) => <tr><th scope="row" style="text-align:left;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)">{r.name}</th>{r.at.map((y) => <td style="padding:8px 10px;border-bottom:1px solid var(--line)">{y == null ? 'Does not stop' : t(y)}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      ))}
+    </section>
+  )}
+
   <section class="sec reveal" aria-labelledby="sum-h" style="padding-top:48px">
     <h2 id="sum-h" style="font-size:28px;margin-bottom:14px">Service at a glance</h2>
     <div class="glance">
@@ -420,6 +452,7 @@ const fmtLegend = h24 ? 'Times use the 24-hour clock.' : 'Times in 12-hour forma
         </dl></div>
       ); })}
       {missing.length > 0 && <div><h3>{missing.join(', ')}</h3><p class="none">No service</p></div>}
+      {unpublished.length > 0 && <div><h3>{unpublished.join(', ')}</h3><p class="none">Not published yet</p></div>}
     </div>
     {insights.length > 0 && (
       <div class="insights-box reveal">

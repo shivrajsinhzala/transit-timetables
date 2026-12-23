@@ -35,6 +35,8 @@ const STOPS_OUT = 'src/data/stops';
 const JOURNEYS_OUT = 'src/data/journeys';
 const WINDOW_DAYS = 28;
 const EXCEPTION_DAYS = 60;
+/** 24 December to 1 January: real dates, but not anyone's usual week. */
+const christmasWeek = (iso) => iso.slice(5) >= '12-24' || iso.slice(5) === '01-01';
 const MAX_COLUMNS = 7;
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const SHORT = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -203,15 +205,17 @@ async function buildSystem(meta) {
   const servicesOn = new Map(); // date -> Set(service_id)
   const add = (d, s) => { if (!servicesOn.has(d)) servicesOn.set(d, new Set()); servicesOn.get(d).add(s); };
   const end = addDays(start, EXCEPTION_DAYS);
+  // Also the four weeks before, for weekdays with no usual date ahead (see `usual`).
+  const pastStart = lapsed ? start : addDays(start, -WINDOW_DAYS);
   for (const c of calendar) {
-    for (let d = start; d <= end; d = addDays(d, 1)) {
+    for (let d = pastStart; d <= end; d = addDays(d, 1)) {
       if (d < gtfsDate(c.start_date) || d > gtfsDate(c.end_date)) continue;
       if (c[WEEKDAYS[weekday(d)].toLowerCase()] === '1') add(d, c.service_id);
     }
   }
   for (const c of calendarDates) {
     const d = gtfsDate(c.date);
-    if (d < start || d > end) continue;
+    if (d < pastStart || d > end) continue;
     if (c.exception_type === '1') add(d, c.service_id);
     else servicesOn.get(d)?.delete(c.service_id);
   }
@@ -303,28 +307,126 @@ async function buildSystem(meta) {
   let lastRun = null, firstRun = null;
   for (let d = start; d <= end; d = addDays(d, 1)) if (sigOf(d)) { lastRun = d; firstRun ??= d; }
   const window = Array.from({ length: WINDOW_DAYS }, (_, i) => addDays(start, i)).filter((d) => !holiday(d) && (!lastRun || d <= lastRun) && (!lapsed || d >= firstRun));
-  const usual = WEEKDAYS.map((_, w) => mode(window.filter((d) => weekday(d) === w).map(sigOf)) ?? '');
+  // Feeds often stop at Christmas (23 Dec 2026: 25 systems, Melbourne's trams among them). With only
+  // the days ahead to go by, a weekday whose last dates are holidays had nothing to vote and was
+  // published as "No service". So Christmas week votes only when nothing else can, and a weekday
+  // with no usual date ahead takes the latest ones behind it.
+  const past = lapsed ? [] : Array.from({ length: WINDOW_DAYS }, (_, i) => addDays(start, -1 - i)).filter((d) => !holiday(d) && !christmasWeek(d) && sigOf(d));
+  const usual = WEEKDAYS.map((_, w) => {
+    const ahead = window.filter((d) => weekday(d) === w);
+    const votes = ahead.filter((d) => !christmasWeek(d)).map(sigOf);
+    const running = votes.filter(Boolean);
+    // Three or more empty dates and none running is a weekday that has stopped: leave it.
+    const behind = running.length || votes.length < 3 ? past.filter((d) => weekday(d) === w).map(sigOf) : [];
+    return mode(votes) || mode([...running, ...behind]) || mode(ahead.map(sigOf).filter(Boolean)) || '';
+  });
+  // Still nothing: "No service" only if the feed shows it. Not known when no ordinary date is
+  // covered, or when a whole system would stop on one working day while the others run.
+  const workdays = usual.slice(0, 5).filter(Boolean).length;
+  const unknownDays = WEEKDAYS.map((_, w) => w).filter((w) => !usual[w] && (
+    !window.some((d) => weekday(d) === w && !christmasWeek(d)) || (w < 5 && workdays >= 3)
+    // One or two empty Saturdays at the tail of a feed are its end, not a Saturday without buses
+    // (East Yorkshire, 23 Dec 2026: 2 January only, two days before the feed stops).
+    || (w > 4 && lastRun < addDays(start, 21) && [...window, ...past].filter((d) => weekday(d) === w && !christmasWeek(d)).length < 3)));
   // The services of one real date that ran the usual timetable — what the tables are built from.
-  const sample = usual.map((sig, w) => window.find((d) => weekday(d) === w && sigOf(d) === sig));
+  const sample = usual.map((sig, w) => [...window, ...past].find((d) => weekday(d) === w && sigOf(d) === sig));
+  // One feed can hold several operators, and one operator's dates can stop before the others'
+  // (Hertfordshire, 23 Dec 2026: Arriva's 321 to 25 December, the rest to October). The day sampled
+  // for the whole system then has none of that route's trips, and it was published as running on
+  // Wednesdays only. So a route missing from a sampled day is given its own usual trips for that
+  // weekday: from the coming dates when it runs on most of them, or, when its own dates end before
+  // the sampled day, from the last ordinary date it ran. Copies, on a service of their own.
+  // Christmas week helps where it can: 29 and 30 December often run the ordinary weekday
+  // timetable, and then that Tuesday is known. A weekday the route's own dates never reach as an
+  // ordinary day is unknown for it ("not published yet"), not "no service" (Brighton, 23 Dec 2026:
+  // 20 to 26 December only, so no usual Thursday or Friday).
+  // Working days, Saturdays and Sundays each end on their own date: Brighton's 2 is published to
+  // 24 December on working days and to February on Sundays.
+  const lastOf = new Map(); // route_id -> last date it runs by weekday, for the routes given trips this way
+  const unknownOf = new Map(); // route_id -> weekdays not known for it
+  if (!lapsed) {
+    const byRoute = new Map();
+    for (const t of trips.values()) { if (!byRoute.has(t.route_id)) byRoute.set(t.route_id, []); byRoute.get(t.route_id).push(t); }
+    const dates = [...servicesOn.keys()].sort();
+    for (const [routeId, list] of byRoute) {
+      const ids = new Set(list.map((t) => t.service_id));
+      const runs = (d) => { const on = servicesOn.get(d); if (!on) return false; for (const id of ids) if (on.has(id)) return true; return false; };
+      const missingDays = [0, 1, 2, 3, 4, 5, 6].filter((w) => sample[w] && !runs(sample[w]));
+      if (!missingDays.length && sample.every(Boolean)) continue;
+      // A feed that ends within days has nothing ahead for a college bus whose term ended last week
+      // (Go North East's 135, 23 Dec 2026): its latest dates count, instead of "it has stopped".
+      const from0 = lastRun && lastRun < addDays(start, 14) ? addDays(start, -14) : start;
+      const last = dates.filter((d) => d >= from0 && runs(d)).at(-1);
+      if (!last) continue; // it has already stopped
+      const kind = (w) => Math.max(w, 4); // 4 working day, 5 Saturday, 6 Sunday
+      // A hole of more than five weeks ends the published dates: the same route 2 comes back for
+      // three days in February only.
+      const lasts = [0, 1, 2, 3, 4, 5, 6].map((w) => {
+        const on = dates.filter((d) => d >= from0 && kind(weekday(d)) === kind(w) && runs(d));
+        return on.find((d, i) => i + 1 < on.length && addDays(d, 35) < on[i + 1]) || on.at(-1) || last;
+      });
+      const sigOn = (d) => { const on = servicesOn.get(d); return on ? list.filter((t) => on.has(t.service_id)).map(tripSig).sort().join('\n') : ''; };
+      const ordinary = [...window, ...past].filter((d) => !christmasWeek(d));
+      const likeUsual = (w) => {
+        const d = window.find((x) => weekday(x) === w && christmasWeek(x) && runs(x));
+        if (!d || w > 4) return null;
+        const sig = sigOn(d);
+        return ordinary.some((x) => weekday(x) < 5 && runs(x) && sigOn(x) === sig) ? d : null;
+      };
+      const given = new Set();
+      for (const w of missingDays) {
+        const ahead = window.filter((d) => weekday(d) === w && !christmasWeek(d));
+        const running = ahead.filter(runs);
+        // A college bus back on 11 January runs one Wednesday of the two ahead: once it is back on
+        // most working days of that week and runs every one of these weekdays after it, it is usual.
+        const back = w < 5 && running.length && ahead.filter((d) => d > running[0]).every(runs)
+          && [...window].filter((d) => weekday(d) < 5 && Math.abs(Date.parse(d) - Date.parse(running[0])) < 5 * 864e5 && runs(d)).length >= 3;
+        const from = running.length * 2 > ahead.length || back ? running[0]
+          : lasts[w] < sample[w] ? running.at(-1) || past.find((d) => weekday(d) === w && runs(d)) || likeUsual(w) : null;
+        if (!from) continue;
+        const on = new Set(servicesOn.get(from));
+        const id = `usual|${w}`;
+        for (const t of list) if (on.has(t.service_id)) trips.set(`${t.trip_id}|${id}`, { ...t, trip_id: `${t.trip_id}|${id}`, service_id: id });
+        servicesOn.get(sample[w]).add(id);
+        lastOf.set(routeId, lasts);
+        given.add(w);
+      }
+      // What is still missing, and was never covered by an ordinary date, is unknown.
+      const first = dates.find(runs);
+      // Nor does a route with 20 or more trips on a Wednesday skip Monday: its operator has left the
+      // days out (Stagecoach South's 21 from 4 January 2027).
+      const busy = [0, 1, 2, 3].some((w) => sample[w] && !missingDays.includes(w) && list.filter((t) => servicesOn.get(sample[w]).has(t.service_id)).length >= 20);
+      const unknown = [0, 1, 2, 3, 4, 5, 6].filter((w) => (sample[w] ? missingDays.includes(w) && !given.has(w) : true)
+        && ((busy && w < 5) || !ordinary.some((d) => weekday(d) === w && d >= first && d <= lasts[w])));
+      if (unknown.length) { unknownOf.set(routeId, unknown); lastOf.set(routeId, lasts); }
+    }
+    if (lastOf.size) console.log(`  ${meta.cc}/${meta.slug}: ${lastOf.size} routes with dates of their own, ${unknownOf.size} with days not published yet`);
+  }
+  // Trips that only ran before today, and are not the usual timetable, have done their job.
+  const kept = new Set([...servicesOn].filter(([d]) => d >= start || sample.includes(d)).flatMap(([, set]) => [...set]));
+  for (const [id, t] of trips) if (!kept.has(t.service_id)) trips.delete(id);
   const groups = new Map();
   usual.forEach((k, w) => { if (!groups.has(k)) groups.set(k, []); groups.get(k).push(w); });
   const dayTypes = [...groups.entries()]
     .filter(([k]) => k)
     .map(([k, days]) => ({ key: dayKey(days), label: dayLabel(days), days, sig: k, services: servicesOn.get(sample[days[0]]) || new Set() }))
     .sort((a, b) => a.days[0] - b.days[0]);
-  const noServiceDays = groups.get('') || [];
+  const noServiceDays = (groups.get('') || []).filter((w) => !unknownDays.includes(w));
 
   // Dates that run something other than their weekday's usual timetable. A run of them is a
   // timetable change (a new season), reported once as a date rather than as forty exceptions.
   const differs = (d) => sigOf(d) !== usual[weekday(d)];
   // A lapsed feed's dates are all past, and its empty days after the end are unknown, not a change.
+  // Nor are the days after any feed's last one, and Christmas week is not a new timetable.
+  const known = lastRun && lastRun < end ? lastRun : end;
   let changesOn = null;
-  if (!lapsed) for (let d = start; d <= addDays(end, -7); d = addDays(d, 1)) {
+  if (!lapsed) for (let d = start; d <= addDays(known, -6); d = addDays(d, 1)) {
+    if (christmasWeek(d)) continue;
     const week = Array.from({ length: 7 }, (_, i) => addDays(d, i));
     if (week.filter(differs).length >= 5) { changesOn = d; break; }
   }
   const exceptions = [];
-  if (!lapsed) for (let d = start; d <= (changesOn ? addDays(changesOn, -1) : end); d = addDays(d, 1)) {
+  if (!lapsed) for (let d = start; d <= (changesOn ? addDays(changesOn, -1) : known); d = addDays(d, 1)) {
     if (!differs(d)) continue;
     const same = dayTypes.find((t) => t.sig === sigOf(d));
     exceptions.push({ date: d, holiday: holiday(d), runs: sigOf(d) === '' ? 'none' : same ? same.key : 'special' });
@@ -456,6 +558,7 @@ async function buildSystem(meta) {
     const sigs = new Map(types.map((t) => [t.trips.map(tripSig).sort().join('\n'), t.key]));
     const routeExceptions = [];
     for (const e of exceptions) {
+      if (e.date > (lastOf.get(r.route_id)?.[weekday(e.date)] || '9999')) continue; // past this route's own dates: not known, not "no service"
       const svc = servicesOn.get(e.date) || new Set();
       const sig = own.filter((t) => svc.has(t.service_id)).map(tripSig).sort().join('\n');
       if (sig === perDay[weekday(e.date)].sig) continue;
@@ -474,6 +577,7 @@ async function buildSystem(meta) {
       textColor: r.route_text_color ? `#${r.route_text_color}` : null,
       days: types.map(({ key, label, days }) => ({ key, label, days })),
       exceptions: routeExceptions,
+      ...(unknownOf.has(r.route_id) ? { unknownDays: unknownOf.get(r.route_id) } : {}),
       directions,
       summary,
     });
@@ -492,6 +596,7 @@ async function buildSystem(meta) {
     feed: { version: feedInfo.feed_version || '', from: feedInfo.feed_start_date ? gtfsDate(feedInfo.feed_start_date) : null, to: feedInfo.feed_end_date ? gtfsDate(feedInfo.feed_end_date) : lastRun && lastRun < end ? lastRun : null, lapsed },
     dayTypes: dayTypes.map(({ key, label, days }) => ({ key, label, days })),
     noServiceDays: noServiceDays.map((d) => WEEKDAYS[d]),
+    unknownDays,
     exceptions,
     changesOn,
     routes: outRoutes,

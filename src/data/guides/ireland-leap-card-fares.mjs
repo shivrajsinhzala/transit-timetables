@@ -228,7 +228,7 @@ export default {
   "faq": [
     [
       "How much is the TFI 90-minute fare in Dublin?",
-      "€2.00 for adults on Leap, TFI Go or contactless, €1.00 for young adults and students with the right Leap Card, and €0.65 for children, as of December 2026."
+      "€2.00 for adults on Leap, TFI Go or contactless, €1.00 for young adults and students with the right Leap Card, and €0.65 for children, as of December 2026. The National Transport Authority has approved higher fares for 2027, with the adult fare rising to €2.30; no start date had been published by 24 December 2026."
     ],
     [
       "Does the 90-minute fare include the DART?",

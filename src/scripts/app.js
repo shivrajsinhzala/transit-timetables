@@ -92,7 +92,7 @@ function setupSections() {
     const panel = key && sec.querySelector(`.panel[data-day="${key}"]`);
     if (!panel) {
       const ex = (route.exceptions || []).find((e) => e.date === t.iso);
-      if (line) line.textContent = ex && ex.runs === 'special' ? 'Today runs a special timetable. Check the operator before you travel.' : 'No service here today.';
+      if (line) line.textContent = ex && ex.runs === 'special' ? 'Today runs a special timetable. Check the operator before you travel.' : (CFG.unknown || []).includes(t.wd) ? 'Times for today are not published yet. Check the operator before you travel.' : 'No service here today.';
       if (chip) chip.textContent = 'Not today';
       sec._next = Infinity;
       return;
